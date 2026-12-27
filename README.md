@@ -46,6 +46,7 @@ is the only condition.
 - Large machines no longer overwrite the blocks around them. They say so when there is no room.
 - Diodes, switches and capacitors work well enough to build boost and buck converters of your own. The guide has the parts and values, and the test mod runs both.
 - The data logger prints again, the resistors have their old values, and the crank shaft has a crank.
+- The Replicator, a monster that ate cables in thunderstorms, is gone.
 - It never calls home: the usage statistics and the version check are gone.
 - JEI and HEI show what the machines make.
 

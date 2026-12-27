@@ -1,6 +1,5 @@
 package mods.eln
 
-import mods.eln.entity.ReplicatorPopProcess
 import mods.eln.ghost.GhostManager
 import mods.eln.i18n.I18N.tr
 import mods.eln.init.Config
@@ -163,7 +162,6 @@ class Eln {
         // Add slow processes to simulator
         simulator.apply {
             addSlowProcess(windProcess)
-            addSlowProcess(replicatorPopProcess)
             addSlowProcess(itemEnergyInventoryProcess)
             addSlowProcess(nodePublishProcess)
         }
@@ -315,9 +313,6 @@ class Eln {
         // =====================================================================
         @JvmField
         val windProcess = WindProcess()
-
-        @JvmField
-        val replicatorPopProcess = ReplicatorPopProcess()
 
         @JvmField
         val itemEnergyInventoryProcess = ItemEnergyInventoryProcess()

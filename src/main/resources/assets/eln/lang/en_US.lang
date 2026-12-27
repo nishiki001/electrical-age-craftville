@@ -574,7 +574,6 @@ tile.xnor_chip.name=XNOR Chip
 tile.xor_chip.name=XOR Chip
 
 # === Entities ===
-entity.replicator.name=Replicator
 
 # === GUI and Miscellaneous ===
 eln.=Nominal usage:

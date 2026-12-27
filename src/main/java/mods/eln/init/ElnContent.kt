@@ -19,7 +19,6 @@ import mods.eln.node.transparent.TransparentNode
 import mods.eln.node.transparent.TransparentNodeBlock
 import mods.eln.node.transparent.TransparentNodeEntity
 import mods.eln.node.transparent.TransparentNodeEntityWithFluid
-import mods.eln.entity.ReplicatorEntity
 import mods.eln.node.simple.SimpleNodeBlock
 import mods.eln.node.simple.SimpleNodeItem
 import mods.eln.simplenode.energyconverter.EnergyConverterElnToOtherEntity
@@ -28,11 +27,9 @@ import mods.eln.node.transparent.TransparentNodeItem
 import net.minecraft.block.Block
 import net.minecraft.item.Item
 import net.minecraft.item.ItemStack
-import net.minecraft.util.ResourceLocation
 import net.minecraftforge.event.RegistryEvent
 import net.minecraftforge.fml.common.Mod
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent
-import net.minecraftforge.fml.common.registry.EntityRegistry
 import net.minecraftforge.fml.common.registry.GameRegistry
 import net.minecraftforge.oredict.OreDictionary
 import java.util.ArrayList
@@ -268,7 +265,6 @@ object ElnContent {
         registerNodeUuids()
 
         // Register Entities (mobs, projectiles, etc.)
-        registerEntities()
 
         // Register other content (multiblocks, recipes, etc.)
         registerOtherContent()
@@ -308,26 +304,6 @@ object ElnContent {
     }
 
     /**
-     * Register all entities using EntityRegistry.
-     */
-    @JvmStatic
-    private fun registerEntities() {
-        var entityId = 0
-
-        EntityRegistry.registerModEntity(
-            ResourceLocation(Eln.MODID, "replicator"),
-            ReplicatorEntity::class.java,
-            "replicator",
-            entityId++,
-            Eln.instance!!,
-            64, 1, true,
-            0x000000, 0x00FF00
-        )
-
-        Eln.logger.info("Registered $entityId Electrical Age entities")
-    }
-
-    /**
      * Register other content like recipes, multiblocks, etc.
      */
     @JvmStatic
@@ -345,7 +321,6 @@ object ElnContent {
 
         // Initialize simulator processes
         Eln.simulator.addSlowProcess(Eln.windProcess)
-        Eln.simulator.addSlowProcess(Eln.replicatorPopProcess)
         Eln.simulator.addSlowProcess(Eln.itemEnergyInventoryProcess)
         Eln.simulator.addSlowProcess(Eln.nodePublishProcess)
     }

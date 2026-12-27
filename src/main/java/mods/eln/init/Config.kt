@@ -84,12 +84,6 @@ object Config {
     var explosionEnable = false
 
     @JvmField
-    var replicatorSpawn = true
-
-    @JvmField
-    var replicatorSpawnPerSecondPerPlayer = 1.0 / 120.0
-
-    @JvmField
     var wailaEasyMode = false
 
     @Config.RangeDouble(min = 0.1, max = 4.0)

@@ -6,6 +6,9 @@ shafts, wireless signals and logic chips.
 This is a fork of [Electrical Age: Re-Wired](https://github.com/brambora69123/electrical-age-rewired), the 1.12.2 port of the
 original [Electrical Age](https://github.com/Electrical-Age/ElectricalAge). It was made for the Craftville modpack.
 
+Re-Wired carries on the unfinished 1.12.2 branch that the original team left in 2019, and this fork carries on Re-Wired. Most of what is
+new here was brought over from the original 1.7.10 mod.
+
 ## Please fork this
 
 This fork lays the groundwork: the content of the 1.7.10 mod runs on 1.12.2 again. Its authors will probably not have the time and
@@ -57,5 +60,6 @@ every part, writes the results to the log and stops. Start the server with `-Del
 ## Credits and licence
 
 By the Electrical Age team (Dolu1990, lambdaShade, cm0x4D, metc, Baughn and many others) and the Re-Wired team (brambora69123).
-The code is under the LGPL 3.0. Models, textures and sounds are under CC BY-NC-SA 3.0, which does not allow commercial use. See
-[LICENSE.md](LICENSE.md).
+The code is under the LGPL 3.0. All 3D models and most textures belong to the Electrical Age team and are
+under CC BY-NC-SA 3.0, which does not allow commercial use. A few pictures are by others or in the public domain:
+[LICENSE.md](LICENSE.md) names them.

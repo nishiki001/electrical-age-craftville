@@ -3,12 +3,21 @@ package mods.eln.test;
 import mods.eln.Eln;
 import mods.eln.generic.GenericItemBlockUsingDamage;
 import mods.eln.generic.GenericItemUsingDamage;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import mods.eln.fluid.FuelRegistry;
 import mods.eln.init.Config;
+import mods.eln.mechanical.ShaftNetwork;
+import mods.eln.mechanical.TurbineElement;
+import mods.eln.node.transparent.TransparentNodeElement;
+import net.minecraftforge.fluids.FluidRegistry;
+import net.minecraftforge.fluids.FluidStack;
 import mods.eln.init.ModBlock;
 import mods.eln.misc.Coordinate;
 import mods.eln.misc.Direction;
 import mods.eln.misc.Recipe;
 import mods.eln.misc.RecipesList;
+import mods.eln.node.NodeBase;
 import mods.eln.node.NodeManager;
 import mods.eln.node.six.SixNode;
 import mods.eln.node.six.SixNodeElement;
@@ -43,6 +52,9 @@ import net.minecraftforge.fml.common.registry.ForgeRegistries;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -61,15 +73,19 @@ public class ElnTests {
     /** Not made by crafting: found, creative only, or left behind by another item. */
     private static final Set<String> NOT_CRAFTED = new HashSet<>(Arrays.asList("Electrical Source", "Signal Source", "Blown Lead Fuse", "Ghost", "Flubber"));
 
+    /** With -Deln.test=build the parts stay in the world, and with -Deln.test=reload the next start looks for them. */
+    private static final String MODE = System.getProperty("eln.test", "");
+
     private final List<ItemStack> parts = new ArrayList<>();
     private final Map<ItemStack, BlockPos> placed = new LinkedHashMap<>();
-    private int tick, problems;
+    private int tick, problems, before;
     private long started, slowest;
-    private BlockPos poweredBox, idleBox, press;
+    private BlockPos poweredBox, idleBox, press, burning, dry;
 
     @Mod.EventHandler
     public void started(FMLServerStartedEvent event) {
         recipes();
+        pictures();
         MinecraftForge.EVENT_BUS.register(this);
     }
 
@@ -104,11 +120,11 @@ public class ElnTests {
         Map<String, Integer> uses = new HashMap<>();
         int recipes = 0;
         for (IRecipe recipe : ForgeRegistries.RECIPES) {
+            made.add(key(recipe.getRecipeOutput()));
             if (!recipe.getRegistryName().getNamespace().equals(Eln.MODID)) {
                 continue;
             }
             recipes++;
-            made.add(key(recipe.getRecipeOutput()));
             for (Ingredient ingredient : recipe.getIngredients()) {
                 check(ingredient == Ingredient.EMPTY || ingredient.getMatchingStacks().length > 0, "missing ingredient of " + recipe.getRecipeOutput().getDisplayName());
                 Arrays.stream(ingredient.getMatchingStacks()).forEach(stack -> uses.merge(key(stack), 1, Integer::sum));
@@ -134,6 +150,35 @@ public class ElnTests {
         all.forEach((stack, name) -> LOGGER.debug("Item {} {}", stack, name));
         LOGGER.info("Recipes: {} recipes for {} items", recipes, all.size());
         check(missing.isEmpty(), missing.size() + " items cannot be made: " + missing);
+    }
+
+    /** Every item has a model and every model its textures, or players see black and magenta. */
+    private void pictures() {
+        for (GenericItemUsingDamage<?> item : new GenericItemUsingDamage<?>[]{Eln.getSharedItem(), Eln.getSharedItemStackOne()}) {
+            item.subItemList.forEach((meta, part) -> picture(part.name, "item/" + part.IconName.substring(part.IconName.indexOf(':') + 1)));
+        }
+        for (GenericItemBlockUsingDamage<?> item : new GenericItemBlockUsingDamage<?>[]{Eln.getSixNodeItem(), Eln.getTransparentNodeItem()}) {
+            item.subItemList.forEach((meta, part) -> picture(part.name, "item/" + part.IconName));
+        }
+    }
+
+    private void picture(String name, String model) {
+        InputStream file = Eln.class.getResourceAsStream("/assets/eln/models/" + model + ".json");
+        check(file != null, name + " has no model " + model);
+        if (file == null) {
+            return;
+        }
+        JsonObject json = new JsonParser().parse(new InputStreamReader(file, StandardCharsets.UTF_8)).getAsJsonObject();
+        if (json.has("textures")) {
+            json.getAsJsonObject("textures").entrySet().forEach(texture -> {
+                String path = texture.getValue().getAsString();
+                check(!path.startsWith("eln:") || Eln.class.getResource("/assets/eln/textures/" + path.substring(4) + ".png") != null, name + " has no texture " + path);
+            });
+        }
+        String parent = json.has("parent") ? json.get("parent").getAsString() : "";
+        if (parent.startsWith("eln:")) {
+            picture(name, parent.substring(4));
+        }
     }
 
     private static WorldServer world() {
@@ -207,11 +252,17 @@ public class ElnTests {
         if (tick == 1) {
             ores();
         }
+        if (MODE.equals("reload")) {
+            reloaded();
+            return;
+        }
         if (tick == PLACE) {
             place();
             BlockPos lines = new BlockPos(1000, HEIGHT, 900);
             poweredBox = powerLine(lines, 50);
             idleBox = powerLine(lines.east(20), 0);
+            burning = turbine(lines.east(60));
+            dry = turbine(lines.east(80));
             press = lines.east(40);
             ground(press, 5);
             source(press.east(2), 200);
@@ -220,23 +271,102 @@ public class ElnTests {
             press = press.up();
             inventory(press).setInventorySlotContents(inventory(press).getSizeInventory() - 2, new ItemStack(Blocks.SAND, 3));
         }
+        if (tick > PLACE && tick < SAVE) {
+            ((TurbineElement) element(burning)).getTank().fill(new FluidStack(FluidRegistry.getFluid("woodgas"), 100), true);
+        }
         if (tick == SAVE) {
             running();
         }
-        if (tick == BREAK) {
+        if (tick == BREAK && !MODE.equals("build")) {
             breakAll();
         }
         if (tick == END) {
-            LOGGER.info("RESULT {} problems", problems);
-            FMLCommonHandler.instance().getMinecraftServerInstance().initiateShutdown();
+            finish();
         }
     }
 
+    private void finish() {
+        LOGGER.info("RESULT {} problems", problems);
+        FMLCommonHandler.instance().getMinecraftServerInstance().initiateShutdown();
+    }
+
+    /** The big machines stand a little beside the place they were put. */
+    private static boolean isNear(BlockPos floor, String name) {
+        for (BlockPos pos : BlockPos.getAllInBox(floor.add(-2, 0, -2), floor.add(2, 2, 2))) {
+            NodeBase node = NodeManager.instance.getNodeFromCoordinate(new Coordinate(pos, world()));
+            if (node instanceof TransparentNode && Eln.getTransparentNodeItem().getDescriptor(((TransparentNode) node).elementId).name.equals(name)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** What the last run built is still there after a restart, and the converter goes on filling its box. */
+    private void reloaded() {
+        if (tick == PLACE) {
+            land();
+            int here = 0;
+            for (int i = 0; i < parts.size(); i++) {
+                BlockPos pos = new BlockPos(1000 + i % ROW * GAP, HEIGHT + 1, 1000 + i / ROW * GAP);
+                String name = parts.get(i).getDisplayName();
+                boolean found = NodeManager.instance.getNodeFromCoordinate(new Coordinate(pos, world())) != null || isNear(pos, name);
+                check(found || world().isAirBlock(pos), name + " is an empty shell after a restart");
+                here += found ? 1 : 0;
+            }
+            LOGGER.info("Reloaded {} parts", here);
+            check(here >= parts.size() - 5, "parts are missing after a restart");
+            poweredBox = new BlockPos(1000, HEIGHT + 1, 901);
+            before = stored(poweredBox);
+        }
+        if (tick == PLACE + 60) {
+            LOGGER.info("Converter after a restart: {} EU, then {} EU", before, stored(poweredBox));
+            check(before > 1000 && stored(poweredBox) > before + 200, "the converter stands still after a restart");
+            finish();
+        }
+    }
+
+    private static TransparentNodeElement element(BlockPos pos) {
+        return ((TransparentNode) NodeManager.instance.getNodeFromCoordinate(new Coordinate(pos, world()))).element;
+    }
+
     private static IInventory inventory(BlockPos pos) {
-        return ((TransparentNode) NodeManager.instance.getNodeFromCoordinate(new Coordinate(pos, world()))).element.getInventory();
+        return element(pos).getInventory();
+    }
+
+    /** A gas turbine that is already at speed, with a generator on its shaft that feeds an MFE. */
+    private BlockPos turbine(BlockPos floor) {
+        ground(floor, 5);
+        put(part("Gas Turbine"), floor);
+        put(part("200V Generator"), floor.east());
+        put(part("Medium Voltage Cable"), floor.east().south());
+        put(new ItemStack(ModBlock.converterMV), floor.east().south(2));
+        world().setBlockState(floor.up().east().south(3), Block.getBlockFromName("ic2:blockelectric").getStateFromMeta(1));
+        ShaftNetwork shaft = ((TurbineElement) element(floor.up())).getShaft();
+        check(shaft.getElements().size() == 2, "the shaft of the turbine joins " + shaft.getElements().size() + " parts");
+        shaft.setRads(((TurbineElement) element(floor.up())).getDesc().getOptimalRads());
+        return floor.up();
+    }
+
+    private void turbines() {
+        int full = stored(burning.east().south(3)), empty = stored(dry.east().south(3));
+        LOGGER.info("Gas turbine: {} rad/s and {} EU with wood gas, {} rad/s and {} EU without", (int) ((TurbineElement) element(burning)).getShaft().getRads(), full, (int) ((TurbineElement) element(dry)).getShaft().getRads(), empty);
+        check(full > empty + 500, "wood gas does not drive the turbine");
+        for (String[] fuels : new String[][]{FuelRegistry.INSTANCE.getDieselList(), FuelRegistry.INSTANCE.getGasolineList(), FuelRegistry.INSTANCE.getGasList(), FuelRegistry.INSTANCE.getSteamList()}) {
+            check(FuelRegistry.INSTANCE.fluidListToFluids(fuels).length > 0, "nothing here is one of " + Arrays.toString(fuels));
+        }
+    }
+
+    private void land() {
+        // The land comes first, or a lake that generates later could take the floor from under a part.
+        for (int x = 1000 - GAP - 16 >> 4; x <= 1000 + ROW * GAP + 16 >> 4; x++) {
+            for (int z = 900 - GAP - 16 >> 4; z <= 1000 + (parts.size() / ROW + 1) * GAP + 16 >> 4; z++) {
+                world().getChunk(x, z);
+            }
+        }
     }
 
     private void place() {
+        land();
         for (int i = 0; i < parts.size(); i++) {
             ItemStack part = parts.get(i);
             BlockPos floor = new BlockPos(1000 + i % ROW * GAP, HEIGHT, 1000 + i / ROW * GAP);
@@ -281,10 +411,11 @@ public class ElnTests {
     private void running() {
         long sum = Arrays.stream(world().getMinecraftServer().tickTimeArray).sum();
         LOGGER.info("Ticks: {} ms on average, {} ms at worst", sum / 100 / 1000000.0, slowest / 1000000);
-        placed.forEach((part, pos) -> check(!world().isAirBlock(pos), part.getDisplayName() + " is gone"));
+        placed.forEach((part, pos) -> check(!world().isAirBlock(pos), part.getDisplayName() + " is gone from " + world().getBlockState(pos.down())));
         LOGGER.info("Converter: {} EU with power, {} EU without", stored(poweredBox), stored(idleBox));
         check(stored(poweredBox) > 1000, "the converter gives no EU");
         check(stored(idleBox) == 0, "the converter makes EU out of nothing");
+        turbines();
         ItemStack pressed = inventory(press).getStackInSlot(0);
         check(pressed.getCount() == 3 && pressed.getItem() == Eln.getSharedItem(), "the compressor made " + pressed);
         try {

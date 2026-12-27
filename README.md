@@ -13,6 +13,10 @@ original [Electrical Age](https://github.com/Electrical-Age/ElectricalAge). It w
 - It runs on dedicated servers.
 - Parts that were missing are back: the medium and high power antennas, daylight sensor, fire buzzer, scanner, LED meter, wrench,
   machine blocks and more.
+- Generators on a shaft give their full power again. The port had left them with a twentieth of it.
+- The gas turbine burns thin fuels faster instead of giving less power. Fuels of BuildCraft 8 and Forestry work, and so does IC2 Classic's wood gas.
+- Every item has a picture. The test mod looks for missing ones.
+- Ores can be placed in any world and rock: see `tungstenVeins` and `cinnabarVeins` in the configuration.
 - Copper, lead, iron, gold and coal materials, copper tools and rubber are gone, because other mods have them. Recipes use the ore dictionary.
 - It never calls home: the usage statistics and the version check are gone.
 - JEI and HEI show what the machines make.
@@ -20,7 +24,7 @@ original [Electrical Age](https://github.com/Electrical-Age/ElectricalAge). It w
 ## Building and testing
 
 `./gradlew build` makes the mod. `./gradlew reobfGametestJar` makes a test mod: put both on a server and start it. It builds and uses
-every part, writes the results to the log and stops.
+every part, writes the results to the log and stops. Start the server with `-Deln.test=build` and then, on the same world, with `-Deln.test=reload` to see that everything survives a restart.
 
 ## Credits and licence
 

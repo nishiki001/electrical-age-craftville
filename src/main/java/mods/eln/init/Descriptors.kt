@@ -693,12 +693,12 @@ object Descriptors {
         )
         sixNodeItem.addDescriptor(8 + (id shl 6), signalDiodeDescriptor)
 
-        // Signal 20H Inductor (subId=16) - uses addWithoutRegistry
+        // Signal 20H Inductor (subId=16)
         val signalInductorDescriptor = SignalInductorDescriptor(
             "Signal 20H Inductor", 20.0, lowVoltageCableDescriptor
         )
-        signalInductorDescriptor.setDefaultIcon("empty-texture")
-        sixNodeItem.addWithoutRegistry(16 + (id shl 6), signalInductorDescriptor)
+        signalInductorDescriptor.setDefaultIcon("powerinductor")
+        sixNodeItem.addDescriptor(16 + (id shl 6), signalInductorDescriptor)
 
         // Power Capacitor (subId=32)
         val capacitorObj = Eln.obj.getObj("powerelectricprimitives")
@@ -1172,13 +1172,11 @@ object Descriptors {
     @JvmStatic
     private fun registerBattery(transparentNodeItem: TransparentNodeItem, id: Int) {
         val voltageFunction = FunctionTable(doubleArrayOf(0.000, 0.9, 1.0, 1.025, 1.04, 1.05, 2.0), 6.0 / 5.0)
-        val condoVoltageFunction = FunctionTable(doubleArrayOf(0.000, 0.89, 0.90, 0.905, 0.91, 1.1, 1.5), 6.0 / 5.0)
 
         val stdDischargeTime = 4.0 * 60.0
         val stdU = Cable.LVU
         val stdP = Cable.LVP() / 4.0
         val stdEfficiency = 1.0 - 2.0 / 50.0
-        val condoEfficiency = 1.0 - 2.0 / 50.0
         val heatTime = 30.0
         val batteryCapacityFactor = 1.0
         val stdBatteryHalfLife = 2.0 * Utils.minecraftDay
@@ -1254,28 +1252,6 @@ object Descriptors {
             setDefaultIcon("singleusebattery")
         }
         transparentNodeItem.addDescriptor(5 + (id shl 6), singleUseBattery)
-
-        // 50V Condensator (subId=32)
-        val condensator50V = BatteryDescriptor(
-            "50V Condensator", "condo200", batteryCableDescriptor, 0.0, true, false,
-            condoVoltageFunction, stdU, stdP * 1.2 * 8.0, 0.005,
-            stdP * 8.0, 4.0, condoEfficiency, stdBatteryHalfLife,
-            heatTime, 60.0, -100.0, "Low voltage capacitor"
-        ).apply {
-            setCurrentDrop(stdU * 1.2, stdP * 8.0 * 2.0)
-        }
-        transparentNodeItem.addWithoutRegistry(32 + (id shl 6), condensator50V)
-
-        // 200V Condensator (subId=36)
-        val condensator200V = BatteryDescriptor(
-            "200V Condensator", "condo200", highVoltageCableDescriptor, 0.0, true, false,
-            condoVoltageFunction, Cable.MVU, Cable.MVP() * 1.5, 0.005,
-            Cable.MVP(), 4.0, condoEfficiency, stdBatteryHalfLife,
-            heatTime, 60.0, -100.0, "Medium voltage capacitor"
-        ).apply {
-            setCurrentDrop(Cable.MVU * 1.2, Cable.MVP() * 2.0)
-        }
-        transparentNodeItem.addWithoutRegistry(36 + (id shl 6), condensator200V)
     }
 
     @JvmStatic
@@ -1523,8 +1499,8 @@ object Descriptors {
         val PfW = FunctionTable(doubleArrayOf(0.0, 0.1, 0.4, 0.6, 0.8, 1.0), 1.0)
         val windTurbine = WindTurbineDescriptor(
             "Wind Turbine", Eln.obj.getObj("windturbine"),
-            lowVoltageCableDescriptor, PfW, 500.0, 10.0, Cable.LVU * 1.1, 20.0,
-            3, 5, 5, 5, 2, 0.1, "eln:wind", 1.0f
+            lowVoltageCableDescriptor, PfW, 160.0 * Config.windTurbinePowerFactor, 10.0, Cable.LVU * 1.18, 22.0,
+            3, 7, 2, 2, 2, 0.07, "eln:wind", 1.0f
         )
         transparentNodeItem.addDescriptor(0 + (id shl 6), windTurbine)
     }
@@ -1693,14 +1669,14 @@ object Descriptors {
         // Generators
         val generator50V = mods.eln.mechanical.GeneratorDescriptor(
             "50V Generator", stdGeneratorObj, lowVoltageCableDescriptor,
-            800f, Cable.LVU.toFloat(), 0.5f, 500f,
+            800f, Cable.LVU.toFloat(), 250f, 500f,
             Eln.sixNodeThermalLoadInitializer
         )
         transparentNodeItem.addDescriptor(0 + (id shl 6), generator50V)
 
         val generator200V = mods.eln.mechanical.GeneratorDescriptor(
             "200V Generator", stdGeneratorObj, mediumVoltageCableDescriptor,
-            1200f, Cable.MVU.toFloat(), 1.0f, 2500f,
+            800f, Cable.MVU.toFloat(), 312.5f, 2500f,
             Eln.sixNodeThermalLoadInitializer
         )
         transparentNodeItem.addDescriptor(1 + (id shl 6), generator200V)

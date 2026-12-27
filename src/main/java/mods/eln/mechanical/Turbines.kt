@@ -16,6 +16,7 @@ import mods.eln.sim.nbt.NbtElectricalGateInput
 import net.minecraft.entity.player.EntityPlayer
 import net.minecraft.item.ItemStack
 import net.minecraft.nbt.NBTTagCompound
+import net.minecraftforge.fluids.FluidStack
 import java.io.DataInputStream
 import java.io.DataOutputStream
 
@@ -23,9 +24,10 @@ abstract class TurbineDescriptor(baseName: String, obj: Obj3D) :
     SimpleShaftDescriptor(baseName, TurbineElement::class, TurbineRender::class, EntityMetaTag.Fluid) {
     // Overall time for steam input changes to take effect, in seconds.
     abstract val inertia: Float
-    // Optimal fluid consumed per second, mB.
-    // Computed to equal a single 36LP Railcraft boiler, or half of a 36HP.
-    abstract val fluidConsumption: Float
+    // Optimal fluid consumed per second, mB, for a fluid with this much heat in each mB.
+    abstract fun fluidConsumption(heat: Double): Float
+    // Room for fluid, mB.
+    abstract val tankCapacity: Int
     // How we describe the fluid in the tooltip.
     abstract val fluidDescription: String
     // The fluids actually accepted.
@@ -38,13 +40,10 @@ abstract class TurbineDescriptor(baseName: String, obj: Obj3D) :
     val optimalRads = absoluteMaximumShaftSpeed * 0.8f
     // Power stats
     val power: List<Double> by lazy {
-        fluidTypes.map { FuelRegistry.heatEnergyPerMilliBucket(it) * fluidConsumption }
+        fluidTypes.map { FuelRegistry.heatEnergyPerMilliBucket(it).let { heat -> heat * fluidConsumption(heat) } }
     }
     val maxFluidPower: Double by lazy {
         power.max() ?: 0.0
-    }
-    val minFluidPower: Double by lazy {
-        power.min() ?: 0.0
     }
 
     override val obj = obj
@@ -60,13 +59,10 @@ abstract class TurbineDescriptor(baseName: String, obj: Obj3D) :
     override fun addInformation(stack: ItemStack, player: EntityPlayer, list: MutableList<String>, par4: Boolean) {
         list.add("Converts ${fluidDescription} into mechanical energy.")
         list.add("Nominal usage ->")
-        list.add("  ${fluidDescription.capitalize()} input: ${fluidConsumption} mB/s")
-        if (power.isEmpty()) {
-            list.add("  No valid fluids for this turbine!")
-        } else if (power.size == 1) {
-            list.add(Utils.plotPower("  Power out: ", power[0]))
-        } else {
-            list.add("  Power out: ${Utils.plotPower(minFluidPower)}- ${Utils.plotPower(maxFluidPower)}")
+        list.add(Utils.plotPower("  Power out: ", maxFluidPower))
+        FuelRegistry.fluidListToFluids(fluidTypes).forEach {
+            val rate = fluidConsumption(FuelRegistry.heatEnergyPerMilliBucket(it))
+            list.add("  ${it.getLocalizedName(FluidStack(it, 1))}: ${"%.1f".format(rate)} mB/s")
         }
         list.add(Utils.plotRads("  Optimal rads: ", optimalRads))
         list.add(Utils.plotRads("Max rads:  ", absoluteMaximumShaftSpeed))
@@ -78,7 +74,8 @@ class SteamTurbineDescriptor(baseName: String, obj: Obj3D) :
     // Steam turbines are for baseload.
     override val inertia = 20f
     // Computed to equal a single 36LP Railcraft boiler, or half of a 36HP.
-    override val fluidConsumption = 7200f
+    override fun fluidConsumption(heat: Double) = 7200f
+    override val tankCapacity = 7200
     // Computed to equal what you'd get from Railcraft steam engines, plus a small
     // bonus because you're using Electrical Age you crazy person you.
     // This pretty much fills up a VHV line. The generator drag gives us a bit of leeway.
@@ -93,10 +90,10 @@ class GasTurbineDescriptor(basename: String, obj: Obj3D) :
     TurbineDescriptor(basename, obj) {
     // The main benefit of gas turbines.
     override val inertia = 5f
-    // Provides about 8kW of power, given gasoline.
-    // Less dense fuels will be proportionally less effective.
-    override val fluidConsumption = 4f
-    override val fluidDescription = "gasoline"
+    // Thin fuels run through it faster.
+    override fun fluidConsumption(heat: Double) = if (heat > 0) (POWER / heat).toFloat() else 0f
+    override val tankCapacity = 4000
+    override val fluidDescription = "gasoline or gas"
     // It runs on puns.
     override val fluidTypes = FuelRegistry.gasolineList + FuelRegistry.gasList
     // Gas turbines are finicky about turbine speed.
@@ -104,13 +101,17 @@ class GasTurbineDescriptor(basename: String, obj: Obj3D) :
     // And need to be spun up before working.
     override val efficiencyCutoff = 0.5f
     override val sound = "eln:gas_turbine"
+
+    private companion object {
+        const val POWER = 8500.0
+    }
 }
 
 class TurbineElement(node: TransparentNode, desc_: TransparentNodeDescriptor) :
     SimpleShaftElement(node, desc_) {
     val desc = desc_ as TurbineDescriptor
 
-    val tank = PreciseElementFluidHandler(desc.fluidConsumption.toInt())
+    val tank = PreciseElementFluidHandler(desc.tankCapacity)
     var fluidRate = 0f
     var efficiency = 0f
     val turbineSlowProcess = TurbineSlowProcess()
@@ -129,7 +130,7 @@ class TurbineElement(node: TransparentNode, desc_: TransparentNodeDescriptor) :
             if (computedEfficiency >= desc.efficiencyCutoff) {
                 efficiency = computedEfficiency.toFloat()
                 val th = if (throttle.connectedComponents.count() > 0) throttle.normalized else 1.0
-                target = (desc.fluidConsumption * th).toFloat()
+                target = (desc.fluidConsumption(tank.heatEnergyPerMilliBucket.toDouble()) * th).toFloat()
             } else {
                 efficiency = 0f
                 target = 0f

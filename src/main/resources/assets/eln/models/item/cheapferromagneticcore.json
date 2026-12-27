@@ -1,3 +1,6 @@
 {
-    "parent": "eln:block/cheapferromagneticcore"
+    "parent": "item/generated",
+    "textures": {
+        "layer0": "eln:items/cheapferromagneticcore"
+    }
 }

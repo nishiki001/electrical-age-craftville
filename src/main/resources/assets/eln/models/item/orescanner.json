@@ -1,3 +1,6 @@
 {
-    "parent": "eln:block/orescanner"
+    "parent": "item/generated",
+    "textures": {
+        "layer0": "eln:items/orescanner"
+    }
 }

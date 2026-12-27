@@ -1,6 +1,6 @@
 {
     "parent": "item/generated",
     "textures": {
-        "layer0": "eln:items/portableaxe"
+        "layer0": "eln:items/portableelectricalaxe"
     }
 }

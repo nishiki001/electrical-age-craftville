@@ -14,7 +14,9 @@ object FuelRegistry {
         "biodiesel" to 32560000.0,  // Immersive Engineering, density = 0.88 kg/l, heating value = 37 MJ/kg
         "heavyoil" to 39100000.0,   // Magneticraft, heating value = 39.1 MJ/l
         "diesel" to 39100000.0,     // Immersive Petrolium and Pneumaticraft, heating value ~ 38.6-39.6 MJ/L
-        "creosote" to 750000.0      // Railcraft, heating value 7.5 MJ/l
+        "creosote" to 750000.0,     // Railcraft, heating value 7.5 MJ/l
+        "fuel_dense" to 39100000.0, // BuildCraft 8, see "diesel"
+        "fuel_mixed_heavy" to 35300000.0 // BuildCraft 8, between the dense and the light fuel
     )
     val dieselList = dieselFuels.keys.toTypedArray()
 
@@ -33,7 +35,10 @@ object FuelRegistry {
         "kerosene" to 34800000.0, // PneumaticCraft, heat value = 34,8 MJ/l
         "lpg" to 24840000.0, // PneumaticCraft, density = 0.54 kg/l, heat value = 46 MJ/kg
         "fuelgc" to 31570000.0, // GalactiCraft, see "fuel"
-        "lightoil" to 35358000.0    // Magneticraft, density = 0.83 kg/l, heating value = 42.6 MJ/kg
+        "lightoil" to 35358000.0,   // Magneticraft, density = 0.83 kg/l, heating value = 42.6 MJ/kg
+        "fuel_light" to 31570000.0, // BuildCraft 8, see "fuel"
+        "fuel_mixed_light" to 33000000.0, // BuildCraft 8, between light fuel and gas
+        "bio.ethanol" to 17826480.0 // Forestry for 1.12, see "bioethanol"
     )
     val gasolineList = gasolineFuels.keys.toTypedArray()
 
@@ -44,11 +49,16 @@ object FuelRegistry {
      */
     private val gasFuels = mapOf(
         "naturalgas" to 36000.0, // Magneticraft, heating value = 36 MJ/m3
-        "syngas" to 20000.0         // Advanced Generators, heating value = 20 MJ/m3
+        "syngas" to 20000.0,        // Advanced Generators, heating value = 20 MJ/m3
+        "fuel_gaseous" to 36000.0   // BuildCraft 8, see "naturalgas"
     ).mapValues {
         // Multiplied by 1000 because Minecraft gases are -- heavily pressurized.
         it.value * 1000
-    }
+    } + mapOf(
+        // IC2 Classic makes a whole bucket of it out of one log, so this is not pressurized. One bucket is worth what
+        // its liquid fuel generator gets out of it and a third more, which the way through shaft and cable eats up.
+        "woodgas" to 10.0 / fuelHeatValueFactor
+    )
     val gasList = gasFuels.keys.toTypedArray()
 
     /**

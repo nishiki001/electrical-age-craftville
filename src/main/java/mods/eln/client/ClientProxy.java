@@ -47,6 +47,7 @@ public class ClientProxy extends CommonProxy {
 
         // Register models for multi-damage items (SharedItem, SixNodeItem, TransparentNodeItem)
         registerMultiDamageItem(Eln.sharedItem);
+        registerMultiDamageItem(Eln.sharedItemStackOne);
         registerMultiDamageItemBlock(Eln.sixNodeItem);
         registerMultiDamageItemBlock(Eln.transparentNodeItem);
 

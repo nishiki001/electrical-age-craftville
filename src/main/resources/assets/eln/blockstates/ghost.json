@@ -1,7 +1,6 @@
 {
-	"variants": {
-		"normal": {
-            "model": "eln:light"
-        }
-	}
+    "variants": {
+        "normal": { "model": "eln:light" },
+        "inventory": { "model": "eln:light" }
+    }
 }

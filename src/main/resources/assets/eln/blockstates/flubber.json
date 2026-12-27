@@ -1,7 +1,6 @@
 {
     "variants": {
-        "normal": {
-            "model": "eln:rubber"
-        }
+        "normal": { "model": "eln:rubber" },
+        "inventory": { "model": "eln:rubber" }
     }
 }

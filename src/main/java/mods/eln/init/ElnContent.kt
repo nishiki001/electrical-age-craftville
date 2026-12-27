@@ -30,6 +30,7 @@ import net.minecraft.item.ItemStack
 import net.minecraftforge.event.RegistryEvent
 import net.minecraftforge.fml.common.Mod
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent
+import net.minecraftforge.fml.common.registry.EntityEntry
 import net.minecraftforge.fml.common.registry.GameRegistry
 import net.minecraftforge.oredict.OreDictionary
 import java.util.ArrayList
@@ -197,6 +198,15 @@ object ElnContent {
             Eln.logger.debug("Registered block: ${block.registryName}")
         }
         Eln.logger.info("Registered ${registeredBlocks.size} Electrical Age blocks")
+    }
+
+    /**
+     * Worlds from before the Replicator was removed still list it. Without this, Forge would stop and ask about it.
+     */
+    @JvmStatic
+    @SubscribeEvent
+    fun forgetEntities(event: RegistryEvent.MissingMappings<EntityEntry>) {
+        event.mappings.filter { it.key.path == "replicator" }.forEach { it.ignore() }
     }
 
     /**

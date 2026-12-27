@@ -72,16 +72,16 @@ class RadialMotorDescriptor(baseName: String, obj: Obj3D) :
     override val obj: Obj3D = obj
 
     override fun addInformation(stack: ItemStack, player: EntityPlayer, list: MutableList<String>, par4: Boolean) {
-        list.add(tr("Converts %1$ into mechanical energy.",fluidDescription))
+        list.add(tr("Converts %s into mechanical energy.",fluidDescription))
         list.add(tr("Nominal usage ->"))
-        list.add("  "+ tr("%1$ input: %2$ mB/s",fluidDescription.replaceFirstChar { if (it.isLowerCase()) it.titlecase() else it.toString() },fluidConsumption))
+        list.add("  "+ tr("%s input: %s mB/s",fluidDescription.replaceFirstChar { if (it.isLowerCase()) it.titlecase() else it.toString() },fluidConsumption))
         if (power.isEmpty()) {
             list.add("  "+ tr("No valid fluids for this turbine!"))
         } else if (power.size == 1) {
             list.add(Utils.plotPower(tr("  Power out: "),power[0]))
 
         } else {
-            list.add("  "+ tr("Power out: %1$- %2$",Utils.plotPower(minFluidPower  * GAS_GUZZLER_CONSTANT),Utils.plotPower(maxFluidPower * GAS_GUZZLER_CONSTANT)))
+            list.add("  "+ tr("Power out: %s - %s",Utils.plotPower(minFluidPower  * GAS_GUZZLER_CONSTANT),Utils.plotPower(maxFluidPower * GAS_GUZZLER_CONSTANT)))
         }
         list.add(Utils.plotRads(tr("  Optimal rads: "), optimalRads))
         list.add(Utils.plotRads(tr("Max rads:  "),absoluteMaximumShaftSpeed))

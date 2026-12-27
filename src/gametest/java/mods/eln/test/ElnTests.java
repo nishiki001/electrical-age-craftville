@@ -6,6 +6,7 @@ import mods.eln.generic.GenericItemUsingDamage;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import mods.eln.fluid.FuelRegistry;
+import mods.eln.integration.Guide;
 import mods.eln.init.Config;
 import mods.eln.mechanical.ShaftNetwork;
 import mods.eln.mechanical.TurbineElement;
@@ -87,6 +88,7 @@ public class ElnTests {
     public void started(FMLServerStartedEvent event) {
         recipes();
         pictures();
+        texts();
         MinecraftForge.EVENT_BUS.register(this);
     }
 
@@ -152,6 +154,33 @@ public class ElnTests {
         all.forEach((stack, name) -> LOGGER.debug("Item {} {}", stack, name));
         LOGGER.info("Recipes: {} recipes for {} items", recipes, all.size());
         check(missing.isEmpty(), missing.size() + " items cannot be made: " + missing);
+    }
+
+    /** Every part has a tooltip that can be shown, and a page in the guide. */
+    private void texts() {
+        FakePlayer reader = FakePlayerFactory.getMinecraft(world());
+        for (Item item : new Item[]{Eln.getSharedItem(), Eln.getSharedItemStackOne(), Eln.getSixNodeItem(), Eln.getTransparentNodeItem()}) {
+            Map<Integer, String> names = new LinkedHashMap<>();
+            if (item instanceof GenericItemUsingDamage) {
+                ((GenericItemUsingDamage<?>) item).subItemList.forEach((meta, part) -> names.put(meta, part.name));
+            } else {
+                ((GenericItemBlockUsingDamage<?>) item).subItemList.forEach((meta, part) -> names.put(meta, part.name));
+            }
+            names.forEach((meta, name) -> {
+                try {
+                    ItemStack stack = new ItemStack(item, 1, meta);
+                    List<String> lines = new ArrayList<>();
+                    if (item instanceof GenericItemUsingDamage) {
+                        ((GenericItemUsingDamage<?>) item).getDescriptor(stack).addInformation(stack, reader, lines, true);
+                    } else {
+                        ((GenericItemBlockUsingDamage<?>) item).getDescriptor(stack).addInformation(stack, reader, lines, true);
+                    }
+                } catch (RuntimeException | LinkageError e) {
+                    check(false, "the tooltip of " + name + ": " + e + " " + e.getStackTrace()[0]);
+                }
+                check(NOT_CRAFTED.contains(name) || Guide.about(name) != null, "the guide says nothing about " + name);
+            });
+        }
     }
 
     /** Every item has a model and every model its textures, or players see black and magenta. */

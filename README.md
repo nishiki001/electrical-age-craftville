@@ -8,9 +8,14 @@ original [Electrical Age](https://github.com/Electrical-Age/ElectricalAge). It w
 
 ## What is different
 
-- Everything can be crafted again: 270 recipes, most of them those of the 1.7.10 mod, and the four machines have their own.
+- Everything can be crafted again: 310 recipes, most of them those of the 1.7.10 mod, and the four machines have their own.
 - The converters feed IC2 (Classic) cables again.
 - It runs on dedicated servers.
+- The guide is in the game: look up any part in JEI or HEI and open its information page. The same texts are in [GUIDE.md](GUIDE.md).
+- What the port had left behind in 1.7.10 is here again: shaft and radial motors, clutches, crank and fixed shafts, the rolling shaft
+  machine, large turbines, generator and flywheel, the arc furnace, floodlights, festive and wall lamps, the heat exchanger, the variable
+  DC-DC converter, the grid switch, digital displays, nixie tubes, humidity and temperature sensors, halogen bulbs and the turbo drill.
+- Fuel generators can be filled and started again, power sockets give power, farming lamps make plants grow, and lamps with a range throw their light.
 - Parts that were missing are back: the medium and high power antennas, daylight sensor, fire buzzer, scanner, LED meter, wrench,
   machine blocks and more.
 - Generators on a shaft give their full power again. The port had left them with a twentieth of it.

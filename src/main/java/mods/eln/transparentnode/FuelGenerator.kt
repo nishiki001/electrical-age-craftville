@@ -2,6 +2,8 @@ package mods.eln.transparentnode
 
 import mods.eln.cable.CableRenderType
 import mods.eln.fluid.FuelRegistry
+import mods.eln.fluid.PreciseElementFluidHandler
+import mods.eln.init.Items
 import mods.eln.i18n.I18N
 import mods.eln.i18n.I18N.tr
 import mods.eln.misc.*
@@ -21,14 +23,16 @@ import net.minecraft.client.audio.ISound
 import net.minecraft.entity.player.EntityPlayer
 import net.minecraft.item.ItemStack
 import net.minecraft.nbt.NBTTagCompound
-import net.minecraftforge.fluids.FluidRegistry
+import net.minecraft.util.EnumHand
+import net.minecraftforge.fluids.Fluid
+import net.minecraftforge.fluids.FluidUtil
 import java.io.DataInputStream
 import java.io.DataOutputStream
 
 class FuelGeneratorDescriptor(name: String, internal val obj: Obj3D?, internal val cable: ElectricalCableDescriptor,
                               internal val nominalPower: Double, internal val maxVoltage: Double,
                               tankCapacityInSecondsAtNominalPower: Double)
-    : TransparentNodeDescriptor(name, FuelGeneratorElement::class.java, FuelGeneratorRender::class.java) {
+    : TransparentNodeDescriptor(name, FuelGeneratorElement::class.java, FuelGeneratorRender::class.java, EntityMetaTag.Fluid) {
     companion object {
         internal fun efficiencyFactorVsLoadFactor(loadFactor: Double) = when (Utils.limit(loadFactor, 0.0, 1.5)) {
             in 0.0..0.1 -> 1.375
@@ -44,7 +48,7 @@ class FuelGeneratorDescriptor(name: String, internal val obj: Obj3D?, internal v
             else -> 1.5
         }
 
-        val TankCapacityInBuckets = 2
+        const val TankCapacity = 2 * Fluid.BUCKET_VOLUME
         val GeneratorBailOutVoltageRatio = 0.5
         val MinimalLoadFractionOfNominalPower = 0.1
         val VoltageStabilizationGracePeriod = 1.0
@@ -76,29 +80,10 @@ class FuelGeneratorDescriptor(name: String, internal val obj: Obj3D?, internal v
         }
     }
 
-    // TODO(1.10): Fix rendering.
-//    override fun handleRenderType(item: ItemStack, type: IItemRenderer.ItemRenderType) = true
-//
-//    override fun shouldUseRenderHelper(
-//        type: IItemRenderer.ItemRenderType, item: ItemStack,
-//        helper: IItemRenderer.ItemRendererHelper) = type != IItemRenderer.ItemRenderType.INVENTORY
-//
-//    override fun renderItem(type: IItemRenderer.ItemRenderType, item: ItemStack, vararg data: Any) = when (type) {
-//        IItemRenderer.ItemRenderType.INVENTORY -> super.renderItem(type, item, *data)
-//        else -> {
-//            objItemScale(obj)
-//            preserveMatrix {
-//                Direction.ZP.glRotateXnRef()
-//                GL11.glTranslatef(0f, -1f, 0f)
-//                GL11.glScalef(0.6f, 0.6f, 0.6f)
-//                draw()
-//            }
-//        }
-//    }
-
     override fun addInformation(itemStack: ItemStack, entityPlayer: EntityPlayer,
                                 list: MutableList<String>, par4: Boolean) {
         super.addInformation(itemStack, entityPlayer, list, par4)
+        list.add(tr("Fill it with a bucket or a pipe, then click it to start."))
 
         list.add(tr("Produces electricity using gasoline."))
         list.add("  " + tr("Nominal voltage: %s V", Utils.plotValue(cable.electricalNominalVoltage)))
@@ -112,9 +97,7 @@ class FuelGeneratorElement(transparentNode: TransparentNode, descriptor_: Transp
     internal var powerSource = PowerSource("powerSource", positiveLoad)
     internal var slowProcess = FuelGeneratorSlowProcess(this)
     internal var descriptor = descriptor_ as FuelGeneratorDescriptor
-    internal val fuels = FuelRegistry.fluidListToFluids(descriptor.fuels)
-    internal var tankLevel = 0.0
-    internal var tankFluid = FluidRegistry.getFluid("lava")
+    internal val tank = PreciseElementFluidHandler(FuelGeneratorDescriptor.TankCapacity)
     internal var on by published(false)
     internal var voltageGracePeriod = 0.0
 
@@ -133,6 +116,8 @@ class FuelGeneratorElement(transparentNode: TransparentNode, descriptor_: Transp
         else -> null
     }
 
+    private fun tankLevel() = tank.fluidAmount.toDouble() / FuelGeneratorDescriptor.TankCapacity
+
     override fun getThermalLoad(side: Direction, lrdu: LRDU): ThermalLoad? = null
 
     override fun getConnectionMask(side: Direction, lrdu: LRDU): Int = when (lrdu) {
@@ -145,12 +130,13 @@ class FuelGeneratorElement(transparentNode: TransparentNode, descriptor_: Transp
 
     override fun multiMeterString(side: Direction) = Utils.plotVolt("U+:", positiveLoad.u) +
         Utils.plotAmpere("I+:", positiveLoad.current) +
-        Utils.plotPercent("Fuel level:", tankLevel)
+        Utils.plotPercent("Fuel level:", tankLevel())
 
 
     override fun thermoMeterString(side: Direction): String? = null
 
     override fun initialize() {
+        tank.setFilter(FuelRegistry.fluidListToFluids(descriptor.fuels))
         descriptor.cable.applyTo(positiveLoad)
         powerSource.setUmax(descriptor.maxVoltage)
         powerSource.setImax(descriptor.nominalPower * 5 / descriptor.maxVoltage)
@@ -164,65 +150,35 @@ class FuelGeneratorElement(transparentNode: TransparentNode, descriptor_: Transp
         stream.writeFloat((positiveLoad.u / descriptor.maxVoltage).toFloat())
     }
 
-    // TODO(1.10): Filling with fuel
-    override fun onBlockActivated(player: EntityPlayer?, side: Direction?, vx: Float, vy: Float, vz: Float): Boolean {
-//        if (!(player?.world?.isRemote ?: true)) {
-//            val bucket = player?.heldItemMainhand
-//            if (FluidContainerRegistry.isBucket(bucket) && FluidContainerRegistry.isFilledContainer(bucket)) {
-//                val deltaLevel = 1.0 / FuelGeneratorDescriptor.TankCapacityInBuckets;
-//                if (tankLevel <= 1.0 - deltaLevel) {
-//                    val fluidStack = FluidContainerRegistry.getFluidForFilledItem(bucket)
-//                    if (fluidStack != null && (fluidStack.fluidID == tankFluid || tankLevel <= 0.0) &&
-//                        fluidStack.fluidID in fuels) {
-//                        tankFluid = fluidStack.fluidID
-//                        tankLevel += deltaLevel
-//                        if (player != null && !player.capabilities.isCreativeMode) {
-//                            val emptyBucket = FluidContainerRegistry.drainFluidContainer(bucket);
-//                            val slot = player.inventory.currentItem
-//                            player.inventory.setInventorySlotContents(slot, emptyBucket)
-//                        }
-//
-//                        return true;
-//                    }
-//                }
-//            } else {
-//                if (Items.multiMeterElement.checkSameItemStack(player?.currentEquippedItem) ||
-//                    Items.thermometerElement.checkSameItemStack(player?.currentEquippedItem) ||
-//                    Items.allMeterElement.checkSameItemStack(player?.currentEquippedItem)) {
-//                    return false
-//                }
-//
-//                if (on) {
-//                    on = false
-//                } else {
-//                    if (tankLevel > 0) {
-//                        on = true
-//                        voltageGracePeriod = FuelGeneratorDescriptor.VoltageStabilizationGracePeriod
-//                    }
-//                }
-//                return true
-//            }
-//        }
-
-        return false
+    /** A bucket or can fills it, anything else but a meter starts and stops it. */
+    override fun onBlockActivated(player: EntityPlayer, side: Direction, vx: Float, vy: Float, vz: Float): Boolean {
+        val hand = EnumHand.MAIN_HAND
+        val held = player.getHeldItem(hand)
+        if (FluidUtil.getFluidHandler(held) != null) return FluidUtil.interactWithFluidHandler(player, hand, tank)
+        if (listOf(Items.multiMeterElement, Items.thermometerElement, Items.allMeterElement).any { it.checkSameItemStack(held) }) return false
+        on = !on && tank.fluidAmount > 0
+        if (on) voltageGracePeriod = FuelGeneratorDescriptor.VoltageStabilizationGracePeriod
+        return true
     }
 
-    override fun readFromNBT(nbt: NBTTagCompound?) {
+    override fun getFluidHandler() = tank
+
+    override fun readFromNBT(nbt: NBTTagCompound) {
         super.readFromNBT(nbt)
-        tankLevel = nbt?.getDouble("tankLevel") ?: 0.0
-        on = nbt?.getBoolean("on") ?: false
+        tank.readFromNBT(nbt, "tank")
+        on = nbt.getBoolean("on")
     }
 
-    override fun writeToNBT(nbt: NBTTagCompound?): NBTTagCompound? {
+    override fun writeToNBT(nbt: NBTTagCompound): NBTTagCompound {
         super.writeToNBT(nbt)
-        nbt?.setDouble("tankLevel", tankLevel)
-        nbt?.setBoolean("on", on)
-        return nbt;
+        tank.writeToNBT(nbt, "tank")
+        nbt.setBoolean("on", on)
+        return nbt
     }
 
     override fun getWaila(): Map<String, String> = mutableMapOf(
         Pair(I18N.tr("State"), if (on) I18N.tr("ON") else I18N.tr("OFF")),
-        Pair(I18N.tr("Fuel level"), Utils.plotPercent("", tankLevel)),
+        Pair(I18N.tr("Fuel level"), Utils.plotPercent("", tankLevel())),
         Pair(I18N.tr("Generated power"), Utils.plotPower("", powerSource.effectiveP)),
         Pair(I18N.tr("Voltage"), Utils.plotVolt("", powerSource.u))
     )
@@ -276,12 +232,10 @@ class FuelGeneratorSlowProcess(internal val generator: FuelGeneratorElement) : I
         if (generator.on) {
             val power = Math.max(generator.powerSource.effectiveP,
                 generator.descriptor.nominalPower * FuelGeneratorDescriptor.MinimalLoadFractionOfNominalPower)
-            generator.tankLevel = Math.max(0.0, generator.tankLevel - time *
-                FuelGeneratorDescriptor.efficiencyFactorVsLoadFactor(power / generator.descriptor.nominalPower) *
-                power / generator.descriptor.tankEnergyCapacity)
-
-            if (generator.tankLevel <= 0) {
-                generator.on = false;
+            val needed = time * power * FuelGeneratorDescriptor.efficiencyFactorVsLoadFactor(power / generator.descriptor.nominalPower) *
+                FuelGeneratorDescriptor.TankCapacity / generator.descriptor.tankEnergyCapacity
+            if (generator.tank.drain(needed) < needed) {
+                generator.on = false
             }
 
             if (generator.voltageGracePeriod > 0) {

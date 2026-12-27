@@ -62,7 +62,7 @@ import mods.eln.sixnode.logicgate.PalDescriptor
 import mods.eln.sixnode.modbusrtu.ModbusRtuDescriptor
 import mods.eln.sixnode.powercapacitorsix.PowerCapacitorSixDescriptor
 import mods.eln.sixnode.powerinductorsix.PowerInductorSixDescriptor
-import mods.eln.sixnode.powersocket.PowerSocketDescriptor
+import mods.eln.sixnode.PowerSocketDescriptor
 import mods.eln.sixnode.resistor.ResistorDescriptor
 import mods.eln.sixnode.thermalcable.ThermalCableDescriptor
 import mods.eln.sixnode.thermalsensor.ThermalSensorDescriptor
@@ -535,12 +535,12 @@ object Descriptors {
     private fun registerPowerSocket(sixNodeItem: SixNodeItem, id: Int) {
         val obj = Eln.obj.getObj("powersocket")
         // LV Power Socket (50V)
-        val powerSocketLV = PowerSocketDescriptor(1, "50V Power Socket", obj, 10)
+        val powerSocketLV = PowerSocketDescriptor("50V Power Socket", obj, "Socket50V", lowVoltageCableDescriptor)
         powerSocketLV.setDefaultIcon("powersocketlv")
         sixNodeItem.addDescriptor(1 + (id shl 6), powerSocketLV)
 
         // MV Power Socket (200V)
-        val powerSocketMV = PowerSocketDescriptor(2, "200V Power Socket", obj, 10)
+        val powerSocketMV = PowerSocketDescriptor("200V Power Socket", obj, "Socket200V", mediumVoltageCableDescriptor)
         powerSocketMV.setDefaultIcon("powersocketmv")
         sixNodeItem.addDescriptor(2 + (id shl 6), powerSocketMV)
     }

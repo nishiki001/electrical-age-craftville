@@ -10,23 +10,23 @@ This list tracks features, bugfixes, and optimizations from the actively maintai
 - [ ] **Steam Generation Logic:** Fixes for steam generation thresholds and power misinterpretation in cables.
 - [ ] **Thermal System Fixes:** Negative thermal power now correctly causes negative temperatures.
 - [ ] **DC/DC Converter Rewrite:** Logic rewritten in Kotlin (was previously causing world corruption in some cases).
-- [ ] **Variable DC/DC Converter:** Port the boost/buck logic and orientation-based control.
-- [ ] **Clutch Logic Revamp:** Fixes for clutches not allowing shafts to rotate after being disengaged.
+- [x] **Variable DC/DC Converter:** Port the boost/buck logic and orientation-based control.
+- [x] **Clutch Logic Revamp:** Fixes for clutches not allowing shafts to rotate after being disengaged.
 
 ## 🟡 High Priority: Features & Content
 - [ ] **Electrical Integration API (v1):** A stable API for other mods to interact with ELN's electrical domain (16-channel signal bus support, etc.).
-- [ ] **Rotary Motor:** High-power fuel-based motor (24mB/t) with specific efficiency curves.
-- [ ] **Thermal Heat Exchanger:** Allows conversion between IC2 Coolant and ELN Heat, and Water to Steam.
-- [ ] **Advanced Shaft Objects:**
-    - [ ] Fixed Shaft (for braking).
-    - [ ] Functional Clutch (proper engagement/disengagement).
+- [x] **Rotary Motor:** High-power fuel-based motor (24mB/t) with specific efficiency curves.
+- [x] **Thermal Heat Exchanger:** Allows conversion between IC2 Coolant and ELN Heat, and Water to Steam.
+- [x] **Advanced Shaft Objects:**
+    - [x] Fixed Shaft (for braking).
+    - [x] Functional Clutch (proper engagement/disengagement).
 - [ ] **Signal Bus System:** 16-channel signal cables and breakout logic.
-- [ ] **Floodlights:** 3D-rotatable directed light projection system (requires advanced beam math).
+- [x] **Floodlights:** 3D-rotatable directed light projection system (requires advanced beam math).
 - [ ] **Config Copy Tool:** Item/Config cloning between machines (Shift+Right Click logic).
 
 ## 🟢 Medium Priority: Improvements & Polish
 - [ ] **Biome & Y-Height Thermals:** Temperature ramps based on biome data and altitude.
-- [ ] **Halogen Bulbs:** Halogen variants.
+- [x] **Halogen Bulbs:** Halogen variants.
 - [ ] **GUI Modernization:**
     - [ ] Horizontal Trackbars.
     - [ ] Multilanguage Tutorial Signs.

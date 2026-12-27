@@ -46,10 +46,7 @@ class ChannelLampElement(node: TransparentNode, descriptor: TransparentNodeDescr
     private fun light() {
         if (--untilSearch < 0) {
             untilSearch = SEARCH_TICKS
-            val here = coordinate()
-            supply = LampSupplyElement.channelMap[channel]
-                ?.filter { it.element.sixNode.coordinate.trueDistanceTo(here) <= it.element.range }
-                ?.minByOrNull { it.element.sixNode.coordinate.trueDistanceTo(here) }
+            supply = LampSupplyElement.nearest(channel, coordinate())
         }
         val on = supply?.takeIf { it.element.getChannelState(it.id) }
         on?.element?.addToRp(RESISTANCE)

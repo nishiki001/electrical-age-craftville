@@ -43,8 +43,8 @@ class ElectricalHumiditySensorDescriptor(name: String, private val obj: Obj3D?) 
         super.addInformation(itemStack, entityPlayer, list, par4)
         list.addAll(tr("Provides an electrical signal\nfor biome relative humidity.").split("\n"))
         list.addAll(tr("Humidity follows day/night\nand rises during rain or snow.").split("\n"))
-        list.add(tr("0%% RH: %1\$V", 0))
-        list.add(tr("100%% RH: %1\$V", Utils.plotValue(Cable.SVU)))
+        list.add(tr("0%% RH: %s V", 0))
+        list.add(tr("100%% RH: %s V", Utils.plotValue(Cable.SVU)))
     }
 
 

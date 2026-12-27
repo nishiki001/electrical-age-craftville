@@ -25,7 +25,6 @@ import mods.eln.sim.Simulator
 import mods.eln.sim.ThermalLoadInitializer
 import mods.eln.sixnode.lampsupply.LampSupplyElement
 import mods.eln.sixnode.modbusrtu.ModbusTcpServer
-import mods.eln.sixnode.powersocket.PowerSocketElement
 import mods.eln.sixnode.tutorialsign.TutorialSignElement
 import mods.eln.sixnode.wirelesssignal.IWirelessSignalSpot
 import mods.eln.sixnode.wirelesssignal.tx.WirelessSignalTxElement
@@ -281,7 +280,6 @@ class Eln {
         WirelessSignalTxElement.channelMap.clear()
         IWirelessSignalSpot.spots.clear()
         LampSupplyElement.channelMap.clear()
-        PowerSocketElement.channelMap.clear()
         playerManager.clear()
     }
 

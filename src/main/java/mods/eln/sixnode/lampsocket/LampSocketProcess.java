@@ -22,7 +22,6 @@ import net.minecraft.util.math.Vec3d;
 import java.io.ByteArrayOutputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
-import java.util.List;
 
 public class LampSocketProcess implements IProcess, INBTTReady {
 
@@ -100,19 +99,7 @@ public class LampSocketProcess implements IProcess, INBTTReady {
             lamp.setIsConnectedToLampSupply(false);
             oldLampSupply = null;
         } else {
-            Coordinate myCoord = lamp.sixNode.coordinate;
-            LampSupplyElement.PowerSupplyChannelHandle best = null;
-            float bestDistance = 10000;
-            List<LampSupplyElement.PowerSupplyChannelHandle> list = LampSupplyElement.channelMap.get(lamp.channel);
-            if (list != null) {
-                for (LampSupplyElement.PowerSupplyChannelHandle s : list) {
-                    float distance = (float) s.element.sixNode.coordinate.trueDistanceTo(myCoord);
-                    if (distance < bestDistance && distance <= s.element.getRange()) {
-                        bestDistance = distance;
-                        best = s;
-                    }
-                }
-            }
+            LampSupplyElement.PowerSupplyChannelHandle best = LampSupplyElement.nearest(lamp.channel, lamp.sixNode.coordinate);
             if (best != null && best.element.getChannelState(best.id)) {
                 if (lampDescriptor != null) {
                     best.element.addToRp(lampDescriptor.getR());

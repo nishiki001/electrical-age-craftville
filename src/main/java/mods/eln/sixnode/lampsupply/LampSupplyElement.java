@@ -3,6 +3,7 @@ package mods.eln.sixnode.lampsupply;
 import mods.eln.Eln;
 import mods.eln.i18n.I18N;
 import mods.eln.init.Config;
+import mods.eln.misc.Coordinate;
 import mods.eln.misc.Direction;
 import mods.eln.misc.LRDU;
 import mods.eln.misc.Utils;
@@ -34,6 +35,7 @@ import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 
+import javax.annotation.Nullable;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
@@ -51,6 +53,7 @@ public class LampSupplyElement extends SixNodeElement {
         public int id;
     }
 
+    private static final ArrayList<PowerSupplyChannelHandle> NONE = new ArrayList<>();
     public static final HashMap<String, ArrayList<PowerSupplyChannelHandle>> channelMap = new HashMap<String, ArrayList<PowerSupplyChannelHandle>>();
 
     public LampSupplyDescriptor descriptor;
@@ -169,6 +172,21 @@ public class LampSupplyElement extends SixNodeElement {
             }
 
         }
+    }
+
+    /** The nearest supply that sends on this channel and reaches this far, whether it is switched on or not. */
+    @Nullable
+    public static PowerSupplyChannelHandle nearest(String channel, Coordinate from) {
+        PowerSupplyChannelHandle best = null;
+        double bestDistance = Double.MAX_VALUE;
+        for (PowerSupplyChannelHandle supply : channelMap.getOrDefault(channel, NONE)) {
+            double distance = supply.element.sixNode.coordinate.trueDistanceTo(from);
+            if (distance < bestDistance && distance <= supply.element.getRange()) {
+                bestDistance = distance;
+                best = supply;
+            }
+        }
+        return best;
     }
 
     static void channelRegister(LampSupplyElement tx, int id, String channel) {

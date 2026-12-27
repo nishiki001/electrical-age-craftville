@@ -44,8 +44,8 @@ class ThermometerSensorDescriptor(name: String, private val obj: Obj3D?) : SixNo
         list.addAll(tr("Provides an electrical signal\nfor biome temperature.").split("\n"))
         list.addAll(tr("Set min/max values in GUI\nto map temperature to output.").split("\n"))
         list.add(tr("Default range: -40C to 50C"))
-        list.add(tr("0%% output: %1\$V", 0))
-        list.add(tr("100%% output: %1\$V", Utils.plotValue(Cable.SVU)))
+        list.add(tr("0%% output: %s V", 0))
+        list.add(tr("100%% output: %s V", Utils.plotValue(Cable.SVU)))
     }
 
 

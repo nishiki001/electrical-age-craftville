@@ -108,22 +108,12 @@ class EmergencyLampElement(sixNode: SixNode, side: Direction, descriptor: SixNod
 
     val process = IProcess { deltaT ->
         if (!poweredByCable) {
-            var closestPowerSupply: LampSupplyElement.PowerSupplyChannelHandle? = null
-            var closestDistance = 10000f
-
-            LampSupplyElement.channelMap[channel]?.forEach {
-                val distance = it.element.sixNode.coordinate.trueDistanceTo(sixNode.coordinate).toFloat()
-                if (distance < closestDistance && distance <= it.element.range) {
-                    closestDistance = distance
-                    closestPowerSupply = it
-                }
-            }
-
+            val closestPowerSupply = LampSupplyElement.nearest(channel, sixNode.coordinate)
             if (closestPowerSupply != null) {
                 isConnectedToLampSupply = true
-                if (closestPowerSupply!!.element.getChannelState(closestPowerSupply!!.id)) {
-                    closestPowerSupply!!.element.addToRp(chargingResistor.r)
-                    load.state = closestPowerSupply!!.element.powerLoad.state
+                if (closestPowerSupply.element.getChannelState(closestPowerSupply.id)) {
+                    closestPowerSupply.element.addToRp(chargingResistor.r)
+                    load.state = closestPowerSupply.element.powerLoad.state
                 } else {
                     load.state = 0.0
                 }

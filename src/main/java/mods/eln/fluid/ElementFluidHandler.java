@@ -45,6 +45,10 @@ public class ElementFluidHandler implements IFluidHandler, INBTTReady {
         fluid_heat_mb = (float) FuelRegistry.INSTANCE.heatEnergyPerMilliBucket(fluid);
     }
 
+    public int getFluidAmount() {
+        return tank.getFluidAmount();
+    }
+
     @Override
     public int fill(FluidStack resource, boolean doFill) {
         if (tank.getFluidAmount() > 0) {

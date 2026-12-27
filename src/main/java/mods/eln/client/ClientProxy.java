@@ -1,5 +1,6 @@
 package mods.eln.client;
 
+import java.util.Collections;
 import mods.eln.CommonProxy;
 import mods.eln.Eln;
 import mods.eln.init.ElnContent;
@@ -61,6 +62,9 @@ public class ClientProxy extends CommonProxy {
                 registerSimpleModel(item);
             }
         }
+
+        // It is never drawn, so it needs no models for its states.
+        ModelLoader.setCustomStateMapper(ModBlock.lightBlock, block -> Collections.emptyMap());
 
         // Register ItemBlocks for standard blocks
         for (Block block : ElnContent.registeredBlocks) {

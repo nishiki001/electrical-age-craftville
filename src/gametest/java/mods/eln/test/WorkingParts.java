@@ -72,6 +72,8 @@ class WorkingParts {
         arcFurnace(0, false);
         floodlight();
         channelLamps();
+        fuelGenerator();
+        powerSocket();
         farmingLamp();
         exchanger(FluidRegistry.WATER, 400, "steam", true);
         exchanger(FluidRegistry.WATER, 20, "steam", false);
@@ -244,19 +246,71 @@ class WorkingParts {
         check(190, "the light of the floodlight stays behind", () -> lights(floor.up()) == 0);
     }
 
-    /** One supply lights the lamps on its channel, and a tree nobody sends to stays dark. */
-    private void channelLamps() {
-        BlockPos floor = floor(), dark = floor();
+    /** It runs from a full tank and a click, and stops for the next click. */
+    private void fuelGenerator() {
+        BlockPos floor = floor(), dry = floor();
+        Fluid fuel = FluidRegistry.getFluid("fuel_light");
+        for (BlockPos pos : new BlockPos[]{floor, dry}) {
+            put(ElnTests.part("50V Fuel Generator"), pos);
+            if (pos == floor) {
+                element(pos.up()).getFluidHandler().fill(new FluidStack(fuel, 1000), true);
+            }
+            element(pos.up()).onBlockActivated(FakePlayerFactory.getMinecraft(world()), Direction.YP, 0, 0, 0);
+        }
+        TransparentNodeElement generator = element(floor.up());
+        check(100, "the fuel generator gives no power", () -> {
+            boolean runs = generator.getElectricalLoad(generator.front, LRDU.Down).getU() > 45;
+            generator.onBlockActivated(FakePlayerFactory.getMinecraft(world()), Direction.YP, 0, 0, 0);
+            return runs && generator.getFluidHandler().drain(1000, false).amount < 1000;
+        });
+        check(190, "the fuel generator does not stop", () -> !generator.writeToNBT(new NBTTagCompound()).getBoolean("on"));
+        check(190, "the fuel generator runs on nothing", () -> !element(dry.up()).writeToNBT(new NBTTagCompound()).getBoolean("on"));
+    }
+
+    /** A lamp supply on 200 V, sending on this channel. */
+    private static SixNodeElement supply(BlockPos floor, String channel) {
         put(ElnTests.part("Lamp Supply"), floor);
         SixNodeElement supply = onFloor(floor);
         fill(supply.getInventory(), 0, part("Medium Voltage Cable", 4));
-        NBTTagCompound channel = supply.writeToNBT(new NBTTagCompound());
-        channel.setString("entry_p0", "light");
-        supply.readFromNBT(channel);
+        NBTTagCompound nbt = supply.writeToNBT(new NBTTagCompound());
+        nbt.setString("entry_p0", channel);
+        supply.readFromNBT(nbt);
         for (EnumFacing side : EnumFacing.HORIZONTALS) {
             source(floor.offset(side), 200);
         }
         supply.sixNode.reconnect();
+        return supply;
+    }
+
+    private static SixNodeElement socket(String name, BlockPos floor, String channel) {
+        put(ElnTests.part(name), floor);
+        SixNodeElement socket = onFloor(floor);
+        NBTTagCompound nbt = socket.writeToNBT(new NBTTagCompound());
+        nbt.setString("channel", channel);
+        socket.readFromNBT(nbt);
+        return socket;
+    }
+
+    /** The socket gives 200 V and the supply feels what is drawn there. The wrong voltage or channel gives nothing. */
+    private void powerSocket() {
+        BlockPos floor = floor();
+        SixNodeElement supply = supply(floor, "house");
+        SixNodeElement socket = socket("200V Power Socket", floor.south(5), "house");
+        SixNodeElement small = socket("50V Power Socket", floor.south(5).east(3), "house");
+        SixNodeElement other = socket("200V Power Socket", floor.south(5).west(3), "garden");
+        put(ElnTests.part("200V Compressor"), floor.south(5).east());
+        IInventory press = inventory(floor.south(5).east().up());
+        fill(press, press.getSizeInventory() - 2, new ItemStack(Blocks.SAND, 64));
+        check(100, "the power socket is dead", () -> socket.getElectricalLoad(LRDU.Down).getU() > 150);
+        check(100, "the lamp supply does not feel the socket", () -> supply.getElectricalLoad(supply.front).getCurrent() > 0.5);
+        check(100, "the 50 V socket takes 200 V", () -> small.getElectricalLoad(LRDU.Down).getU() < 1);
+        check(100, "a socket works on the wrong channel", () -> other.getElectricalLoad(LRDU.Down).getU() < 1);
+    }
+
+    /** One supply lights the lamps on its channel, and a tree nobody sends to stays dark. */
+    private void channelLamps() {
+        BlockPos floor = floor(), dark = floor();
+        supply(floor, "light");
         BlockPos wall = floor.up(2).south(4);
         world().setBlockState(wall, Blocks.STONE.getDefaultState(), 2);
         put(ElnTests.part("Wall Street Light"), wall, EnumFacing.NORTH);

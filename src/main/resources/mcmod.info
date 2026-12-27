@@ -4,7 +4,7 @@
         "version": "${version}",
         "mcversion": "${mcversion}",
         "name":"Electrical Age: Craftville Edition",
-        "url":"https://github.com/brambora69123/electrical-age-rewired/",
+        "url":"https://github.com/nishiki001/electrical-age-craftville",
 		"credits": "The Electrical Age team, who also own the models and most of the art, and the Re-Wired team",
         "logoFile": "assets/eln/logo.png",
         "requiredMods":[

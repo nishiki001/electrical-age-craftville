@@ -86,7 +86,7 @@ With water in it and a heat furnace behind it, it makes steam for a steam turbin
 
 ## Sun, wind and water
 
-Solar panels want the open sky. The fixed ones have a plus on one side and a minus on the other: if you read less than 0 V, that is the minus, and a Ground Cable belongs there. The rotating ones follow the sun with a Solar Tracker inside. The wind turbine wants height and free air around it, and the Anemometer tells you how much wind there is. The water turbine stands where water flows past.
+Solar panels want the open sky. The fixed ones have a plus on one side and a minus on the other: if you read less than 0 V, that is the minus, and a Ground Cable belongs there. The rotating ones follow the sun with a Solar Tracker inside. The wind turbine wants height and free air around it, and the Anemometer tells you how much wind there is. It gives direct voltage that goes up and down with the wind, 59 V at most. Its rotor always faces the same way, and the Wrench turns the side for the cable. The water turbine stands where water flows past.
 
 *Solar Tracker, Water Turbine, Small Solar Panel, Small Rotating Solar Panel, 2x3 Solar Panel, 2x3 Rotating Solar Panel, Wind Turbine*
 

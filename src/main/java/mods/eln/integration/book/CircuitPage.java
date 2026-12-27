@@ -29,8 +29,8 @@ public class CircuitPage extends LivePage {
     private static final ResourceLocation SYMBOLS = new ResourceLocation(Eln.MODID, "textures/gui/circuit.png");
     private static final List<String> NAMES = Arrays.asList("source", "generator", "ground", "lamp", "lampon", "resistor", "coil", "capacitor",
         "diode", "open", "closed", "relayopen", "relayclosed", "chip", "trimmer", "probe", "logger", "swing");
-    /** Room for a circuit, the size of a block, and the height of the graph. */
-    private static final int HEIGHT = 76, BLOCK = 16, GRAPH = 30;
+    /** Room for a circuit, more of it if there is no hint, the size of a block, the edge above it for labels, and the height of the graph. */
+    private static final int HEIGHT = 76, HINT = 9, BLOCK = 16, EDGE = 4, GRAPH = 30;
     /** Where the button is that turns symbols into blocks. */
     private static final int BUTTON = 131;
     /** Whether all pages show blocks, as the reader left it. */
@@ -55,7 +55,7 @@ public class CircuitPage extends LivePage {
     @Override
     public void onDisplayed(IComponentRenderContext context) {
         running = new Circuit(Circuit.PLANS.get(circuit));
-        scale = Math.min(1, Math.min((float) WIDTH / (running.width * BLOCK), (float) HEIGHT / (running.height * BLOCK)));
+        scale = Math.min(1, Math.min((float) WIDTH / (running.width * BLOCK), (float) (HEIGHT - EDGE + (running.plan.hint.isEmpty() ? HINT : 0)) / (running.height * BLOCK)));
         begin();
         touched = false;
     }
@@ -65,19 +65,24 @@ public class CircuitPage extends LivePage {
     }
 
     private int below() {
-        return top + (int) Math.ceil(running.height * BLOCK * scale) + 4;
+        return top + EDGE + (int) Math.ceil(running.height * BLOCK * scale) + 4;
     }
 
     @Override
     public void render(IComponentRenderContext context, float partial, int mouseX, int mouseY) {
         run();
         GlStateManager.pushMatrix();
-        GlStateManager.translate(columns(), top, 0);
+        GlStateManager.translate(columns(), top + EDGE, 0);
         GlStateManager.scale(scale, scale, 1);
-        drawFloor();
+        if (blocks) {
+            drawFloor();
+        }
         running.wires.forEach(this::drawWire);
-        running.tiles.forEach(this::drawTile);
         running.wires.forEach(this::drawDots);
+        running.tiles.forEach(this::drawTile);
+        if (!blocks) {
+            running.tiles.forEach(tile -> drawLabel(context.getFont(), tile));
+        }
         GlStateManager.popMatrix();
         FontRenderer font = context.getFont();
         boolean unicode = font.getUnicodeFlag();
@@ -111,7 +116,7 @@ public class CircuitPage extends LivePage {
     private Circuit.Tile under(IComponentRenderContext context, int mouseX, int mouseY) {
         int size = Math.round(BLOCK * scale);
         for (Circuit.Tile tile : running.tiles) {
-            if (context.isAreaHovered(mouseX, mouseY, (int) (columns() + tile.x * BLOCK * scale), (int) (top + tile.y * BLOCK * scale), size, size)) {
+            if (context.isAreaHovered(mouseX, mouseY, (int) (columns() + tile.x * BLOCK * scale), (int) (top + EDGE + tile.y * BLOCK * scale), size, size)) {
                 return tile;
             }
         }
@@ -142,21 +147,29 @@ public class CircuitPage extends LivePage {
 
     /** Whether cables reach the middle of this block. Every other part has its own lines in its picture. */
     private static boolean open(Circuit.Tile tile) {
-        return tile.isCable() || symbol(tile).equals("source") || symbol(tile).startsWith("lamp");
+        return tile.isCable() || upright(tile) || symbol(tile).startsWith("lamp");
+    }
+
+    /** Whether its picture always stands the same way, with the ground below. */
+    private static boolean upright(Circuit.Tile tile) {
+        return symbol(tile).matches("source|generator|ground");
     }
 
     private void drawWire(Circuit.Wire wire) {
         double x = (wire.from.x + 0.5) * BLOCK, y = (wire.from.y + 0.5) * BLOCK;
         int dx = wire.side.getXOffset(), dy = wire.side.getZOffset();
         double from = open(wire.from) ? -1 : BLOCK / 2.0, to = open(wire.to) ? BLOCK + 1 : BLOCK / 2.0;
-        double thick = wire.signal ? 0.75 : 1.5;
+        double thick = !blocks ? 0.55 : wire.signal ? 0.75 : 1.5;
         rect(x + dx * from - dy * thick, y + dy * from - dx * thick, x + dx * to + dy * thick, y + dy * to + dx * thick, color(wire));
     }
 
     private int color(Circuit.Wire wire) {
         double most = wire.signal ? 5 : running.plan.top;
         double part = Math.min(Math.abs(wire.from.getU(wire.side)) / most, 1);
-        return wire.signal ? mix(0xFF8FA4C4, 0xFF2D6BE0, part) : mix(0xFF7D7F86, 0xFFD23C28, part);
+        if (blocks) {
+            return wire.signal ? mix(0xFF8FA4C4, 0xFF2D6BE0, part) : mix(0xFF7D7F86, 0xFFD23C28, part);
+        }
+        return wire.signal ? mix(0xFF5A7096, 0xFF2D6BE0, part) : mix(0xFF26282E, 0xFFC8321E, part);
     }
 
     private static int mix(int cold, int hot, double part) {
@@ -176,7 +189,7 @@ public class CircuitPage extends LivePage {
                 continue;
             }
             double x = (wire.from.x + 0.5) * BLOCK + wire.side.getXOffset() * way, y = (wire.from.y + 0.5) * BLOCK + wire.side.getZOffset() * way;
-            rect(x - 1, y - 1, x + 1, y + 1, 0xFFFFF3B0);
+            rect(x - 1, y - 1, x + 1, y + 1, blocks ? 0xFFFFF3B0 : 0xFFE08A00);
         }
     }
 
@@ -218,6 +231,10 @@ public class CircuitPage extends LivePage {
 
     private void drawTile(Circuit.Tile tile) {
         if (tile.isCable()) {
+            if (!blocks && tile.joints > 2) {
+                double x = (tile.x + 0.5) * BLOCK, y = (tile.y + 0.5) * BLOCK;
+                rect(x - 1.5, y - 1.5, x + 1.5, y + 1.5, 0xFF26282E);
+            }
             return;
         }
         EnumFacing to = tile.part.to;
@@ -231,10 +248,8 @@ public class CircuitPage extends LivePage {
             drawHint(tile, symbol);
             return;
         }
-        if (symbol.equals("ground")) {
-            // Its picture hangs from above.
-            to = running.wires.stream().filter(wire -> wire.from == tile || wire.to == tile).findFirst()
-                .map(wire -> wire.from == tile ? wire.side.rotateY() : wire.side.rotateYCCW()).orElse(EnumFacing.EAST);
+        if (upright(tile)) {
+            to = EnumFacing.EAST;
         }
         GlStateManager.pushMatrix();
         GlStateManager.translate((tile.x + 0.5) * BLOCK, (tile.y + 0.5) * BLOCK, 0);
@@ -256,6 +271,40 @@ public class CircuitPage extends LivePage {
         GlStateManager.enableCull();
         GlStateManager.popMatrix();
         drawHint(tile, symbol);
+    }
+
+    /** Its name or its size, small, above it or beside it, and never where its gate is. */
+    private void drawLabel(FontRenderer font, Circuit.Tile tile) {
+        String text = tile.part.label != null ? tile.part.label : size(tile);
+        if (text.isEmpty()) {
+            return;
+        }
+        float small = 0.5F / scale;
+        double wide = font.getStringWidth(text) * small, x = (tile.x + 0.5) * BLOCK, y = (tile.y + 0.5) * BLOCK;
+        if (tile.part.to.getAxis() == EnumFacing.Axis.X) {
+            x -= wide / 2;
+            y -= 6 + 8 * small;
+        } else {
+            // A capacitor stands left of its load, whose label is between them.
+            boolean before = tile.part.gate == EnumFacing.EAST || tile.part.gate == null && (tile.x == running.width - 1 || tile.body instanceof Capacitor);
+            x += before ? -6 - wide : 6;
+            y -= 4 * small;
+        }
+        GlStateManager.pushMatrix();
+        GlStateManager.translate(x, y, 0);
+        GlStateManager.scale(small, small, 1);
+        font.drawString(text, 0, 0, 0x26282E);
+        GlStateManager.popMatrix();
+    }
+
+    private static String size(Circuit.Tile tile) {
+        if (tile.body instanceof Inductor) {
+            return Utils.plotValue(((Inductor) tile.body).getL(), "H").trim();
+        }
+        if (tile.body instanceof Capacitor) {
+            return Utils.plotValue(((Capacitor) tile.body).getC(), "F").trim();
+        }
+        return tile.part.part.equals("Resistor") ? Utils.plotOhm(((Resistor) tile.body).getR()).trim() : "";
     }
 
     /** A frame around what wants to be clicked. */
@@ -321,12 +370,8 @@ public class CircuitPage extends LivePage {
         for (Map.Entry<String, Integer> held : tile.part.holds.entrySet()) {
             lines.add("§7" + held.getValue() + " x " + Circuit.stack(held.getKey(), 1).getDisplayName());
         }
-        if (tile.body instanceof Inductor) {
-            lines.add("§7" + Utils.plotValue(((Inductor) tile.body).getL(), "H"));
-        } else if (tile.body instanceof Capacitor) {
-            lines.add("§7" + Utils.plotValue(((Capacitor) tile.body).getC(), "F"));
-        } else if (tile.part.part.equals("Resistor")) {
-            lines.add("§7" + Utils.plotOhm(((Resistor) tile.body).getR()));
+        if (!size(tile).isEmpty()) {
+            lines.add("§7" + size(tile));
         }
         double in = tile.getU(tile.part.to.getOpposite()), out = tile.getU(tile.part.to);
         boolean twoPole = tile.body instanceof Resistor || tile.body instanceof Inductor || tile.body instanceof Capacitor;

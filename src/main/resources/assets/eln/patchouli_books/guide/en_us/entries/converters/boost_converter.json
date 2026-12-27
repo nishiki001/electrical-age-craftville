@@ -16,15 +16,23 @@
     },
     {
       "type": "text",
-      "text": "1 x 50V Fuel Generator$(br)1 x Power Inductor with 13 Copper Cable and Optimal Ferromagnetic Core$(br)5 x Medium Voltage Cable$(br)1 x 10A Diode$(br)1 x Signal Trimmer$(br)1 x Oscillator Chip$(br)1 x Medium Voltage Relay$(br)1 x Power Capacitor with 7 Redstone and 4 Dielectric$(br)1 x Resistor with 48 Coal Dust$(br)3 x Ground Cable"
+      "text": "1 x 50V Fuel Generator$(br)1 x Power Inductor with 13 Copper Cable and Optimal Ferromagnetic Core$(br)10 x Medium Voltage Cable$(br)1 x 10A Diode$(br)1 x Signal Trimmer$(br)1 x Oscillator Chip$(br)1 x Medium Voltage Relay$(br)1 x Power Capacitor with 7 Redstone and 4 Dielectric$(br)1 x Resistor with 48 Coal Dust"
     },
     {
       "type": "text",
-      "text": "$(l)Build it$()$(br)1. The upper row first: generator, coil, two cables, diode, three cables.$(br)2. The relay goes from the first cable behind the coil to a Ground Cable. Not back to the generator!$(br)3. Trimmer, oscillator and relay in a row. The trimmer lies at the back of the chip, and the chip's front looks at the relay's front."
+      "text": "1 x Ground Cable"
     },
     {
       "type": "text",
-      "text": "4. The capacitor and the resistor go from the output to the ground. The resistor is your load.$(br)5. Fill the windows as the list says, set the trimmer to 4 V, and start the generator.$(br2)$(l)Never run it without a load.$() With nothing to take the power, the voltage climbs until something breaks."
+      "text": "$(l)Build it$()$(br)1. The upper row: generator, coil, two cables, diode, three cables.$(br)2. The lower row: plain cables with one Ground Cable at the end. That is the ground for everything.$(br)3. The relay leads from the first cable behind the coil down to the ground.$(br)4. Trimmer, oscillator and relay in a row."
+    },
+    {
+      "type": "text",
+      "text": "The trimmer lies at the back of the chip, and the chip's front looks at the relay's front."
+    },
+    {
+      "type": "text",
+      "text": "5. The capacitor and the resistor lead from the output down to the lower row. The resistor is your load.$(br)6. Fill the windows as the list says, set the trimmer to 4 V, and start the generator.$(br2)$(l)Never run it without a load.$() With nothing to take the power, the voltage climbs until something breaks."
     },
     {
       "type": "text",

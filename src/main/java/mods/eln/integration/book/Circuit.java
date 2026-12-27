@@ -75,6 +75,8 @@ public final class Circuit {
         /** What a source gives, or what a probe calls full. */
         public double volts;
         public boolean closed;
+        /** A name for the text of the page to speak of it. */
+        public String label;
     }
 
     public static final class Trace {
@@ -99,6 +101,8 @@ public final class Circuit {
         final VoltageState[] sides = new VoltageState[4];
         private final int[] kinds = new int[4];
         private double resistance = cable.electricalRs;
+        /** How many wires meet here. */
+        int joints;
         /** What the current flows through, if it is one thing. */
         @Nullable
         Bipole body;
@@ -345,6 +349,8 @@ public final class Circuit {
                 if (next != null && (tile.kinds[side.getHorizontalIndex()] & next.kinds[side.getOpposite().getHorizontalIndex()]) != 0) {
                     Wire touch = new Wire(tile, next, side);
                     wires.add(touch);
+                    tile.joints++;
+                    next.joints++;
                     solver.addComponent(touch.link);
                 }
             }

@@ -11,3 +11,5 @@ They should be attributed to the Electrical Age team, with the following excepti
 - `items/`: pictures by Guillermo Guso from the Noun Project
 
 These are in the public domain: `blocks/smallsolarpanel.png`, `blocks/smallrotatingsolarpanel.png` and `blocks/2x3rotatingsolarpanel.png`.
+
+The logo, `src/main/resources/assets/eln/logo.png`, was drawn for this fork by nishiki001 and Claude and is under the MIT licence.

@@ -9,14 +9,19 @@ original [Electrical Age](https://github.com/Electrical-Age/ElectricalAge). It w
 Re-Wired carries on the unfinished 1.12.2 branch that the original team left in 2019, and this fork carries on Re-Wired. Most of what is
 new here was brought over from the original 1.7.10 mod.
 
-## Please fork this
+## Please adopt it
 
-This fork lays the groundwork: the content of the 1.7.10 mod runs on 1.12.2 again. Its authors will probably not have the time and
-energy to keep it in step with the 1.7.10 mod, which is still being worked on.
+The original team has an [alpha for Minecraft 26.3](https://github.com/Electrical-Age/ElectricalAge). If you would still like to see
+Electrical Age maintained on 1.12.2, we would greatly appreciate your help: fork this mod and work on it, alone or as a group. Nobody has
+to ask first. The licence at the end of this page is the only condition.
 
-So you are not just allowed to fork it, you are encouraged to. Take it over, get together with others, and maintain it in line with the
-current 1.7.10 version. Nobody has to ask first, and we would be very happy if somebody adopted it. The licence at the end of this page
-is the only condition.
+We will probably not have the time to keep it in step with the 1.7.10 mod ourselves. Our first concern is that it works in Craftville.
+
+## Problems and pull requests
+
+- A problem with this fork: [tell us](https://github.com/nishiki001/electrical-age-craftville/issues), also when you play without Craftville.
+- A problem with Re-Wired itself: [tell Re-Wired](https://github.com/brambora69123/electrical-age-rewired/issues).
+- Pull requests are welcome, and we will do our best to review them.
 
 ## What is different
 
@@ -63,4 +68,4 @@ every part, writes the results to the log and stops. Start the server with `-Del
 By the Electrical Age team (Dolu1990, lambdaShade, cm0x4D, metc, Baughn and many others) and the Re-Wired team (brambora69123).
 The code is under the LGPL 3.0. All 3D models and most textures belong to the Electrical Age team and are
 under CC BY-NC-SA 3.0, which does not allow commercial use. A few pictures are by others or in the public domain:
-[LICENSE.md](LICENSE.md) names them.
+[LICENSE.md](LICENSE.md) names them. Because of this licence, we earn nothing from this mod.

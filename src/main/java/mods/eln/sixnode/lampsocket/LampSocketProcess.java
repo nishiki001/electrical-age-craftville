@@ -258,7 +258,7 @@ public class LampSocketProcess implements IProcess, INBTTReady {
 
             updateLifeTimeout += deltaT;
             if (updateLifeTimeout > updateLifeTimeoutMax &&
-                !(lampDescriptor.type == Type.LED && Config.INSTANCE.getLedLampInfiniteLife())) {
+                !(lampDescriptor.type == Type.LED && Config.ledLampInfiniteLife)) {
                 // Utils.println("aging");
                 updateLifeTimeout -= updateLifeTimeoutMax;
                 double lifeLost = overFactor * updateLifeTimeoutMax / lampDescriptor.nominalLife;

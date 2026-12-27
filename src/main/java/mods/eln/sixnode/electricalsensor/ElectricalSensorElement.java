@@ -162,7 +162,7 @@ public class ElectricalSensorElement extends SixNodeElement {
     public Map<String, String> getWaila() {
         Map<String, String> info = new HashMap<String, String>();
         info.put(I18N.tr("Output voltage"), Utils.plotVolt("", outputGate.getU()));
-        if (Config.INSTANCE.getWailaEasyMode()) {
+        if (Config.wailaEasyMode) {
             switch (typeOfSensor) {
                 case voltageType:
                     info.put(I18N.tr("Measured voltage"), Utils.plotVolt("", aLoad.getU()));

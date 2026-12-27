@@ -1,5 +1,29 @@
-// You may write any gradle buildscript component in this file
-// This file is automatically applied after build.gradle + dependencies.gradle is ran
+// In-game tests: a separate mod that builds real multi-farms on a server with the full pack. Never shipped.
+sourceSets {
+    gametest {
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    }
+}
 
-// If you wish to use the default helper methods, uncomment the line below
-// apply from: 'gradle/scripts/helpers.gradle'
+def gametestJar = tasks.register('gametestJar', Jar) {
+    archiveClassifier.set('gametest-dev')
+    from sourceSets.gametest.output
+}
+
+def release = tasks.named('reobfJar').get()
+
+// Scripts applied from a file cannot import plugin classes, so the task type comes from the existing task.
+tasks.register('reobfGametestJar', release.class.superclass) {
+    group 'verification'
+    description 'Builds the test mod: put it next to the mod on a server and start it'
+    dependsOn gametestJar
+    inputJar.set(gametestJar.flatMap { it.archiveFile })
+    archiveClassifier.set('gametest')
+    mcVersion.set(release.mcVersion)
+    srg.set(release.srg)
+    fieldCsv.set(release.fieldCsv)
+    methodCsv.set(release.methodCsv)
+    exceptorCfg.set(release.exceptorCfg)
+    recompMcJar.set(release.recompMcJar)
+    referenceClasspath.from(release.referenceClasspath, sourceSets.main.output)
+}

@@ -228,7 +228,7 @@ public class LampSupplyElement extends SixNodeElement {
             }
         }
         info.put(I18N.tr("Total power"), Utils.plotPower("", powerLoad.getU() * powerLoad.getI()));
-        if (Config.INSTANCE.getWailaEasyMode()) {
+        if (Config.wailaEasyMode) {
             info.put(I18N.tr("Voltage"), Utils.plotVolt("", powerLoad.getU()));
         }
         return info;

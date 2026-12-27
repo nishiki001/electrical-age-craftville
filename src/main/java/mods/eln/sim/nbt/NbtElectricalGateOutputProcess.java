@@ -25,7 +25,7 @@ public class NbtElectricalGateOutputProcess extends Capacitor implements INBTTRe
 
     public void setHighImpedance(boolean enable) {
         this.highImpedance = enable;
-        double baseC = Cable.gateOutputCurrent / Config.INSTANCE.getElectricalFrequency() / Cable.SVU;
+        double baseC = Cable.gateOutputCurrent / Config.electricalFrequency / Cable.SVU;
         if (enable) {
             setC(baseC / 1000);
         } else {

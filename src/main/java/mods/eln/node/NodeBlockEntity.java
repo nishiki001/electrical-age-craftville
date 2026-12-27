@@ -295,7 +295,7 @@ public abstract class NodeBlockEntity extends TileEntity implements ITileEntityS
             if (bytes.length > 0 && world.isRemote) {
                 Minecraft.getMinecraft().addScheduledTask(() -> {
                     DataInputStream dataInputStream = new DataInputStream(new ByteArrayInputStream(bytes));
-                    Eln.packetHandler.packetRx(dataInputStream, null, Minecraft.getMinecraft().player);
+                    Eln.packetHandler.packetRx(dataInputStream, null, mods.eln.misc.UtilsClient.getClientPlayer());
                 });
             } else if (bytes.length > 0) {
                 DataInputStream dataInputStream = new DataInputStream(new ByteArrayInputStream(bytes));
@@ -313,7 +313,7 @@ public abstract class NodeBlockEntity extends TileEntity implements ITileEntityS
                 if (bytes.length > 0) {
                     Minecraft.getMinecraft().addScheduledTask(() -> {
                         DataInputStream dataInputStream = new DataInputStream(new ByteArrayInputStream(bytes));
-                        Eln.packetHandler.packetRx(dataInputStream, net, Minecraft.getMinecraft().player);
+                        Eln.packetHandler.packetRx(dataInputStream, net, mods.eln.misc.UtilsClient.getClientPlayer());
                     });
                 }
             }

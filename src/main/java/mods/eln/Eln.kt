@@ -36,6 +36,7 @@ import net.minecraft.init.Blocks
 import net.minecraft.item.Item
 import net.minecraft.item.ItemArmor
 import net.minecraft.item.ItemStack
+import net.minecraftforge.oredict.OreDictionary
 import net.minecraftforge.fml.common.FMLCommonHandler
 import net.minecraftforge.fml.common.Mod
 import net.minecraftforge.fml.common.SidedProxy
@@ -129,9 +130,6 @@ class Eln {
         // Register with Waila for integration
         registerWailaIntegration()
 
-        // Initialize ore dictionary integration
-        initOreDictionary()
-
         logger.info("Electrical Age initialization complete")
     }
 
@@ -145,9 +143,6 @@ class Eln {
 
         // Check for mod compatibility
         checkModCompatibility()
-
-        // Verify recipes
-        checkRecipes()
 
         logger.info("Electrical Age post-initialization complete")
     }
@@ -224,16 +219,11 @@ class Eln {
         // Apply config values to mod fields
         maxSoundDistance = Config.maxSoundDistance
         fuelHeatValueFactor = Config.fuelHeatValueFactor
-        plateConversionRatio = Config.plateConversionRatio
         stdBatteryHalfLife = Config.stdBatteryHalfLife
         batteryCapacityFactor = Config.batteryCapacityFactor
         wailaEasyMode = Config.wailaEasyMode
         explosionEnable = Config.explosionEnable
-        forceOreRegen = Config.forceOreRegen
         debugEnabled = Config.debugEnable
-        versionCheckEnabled = true // Could add config option if needed
-        analyticsEnabled = Config.analyticsEnabled
-        playerUUID = Config.playerUUID
         killMonstersAroundLamps = false // Could add config option
         killMonstersAroundLampsRange = 8 // Could add config option
         noSymbols = false // Could add config option
@@ -272,14 +262,6 @@ class Eln {
     }
 
     /**
-     * Initialize ore dictionary integration
-     */
-    private fun initOreDictionary() {
-        // Ore dictionary handling will be done in ElnContent
-        // This is called after blocks/items are registered
-    }
-
-    /**
      * Check for mod compatibility and set flags accordingly
      */
     private fun checkModCompatibility() {
@@ -288,15 +270,6 @@ class Eln {
 
         // Check for other mods and enable/disable features accordingly
         // This is where we'd handle IC2, OpenComputers, etc.
-    }
-
-    /**
-     * Check if all items have recipes and log warnings for missing ones
-     */
-    private fun checkRecipes() {
-        // This would iterate through all registered descriptors and check for recipes
-        // Implementation depends on how recipes are registered
-        logger.info("Recipe check complete")
     }
 
     /**
@@ -322,10 +295,9 @@ class Eln {
         const val VERSION = mods.eln.misc.Version.VERSION_STRING
         const val ACCEPTABLE_SAVE_VERSIONS = "[2.0)"
         const val ACCEPTABLE_MINECRAFT_VERSION = "1.12.2"
-        const val NAME = "Electrical Age: Re-Wired"
-        const val DEPENDENCIES = "required-after:forge"
+        const val NAME = "Electrical Age: Craftville Edition"
+        const val DEPENDENCIES = "required-after:forge;after:ic2"
         const val URL = "https://github.com/brambora69123/electrical-age-rewired"
-        const val UPDATE_URL = "https://github.com/brambora69123/electrical-age-rewired/releases"
         const val SRC_URL = "https://github.com/brambora69123/electrical-age-rewired"
 
         @JvmField
@@ -414,26 +386,6 @@ class Eln {
 
         // Standalone Items
         @JvmField
-        var swordCopper: Item? = null
-        @JvmField
-        var hoeCopper: Item? = null
-        @JvmField
-        var shovelCopper: Item? = null
-        @JvmField
-        var pickaxeCopper: Item? = null
-        @JvmField
-        var axeCopper: Item? = null
-
-        @JvmField
-        var helmetCopper: ItemArmor? = null
-        @JvmField
-        var plateCopper: ItemArmor? = null
-        @JvmField
-        var legsCopper: ItemArmor? = null
-        @JvmField
-        var bootsCopper: ItemArmor? = null
-
-        @JvmField
         var helmetECoal: ItemArmor? = null
         @JvmField
         var plateECoal: ItemArmor? = null
@@ -484,16 +436,11 @@ class Eln {
         // =====================================================================
         var maxSoundDistance = 16.0
         var fuelHeatValueFactor = 0.0000675
-        var plateConversionRatio = 1
         var stdBatteryHalfLife = 2 * Utils.minecraftDay
         var batteryCapacityFactor = 1.0
         var wailaEasyMode = false
         var explosionEnable = false
-        var forceOreRegen = false
         var debugEnabled = false
-        var versionCheckEnabled = true
-        var analyticsEnabled = true
-        var playerUUID: String? = null
         var killMonstersAroundLamps = false
         var killMonstersAroundLampsRange = 8
         var noSymbols = false
@@ -506,31 +453,14 @@ class Eln {
         fun regenOreScannerFactors() {
             oreScannerConfig.clear()
 
-            // Add vanilla ores
-            val vanillaOres = mapOf(
-                net.minecraft.init.Blocks.COAL_ORE to 0.05f,
-                net.minecraft.init.Blocks.IRON_ORE to 0.15f,
-                net.minecraft.init.Blocks.GOLD_ORE to 0.40f,
-                net.minecraft.init.Blocks.LAPIS_ORE to 0.40f,
-                net.minecraft.init.Blocks.REDSTONE_ORE to 0.40f,
-                net.minecraft.init.Blocks.DIAMOND_ORE to 1.0f,
-                net.minecraft.init.Blocks.EMERALD_ORE to 0.40f
-            )
-
-            for ((block, factor) in vanillaOres) {
-                oreScannerConfig.add(mods.eln.item.electricalitem.PortableOreScannerItem.RenderStorage.OreScannerConfigElement(net.minecraft.block.Block.getIdFromBlock(block), factor))
-            }
-
-            // Add Eln ores
-            val elnOres = mapOf(
-                mods.eln.init.ModBlock.copperOreBlock to 0.15f,
-                mods.eln.init.ModBlock.leadOreBlock to 0.15f,
-                mods.eln.init.ModBlock.tungstenOreBlock to 0.15f,
-                mods.eln.init.ModBlock.cinnabarOreBlock to 0.15f
-            )
-
-            for ((block, factor) in elnOres) {
-                oreScannerConfig.add(mods.eln.item.electricalitem.PortableOreScannerItem.RenderStorage.OreScannerConfigElement(net.minecraft.block.Block.getIdFromBlock(block), factor))
+            for (name in OreDictionary.getOreNames().filter { it.startsWith("ore") }) {
+                val factor = when (name) { "oreDiamond" -> 1.0f; "oreCoal" -> 0.05f; "oreIron", "oreCopper", "oreTin", "oreLead" -> 0.15f; else -> 0.40f }
+                for (ore in OreDictionary.getOres(name)) {
+                    val block = net.minecraft.block.Block.getBlockFromItem(ore.item)
+                    if (block !== net.minecraft.init.Blocks.AIR) {
+                        oreScannerConfig.add(mods.eln.item.electricalitem.PortableOreScannerItem.RenderStorage.OreScannerConfigElement(net.minecraft.block.Block.getIdFromBlock(block), factor))
+                    }
+                }
             }
 
             // NOW update the mapping table

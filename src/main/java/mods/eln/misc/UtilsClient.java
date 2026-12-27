@@ -69,7 +69,7 @@ public class UtilsClient {
         return distanceFromClientPlayer(tileEntity.getWorld(), pos.getX(), pos.getY(), pos.getZ());
     }
 
-    public static EntityPlayerSP getClientPlayer() {
+    public static net.minecraft.entity.player.EntityPlayer getClientPlayer() {
         return Minecraft.getMinecraft().player;
     }
 
@@ -91,7 +91,7 @@ public class UtilsClient {
 
     public static void clientOpenGui(GuiScreen gui) {
         guiLastOpen = gui;
-        EntityPlayerSP clientPlayer = getClientPlayer();
+        EntityPlayerSP clientPlayer = Minecraft.getMinecraft().player;
         clientPlayer.openGui(Eln.instance, GuiHandler.genericOpen, clientPlayer.world, 0, 0, 0);
     }
 

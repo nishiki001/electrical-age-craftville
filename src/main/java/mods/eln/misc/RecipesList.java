@@ -1,7 +1,6 @@
 package mods.eln.misc;
 
 import mods.eln.Eln;
-import mods.eln.init.Recipes;
 import mods.eln.transparentnode.electricalfurnace.ElectricalFurnaceProcess;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.FurnaceRecipes;
@@ -14,6 +13,7 @@ import java.util.Map;
 public class RecipesList {
 
     public static final ArrayList<RecipesList> listOfList = new ArrayList<RecipesList>();
+    public static final ArrayList<ItemStack> furnaceList = new ArrayList<ItemStack>();
 
     private ArrayList<Recipe> recipeList = new ArrayList<Recipe>();
     private ArrayList<ItemStack> machineList = new ArrayList<ItemStack>();
@@ -76,7 +76,7 @@ public class RecipesList {
                 ItemStack li = (ItemStack) ((Map.Entry) itemStackItemStackEntry).getKey();
                 if (Utils.areSame(output, stack)) {
                     list.add(recipe = new Recipe(li.copy(), output, ElectricalFurnaceProcess.energyNeededPerSmelt));
-                    recipe.setMachineList(Recipes.furnaceList);
+                    recipe.setMachineList(furnaceList);
                 }
             }
         }
@@ -101,7 +101,7 @@ public class RecipesList {
             ItemStack input1 = input.copy();
             input1.setCount(1);
             list.add(smeltRecipe = new Recipe(input1, smeltResult, ElectricalFurnaceProcess.energyNeededPerSmelt));
-            smeltRecipe.machineList.addAll(Recipes.furnaceList);
+            smeltRecipe.machineList.addAll(furnaceList);
         }
 
         return list;

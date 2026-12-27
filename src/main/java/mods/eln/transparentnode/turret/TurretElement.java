@@ -263,7 +263,7 @@ public class TurretElement extends TransparentNodeElement {
             }
         }
 
-        if (Config.INSTANCE.getWailaEasyMode()) {
+        if (Config.wailaEasyMode) {
             info.put(I18N.tr("Charge level"),
                 Utils.plotPercent("", energyBuffer / descriptor.getProperties().impulseEnergy));
         }

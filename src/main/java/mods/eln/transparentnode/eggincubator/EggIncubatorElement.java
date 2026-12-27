@@ -192,7 +192,7 @@ public class EggIncubatorElement extends TransparentNodeElement {
         ItemStack eggStack = inventory.getStackInSlot(EggIncubatorContainer.EggSlotId);
         info.put(I18N.tr("Has egg"), !eggStack.isEmpty() ?
             I18N.tr("Yes") : I18N.tr("No"));
-        if (Config.INSTANCE.getWailaEasyMode()) {
+        if (Config.wailaEasyMode) {
             info.put(I18N.tr("Power consumption"), Utils.plotPower("", powerResistor.getP()));
         }
         return info;

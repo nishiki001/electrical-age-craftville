@@ -4,7 +4,6 @@ import mods.eln.generic.GenericItemUsingDamageDescriptor
 import mods.eln.i18n.I18N.tr
 import mods.eln.misc.Utils
 import mods.eln.wiki.Data
-import net.minecraft.client.Minecraft
 import net.minecraft.entity.player.EntityPlayer
 import net.minecraft.item.Item
 import net.minecraft.item.ItemStack
@@ -21,10 +20,8 @@ class BrushDescriptor(name: String): GenericItemUsingDamageDescriptor(name) {
     }
 
     override fun getName(stack: ItemStack): String {
-        val creative = Minecraft.getMinecraft().player.capabilities.isCreativeMode
-        val color = getColor(stack)
-        val life = getLife(stack)
-        return if (!creative && color == 15 && life == 0) "Empty " + (name ?: "Brush") else (name ?: "Brush")
+        val empty = getColor(stack) == 15 && getLife(stack) == 0
+        return if (empty) "Empty " + (name ?: "Brush") else (name ?: "Brush")
     }
 
     override fun setParent(item: Item, damage: Int) {
@@ -55,7 +52,7 @@ class BrushDescriptor(name: String): GenericItemUsingDamageDescriptor(name) {
         super.addInformation(itemStack, entityPlayer, list, par4)
 
         if (itemStack != null) {
-            val creative = Minecraft.getMinecraft().player.capabilities.isCreativeMode
+            val creative = entityPlayer?.capabilities?.isCreativeMode == true
             list.add(tr("Can paint %s blocks", if (creative) "infinite" else getLife(itemStack)))
         }
     }
@@ -76,24 +73,5 @@ class BrushDescriptor(name: String): GenericItemUsingDamageDescriptor(name) {
             Utils.sendMessage(entityPlayer, tr("Brush is dry"))
             false
         }
-    }
-
-// TODO(1.10): Reimplement brush coloring
-//    override fun renderItem(type: IItemRenderer.ItemRenderType, item: ItemStack, vararg data: Any) {
-//        if (type == IItemRenderer.ItemRenderType.INVENTORY) {
-//            val creative = Minecraft.getMinecraft().player.capabilities.isCreativeMode
-//            UtilsClient.drawIcon(type, icon)
-//            if (!creative) {
-//                GL11.glColor4f(1f, 1f, 1f, 0.75f - 0.75f * getLife(item) / 32f)
-//                UtilsClient.drawIcon(type, dryOverlay)
-//                GL11.glColor3f(1f, 1f, 1f)
-//            }
-//        } else {
-//            super.renderItem(type, item, *data)
-//        }
-//    }
-
-    companion object {
-        private val dryOverlay = ResourceLocation("eln", "textures/items/brushdryoverlay.png")
     }
 }

@@ -309,7 +309,7 @@ public class TransformerElement extends TransparentNodeElement {
         Map<String, String> info = new HashMap<String, String>();
         info.put(I18N.tr("Ratio"), Utils.plotValue(transformer.getRatio()));
         info.put(I18N.tr("Isolated"), isIsolator ? I18N.tr("Yes") : I18N.tr("No"));
-        if (Config.INSTANCE.getWailaEasyMode()) {
+        if (Config.wailaEasyMode) {
             FerromagneticCoreDescriptor core =
                 (FerromagneticCoreDescriptor) FerromagneticCoreDescriptor.getDescriptor(
                     inventory.getStackInSlot(TransformerContainer.ferromagneticSlotId));

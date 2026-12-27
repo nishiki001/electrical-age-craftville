@@ -268,7 +268,7 @@ public class BatteryElement extends TransparentNodeElement {
         wailaList.put(I18N.tr("Charge"), Utils.plotPercent("", batteryProcess.getCharge()));
         wailaList.put(I18N.tr("Energy"), Utils.plotEnergy("", batteryProcess.getEnergy()));
         wailaList.put(I18N.tr("Life"), Utils.plotPercent("", batteryProcess.life));
-        if (Config.INSTANCE.getWailaEasyMode()) {
+        if (Config.wailaEasyMode) {
             wailaList.put(I18N.tr("Voltage"), Utils.plotVolt("", batteryProcess.getU()));
             wailaList.put(I18N.tr("Current"), Utils.plotAmpere("", batteryProcess.getDischargeCurrent()));
         }

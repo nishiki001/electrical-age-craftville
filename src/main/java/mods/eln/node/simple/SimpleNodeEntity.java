@@ -18,7 +18,6 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.NetworkManager;
 import net.minecraft.network.play.server.SPacketUpdateTileEntity;
 import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.ITickable;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
@@ -27,7 +26,7 @@ import java.io.ByteArrayInputStream;
 import java.io.DataInputStream;
 import java.io.IOException;
 
-public abstract class SimpleNodeEntity extends TileEntity implements INodeEntity, ITickable {
+public abstract class SimpleNodeEntity extends TileEntity implements INodeEntity {
 
     private SimpleNode node;
 
@@ -134,7 +133,7 @@ public abstract class SimpleNodeEntity extends TileEntity implements INodeEntity
         assert(world.isRemote);
         byte[] bytes = pkt.getNbtCompound().getByteArray("eln");
         DataInputStream dataInputStream = new DataInputStream(new ByteArrayInputStream(bytes));
-        Eln.packetHandler.packetRx(dataInputStream, net, Minecraft.getMinecraft().player);
+        Eln.packetHandler.packetRx(dataInputStream, net, mods.eln.misc.UtilsClient.getClientPlayer());
     }
 
     @Override

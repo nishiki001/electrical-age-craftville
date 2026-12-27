@@ -15,6 +15,8 @@ import net.minecraft.nbt.NBTTagCompound
 import net.minecraft.util.DamageSource
 import net.minecraft.world.World
 import net.minecraftforge.common.ISpecialArmor
+import net.minecraftforge.fml.relauncher.Side
+import net.minecraftforge.fml.relauncher.SideOnly
 
 class ElectricalArmor(materialIn: ItemArmor.ArmorMaterial,
                       renderSlotIn: Int,
@@ -69,6 +71,7 @@ class ElectricalArmor(materialIn: ItemArmor.ArmorMaterial,
         return stack.tagCompound!!
     }
 
+    @SideOnly(Side.CLIENT)
     override fun addInformation(stack: ItemStack, worldIn: World?, tooltip: MutableList<String>, flagIn: ITooltipFlag) {
         super.addInformation(stack, worldIn, tooltip, flagIn)
         tooltip.add(tr("Charge power: %sW", chargePower.toInt()))

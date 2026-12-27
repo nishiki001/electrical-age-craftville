@@ -128,7 +128,7 @@ public class ResistorElement extends SixNodeElement {
         Map<String, String> info = new HashMap<String, String>();
         info.put(I18N.tr("Resistance"), Utils.plotValue(r.getR(), "\u2126"));
         info.put(I18N.tr("Voltage drop"), Utils.plotVolt("", Math.abs(r.getU())));
-        if (Config.INSTANCE.getWailaEasyMode()) {
+        if (Config.wailaEasyMode) {
             info.put(I18N.tr("Current"), Utils.plotAmpere("", Math.abs(r.getI())));
 
         }

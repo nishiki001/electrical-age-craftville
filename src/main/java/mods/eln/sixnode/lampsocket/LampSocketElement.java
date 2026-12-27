@@ -219,7 +219,7 @@ public class LampSocketElement extends SixNodeElement {
         } else {
             info.put(I18N.tr("Bulb"), I18N.tr("None"));
         }
-        if (Config.INSTANCE.getWailaEasyMode()) {
+        if (Config.wailaEasyMode) {
             if (poweredByLampSupply) {
                 info.put(I18N.tr("Channel"), channel);
             }

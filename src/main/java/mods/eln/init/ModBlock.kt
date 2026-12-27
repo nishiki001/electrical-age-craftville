@@ -6,6 +6,8 @@ import mods.eln.node.six.SixNodeBlock
 import mods.eln.node.six.SixNodeEntity
 import mods.eln.node.transparent.TransparentNodeBlock
 import mods.eln.node.transparent.TransparentNodeEntity
+import mods.eln.simplenode.energyconverter.EnergyConverterElnToOtherBlock
+import mods.eln.simplenode.energyconverter.EnergyConverterElnToOtherDescriptor
 import net.minecraft.block.Block
 import net.minecraft.block.material.Material
 import net.minecraft.entity.Entity
@@ -21,13 +23,16 @@ import java.lang.Math.abs
  */
 object ModBlock {
     @JvmStatic
-    lateinit var copperOreBlock: Block
-    @JvmStatic
-    lateinit var leadOreBlock: Block
-    @JvmStatic
     lateinit var tungstenOreBlock: Block
     @JvmStatic
     lateinit var cinnabarOreBlock: Block
+
+    @JvmStatic
+    lateinit var converterLV: Block
+    @JvmStatic
+    lateinit var converterMV: Block
+    @JvmStatic
+    lateinit var converterHV: Block
 
     @JvmStatic
     lateinit var flubberBlock: RubberBlock
@@ -46,10 +51,12 @@ object ModBlock {
      */
     @JvmStatic
     internal fun init() {
-        copperOreBlock = ElnBlockMod("copper_ore", Material.ROCK).setHardness(3.0f).setResistance(5.0f)
-        leadOreBlock = ElnBlockMod("lead_ore", Material.ROCK).setHardness(3.0f).setResistance(5.0f)
         tungstenOreBlock = ElnBlockMod("tungsten_ore", Material.ROCK).setHardness(3.0f).setResistance(5.0f)
         cinnabarOreBlock = ElnBlockMod("cinnabar_ore", Material.ROCK).setHardness(3.0f).setResistance(5.0f)
+
+        converterLV = converter("lv", Cable.LVU, Cable.LVP(), 1)
+        converterMV = converter("mv", Cable.MVU, Cable.MVP(), 2)
+        converterHV = converter("hv", Cable.HVU, Cable.HVP(), 3)
 
         flubberBlock = RubberBlock("flubber", 2f)
         ghostBlock = GhostBlock().apply {
@@ -69,8 +76,6 @@ object ModBlock {
 
         // Set creative tab for all blocks
         val tab = Eln.Tab
-        copperOreBlock.creativeTab = tab
-        leadOreBlock.creativeTab = tab
         tungstenOreBlock.creativeTab = tab
         cinnabarOreBlock.creativeTab = tab
         
@@ -81,6 +86,9 @@ object ModBlock {
         flubberBlock.creativeTab = null
         ghostBlock.creativeTab = null
     }
+
+    private fun converter(name: String, voltage: Double, power: Double, tier: Int): Block =
+        EnergyConverterElnToOtherBlock(EnergyConverterElnToOtherDescriptor("energy_converter_$name", voltage, power, tier))
 }
 
 class RubberBlock(name: String, private val bounce: Float) : Block(Material.WOOD) {

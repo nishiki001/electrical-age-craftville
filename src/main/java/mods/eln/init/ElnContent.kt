@@ -5,7 +5,6 @@ import mods.eln.generic.GenericItemUsingDamageDescriptor
 import mods.eln.ghost.GhostBlock
 import mods.eln.ghost.GhostManager
 import mods.eln.item.MiningPipeDescriptor
-import mods.eln.item.TreeResin
 import mods.eln.item.electricalinterface.ItemEnergyInventoryProcess
 import mods.eln.misc.Obj3DFolder
 import mods.eln.node.NodeBlockEntity
@@ -20,9 +19,10 @@ import mods.eln.node.transparent.TransparentNodeBlock
 import mods.eln.node.transparent.TransparentNodeEntity
 import mods.eln.node.transparent.TransparentNodeEntityWithFluid
 import mods.eln.entity.ReplicatorEntity
-import mods.eln.sixnode.TreeResinCollector.TreeResinCollectorTileEntity
-import mods.eln.simplenode.computerprobe.ComputerProbeEntity
+import mods.eln.node.simple.SimpleNodeBlock
+import mods.eln.node.simple.SimpleNodeItem
 import mods.eln.simplenode.energyconverter.EnergyConverterElnToOtherEntity
+import mods.eln.simplenode.energyconverter.EnergyConverterElnToOtherNode
 import mods.eln.node.transparent.TransparentNodeItem
 import net.minecraft.block.Block
 import net.minecraft.item.Item
@@ -60,8 +60,6 @@ object ElnContent {
     // =====================================================================
     // Block instances - created in preInit via ModBlock
     // =====================================================================
-    val copperOreBlock get() = ModBlock.copperOreBlock
-    val leadOreBlock get() = ModBlock.leadOreBlock
     val tungstenOreBlock get() = ModBlock.tungstenOreBlock
     val cinnabarOreBlock get() = ModBlock.cinnabarOreBlock
     
@@ -94,8 +92,9 @@ object ElnContent {
         // Ore blocks last to show up at bottom of creative menu
         registeredBlocks.addAll(
             listOf(
-                ModBlock.copperOreBlock,
-                ModBlock.leadOreBlock,
+                ModBlock.converterLV,
+                ModBlock.converterMV,
+                ModBlock.converterHV,
                 ModBlock.tungstenOreBlock,
                 ModBlock.cinnabarOreBlock
             )
@@ -131,86 +130,6 @@ object ElnContent {
     private fun registerStandaloneItems() {
         val tab = Eln.Tab
         
-        // Copper Tools
-        val swordCopper = net.minecraft.item.ItemSword(Item.ToolMaterial.IRON).apply {
-            setTranslationKey("copper_sword")
-            setRegistryName(Eln.MODID, "copper_sword")
-            creativeTab = tab
-        }
-        Eln.swordCopper = swordCopper
-        val hoeCopper = net.minecraft.item.ItemHoe(Item.ToolMaterial.IRON).apply {
-            setTranslationKey("copper_hoe")
-            setRegistryName(Eln.MODID, "copper_hoe")
-            creativeTab = tab
-        }
-        Eln.hoeCopper = hoeCopper
-        val shovelCopper = net.minecraft.item.ItemSpade(Item.ToolMaterial.IRON).apply {
-            setTranslationKey("copper_shovel")
-            setRegistryName(Eln.MODID, "copper_shovel")
-            creativeTab = tab
-        }
-        Eln.shovelCopper = shovelCopper
-        val pickaxeCopper = mods.eln.item.ItemPickaxeEln(Item.ToolMaterial.IRON).apply {
-            setTranslationKey("copper_pickaxe")
-            setRegistryName(Eln.MODID, "copper_pickaxe")
-            creativeTab = tab
-        }
-        Eln.pickaxeCopper = pickaxeCopper
-        val axeCopper = mods.eln.item.ItemAxeEln(Item.ToolMaterial.IRON).apply {
-            setTranslationKey("copper_axe")
-            setRegistryName(Eln.MODID, "copper_axe")
-            creativeTab = tab
-        }
-        Eln.axeCopper = axeCopper
-        
-        registeredItems.addAll(listOf(swordCopper, hoeCopper, shovelCopper, pickaxeCopper, axeCopper))
-
-        // Copper Armor
-        val copperArmorMaterial = net.minecraftforge.common.util.EnumHelper.addArmorMaterial(
-            "Copper",
-            "${Eln.MODID}:copper",
-            10,
-            intArrayOf(2, 5, 4, 1),
-            9,
-            net.minecraft.init.SoundEvents.ITEM_ARMOR_EQUIP_IRON,
-            0f
-        )!!
-        
-        val helmetCopper = mods.eln.generic.genericArmorItem(
-            copperArmorMaterial, 2, net.minecraft.inventory.EntityEquipmentSlot.HEAD
-        ).apply {
-            setTranslationKey("copper_helmet")
-            setRegistryName(Eln.MODID, "copper_helmet")
-            creativeTab = tab
-        }
-        Eln.helmetCopper = helmetCopper
-        val plateCopper = mods.eln.generic.genericArmorItem(
-            copperArmorMaterial, 2, net.minecraft.inventory.EntityEquipmentSlot.CHEST
-        ).apply {
-            setTranslationKey("copper_chestplate")
-            setRegistryName(Eln.MODID, "copper_chestplate")
-            creativeTab = tab
-        }
-        Eln.plateCopper = plateCopper
-        val legsCopper = mods.eln.generic.genericArmorItem(
-            copperArmorMaterial, 2, net.minecraft.inventory.EntityEquipmentSlot.LEGS
-        ).apply {
-            setTranslationKey("copper_leggings")
-            setRegistryName(Eln.MODID, "copper_leggings")
-            creativeTab = tab
-        }
-        Eln.legsCopper = legsCopper
-        val bootsCopper = mods.eln.generic.genericArmorItem(
-            copperArmorMaterial, 2, net.minecraft.inventory.EntityEquipmentSlot.FEET
-        ).apply {
-            setTranslationKey("copper_boots")
-            setRegistryName(Eln.MODID, "copper_boots")
-            creativeTab = tab
-        }
-        Eln.bootsCopper = bootsCopper
-        
-        registeredItems.addAll(listOf(helmetCopper, plateCopper, legsCopper, bootsCopper))
-
         // E-Coal Armor
         val eCoalMaterial = net.minecraftforge.common.util.EnumHelper.addArmorMaterial(
             "ECoal",
@@ -297,7 +216,7 @@ object ElnContent {
                 continue // These are registered separately below
             }
 
-            val itemBlock = net.minecraft.item.ItemBlock(block)
+            val itemBlock = if (block is SimpleNodeBlock) SimpleNodeItem(block) else net.minecraft.item.ItemBlock(block)
             itemBlock.registryName = block.registryName
 
             // Explicitly set creative tab based on block type
@@ -325,6 +244,10 @@ object ElnContent {
             Eln.logger.debug("Registered item: ${item.registryName}")
         }
 
+        OreDictionary.registerOre("oreTungsten", ModBlock.tungstenOreBlock)
+        OreDictionary.registerOre("oreCinnabar", ModBlock.cinnabarOreBlock)
+        Items.registerOres()
+
         Eln.logger.info("Registered ${registeredBlocks.size + registeredItems.size} Electrical Age items")
     }
 
@@ -345,9 +268,6 @@ object ElnContent {
         // Register Entities (mobs, projectiles, etc.)
         registerEntities()
 
-        // Initialize ore dictionary
-        initOreDictionary()
-
         // Register other content (multiblocks, recipes, etc.)
         registerOtherContent()
 
@@ -364,6 +284,7 @@ object ElnContent {
         NodeManager.registerUuid(sixNodeBlock.nodeUuid, SixNode::class.java)
         // TransparentNode uses "t" UUID
         NodeManager.registerUuid(transparentNodeBlock.nodeUuid, TransparentNode::class.java)
+        NodeManager.registerUuid(EnergyConverterElnToOtherNode.getNodeUuidStatic(), EnergyConverterElnToOtherNode::class.java)
     }
 
     /**
@@ -378,8 +299,6 @@ object ElnContent {
 
         // Special tile entities
         GameRegistry.registerTileEntity(NodeBlockEntity::class.java, Eln.MODID + ":NodeBlockEntity")
-        GameRegistry.registerTileEntity(TreeResinCollectorTileEntity::class.java, Eln.MODID + ":TreeResinCollectorTileEntity")
-        GameRegistry.registerTileEntity(ComputerProbeEntity::class.java, Eln.MODID + ":ComputerProbeEntity")
         GameRegistry.registerTileEntity(EnergyConverterElnToOtherEntity::class.java, Eln.MODID + ":EnergyConverterElnToOtherEntity")
 
         Eln.logger.info("Registered Electrical Age tile entities")
@@ -406,28 +325,14 @@ object ElnContent {
     }
 
     /**
-     * Initialize ore dictionary integration
-     */
-    @JvmStatic
-    private fun initOreDictionary() {
-        // Register ores for ore dictionary
-        OreDictionary.registerOre("oreCopper", ItemStack(ModBlock.copperOreBlock))
-        OreDictionary.registerOre("oreLead", ItemStack(ModBlock.leadOreBlock))
-        OreDictionary.registerOre("oreTungsten", ItemStack(ModBlock.tungstenOreBlock))
-        OreDictionary.registerOre("oreCinnabar", ItemStack(ModBlock.cinnabarOreBlock))
-
-        Eln.logger.info("Registered Electrical Age ore dictionary entries")
-    }
-
-    /**
      * Register other content like recipes, multiblocks, etc.
      */
     @JvmStatic
     private fun registerOtherContent() {
         // TODO: Register multiblocks
         
-        // Initialize machine recipes
         Recipes.init()
+        GameRegistry.registerWorldGenerator(OreGenerator(), 0)
 
         // Initialize managers (already done in preInit in current code, but kept here if needed for re-init)
         // Eln.playerManager = PlayerManager()

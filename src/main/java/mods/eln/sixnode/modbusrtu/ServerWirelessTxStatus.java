@@ -52,7 +52,7 @@ public class ServerWirelessTxStatus extends WirelessTxStatus implements IWireles
 
     @Override
     public int getRange() {
-        return Config.INSTANCE.getWirelessTxRange();
+        return Config.wirelessTxRange;
     }
 
     @Override

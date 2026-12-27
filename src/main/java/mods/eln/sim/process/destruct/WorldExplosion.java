@@ -54,7 +54,7 @@ public class WorldExplosion implements IDestructable {
     public void destructImpl() {
         //NodeManager.instance.removeNode(NodeManager.instance.getNodeFromCoordinate(c));
 
-        if (Config.INSTANCE.getExplosionEnable())
+        if (Config.explosionEnable)
             c.world().createExplosion((Entity) null, c.pos.getX(), c.pos.getY(), c.pos.getZ(), strength, true);
         else
             c.world().setBlockToAir(new BlockPos(c.pos.getX(), c.pos.getY(), c.pos.getZ()));

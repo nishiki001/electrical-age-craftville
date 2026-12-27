@@ -16,7 +16,7 @@ public class ReplicatorPopProcess implements IProcess {
 
     @Override
     public void process(double time) {
-        if (!Config.INSTANCE.getReplicatorSpawn())
+        if (!Config.replicatorSpawn)
             return;
 
         World world = FMLCommonHandler.instance().getMinecraftServerInstance().getWorld(0);
@@ -38,7 +38,7 @@ public class ReplicatorPopProcess implements IProcess {
         if (world.getWorldInfo().isThundering() && world.getGameRules().getBoolean("doMobSpawning")) {
             for (Object obj : world.playerEntities) {
                 EntityPlayerMP player = (EntityPlayerMP) obj;
-                if (Math.random() * (world.playerEntities.size()) < time * Config.INSTANCE.getReplicatorSpawnPerSecondPerPlayer() && player.world == world) {
+                if (Math.random() * (world.playerEntities.size()) < time * Config.replicatorSpawnPerSecondPerPlayer && player.world == world) {
                     int x, y, z;
                     x = (int) (player.posX + Utils.rand(-100, 100));
                     z = (int) (player.posZ + Utils.rand(-100, 100));

@@ -2,6 +2,7 @@ package mods.eln.simplenode.energyconverter;
 
 import mods.eln.Eln;
 import mods.eln.init.Cable;
+import mods.eln.init.Config;
 import mods.eln.misc.Direction;
 import mods.eln.misc.LRDU;
 import mods.eln.node.simple.SimpleNode;
@@ -32,7 +33,6 @@ public class EnergyConverterElnToOtherNode extends SimpleNode {
     public double energyBufferMax;
     public double inStdVoltage;
     public double inPowerMax;
-    //public double otherOutMax = 32;
 
     public double inPowerFactor = 0.5;
 
@@ -71,7 +71,9 @@ public class EnergyConverterElnToOtherNode extends SimpleNode {
 
         load.setAsPrivate();
 
-        descriptor.applyTo(this);
+        inStdVoltage = descriptor.voltage;
+        inPowerMax = descriptor.power;
+        energyBufferMax = descriptor.power * 2;
 
         WorldExplosion exp = new WorldExplosion(this).machineExplosion();
         watchdog.set(load).setUNominal(inStdVoltage).set(exp);
@@ -95,22 +97,22 @@ public class EnergyConverterElnToOtherNode extends SimpleNode {
                     double factor = Math.min(1, energyMiss / energyBufferMax * 2);
                     if (factor < 0.005) factor = 0;
                     double inP = factor * inPowerMax * inPowerFactor;
-                    powerInResistor.setR(inStdVoltage * inStdVoltage / inP);
+                    if (inP > 0) {
+                        powerInResistor.setR(inStdVoltage * inStdVoltage / inP);
+                    } else {
+                        powerInResistor.highImpedance();
+                    }
                 }
             }
         }
     }
 
-    public double getOtherModEnergyBuffer(double conversionRatio) {
-        return energyBuffer * conversionRatio;
+    double offeredEu() {
+        return Math.max(0, Math.min(energyBuffer * Config.elnToIc2ConversionRatio, descriptor.maxPacket()));
     }
 
-    public void drawEnergy(double otherModEnergy, double conversionRatio) {
-        energyBuffer -= otherModEnergy / conversionRatio;
-    }
-
-    public double getOtherModOutMax(double otherOutMax, double conversionRatio) {
-        return Math.min(getOtherModEnergyBuffer(conversionRatio), otherOutMax);
+    void drawEu(double amount) {
+        energyBuffer -= amount / Config.elnToIc2ConversionRatio;
     }
 
     @Override
@@ -150,7 +152,7 @@ public class EnergyConverterElnToOtherNode extends SimpleNode {
         try {
             switch (stream.readByte()) {
                 case setInPowerFactor:
-                    inPowerFactor = stream.readFloat();
+                    inPowerFactor = Math.max(0, Math.min(1, stream.readFloat()));
                     needPublish();
                     break;
 

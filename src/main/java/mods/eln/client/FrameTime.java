@@ -29,7 +29,7 @@ public class FrameTime {
     }
 
     public static float get2() {
-        if (Utils.isGameInPause())
+        if (Minecraft.getMinecraft().isGamePaused())
             return 0f;
         return Math.min(0.1f, instance.deltaT);
     }
@@ -62,7 +62,7 @@ public class FrameTime {
         Iterator<NodeBlockEntity> i = NodeBlockEntity.clientList.iterator();
         World w = Minecraft.getMinecraft().world;
 
-        if (!Utils.isGameInPause()) {
+        if (!Minecraft.getMinecraft().isGamePaused()) {
             float deltaTcaped = getNotCaped2();
             while (i.hasNext()) {
                 NodeBlockEntity e = i.next();

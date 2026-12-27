@@ -263,7 +263,6 @@ sourceSets {
         java {
             srcDirs = ['src/main/java']
             srcDir 'build/generated/source/version/main'
-            exclude '**/Eln_old.java'
         }
         kotlin {
             srcDirs = ['src/main/java']

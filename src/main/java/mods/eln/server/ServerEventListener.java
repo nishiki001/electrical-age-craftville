@@ -73,6 +73,7 @@ public class ServerEventListener {
         if (w.isRemote) return;
         loadedWorlds.add(w.provider.getDimension());
         FileNames fileNames = new FileNames(e);
+        if (Files.notExists(fileNames.worldSave) && Files.notExists(fileNames.backupSave)) return;
 
         try {
             readSave(fileNames.worldSave);

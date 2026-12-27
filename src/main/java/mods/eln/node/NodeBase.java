@@ -166,7 +166,7 @@ public abstract class NodeBase {
     public void physicalSelfDestruction(float explosionStrength) {
         if (destructed) return;
         destructed = true;
-        if (!Config.INSTANCE.getExplosionEnable()) explosionStrength = 0;
+        if (!Config.explosionEnable) explosionStrength = 0;
         disconnect();
         World world = coordinate.world();
         BlockPos.MutableBlockPos pos = coordinate.pos;

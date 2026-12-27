@@ -101,7 +101,7 @@ public class DiodeElement extends SixNodeElement {
     public Map<String, String> getWaila() {
         Map<String, String> info = new HashMap<String, String>();
         info.put(I18N.tr("Current"), Utils.plotAmpere("", anodeLoad.getCurrent()));
-        if (Config.INSTANCE.getWailaEasyMode()) {
+        if (Config.wailaEasyMode) {
             info.put(I18N.tr("Forward Voltage"), Utils.plotVolt("", anodeLoad.getU() - catodeLoad.getU()));
             info.put(I18N.tr("Temperature"), Utils.plotCelsius("", thermalLoad.getT()));
         }

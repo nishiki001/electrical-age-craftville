@@ -122,7 +122,7 @@ public class ElectricalCableElement extends SixNodeElement {
         } else {
             info.put(I18N.tr("Current"), Utils.plotAmpere("", electricalLoad.getI()));
             info.put(I18N.tr("Temperature"), Utils.plotCelsius("", thermalLoad.getT()));
-            if (Config.INSTANCE.getWailaEasyMode()) {
+            if (Config.wailaEasyMode) {
                 info.put(I18N.tr("Voltage"), Utils.plotVolt("", electricalLoad.getU()));
             }
         }

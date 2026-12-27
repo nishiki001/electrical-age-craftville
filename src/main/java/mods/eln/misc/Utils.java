@@ -85,31 +85,31 @@ public class Utils {
     }
 
     public static void println(String str) {
-        if (!Config.INSTANCE.getDebugEnable())
+        if (!Config.debugEnable)
             return;
         System.out.println(str);
     }
 
     public static void println(Object str) {
-        if (!Config.INSTANCE.getDebugEnable())
+        if (!Config.debugEnable)
             return;
         System.out.println(str.toString());
     }
 
     public static void print(String str) {
-        if (!Config.INSTANCE.getDebugEnable())
+        if (!Config.debugEnable)
             return;
         System.out.print(str);
     }
 
     public static void print(Object str) {
-        if (!Config.INSTANCE.getDebugEnable())
+        if (!Config.debugEnable)
             return;
         System.out.print(str.toString());
     }
 
     public static void print(String format, Object... data) {
-        if (!Config.INSTANCE.getDebugEnable()) return;
+        if (!Config.debugEnable) return;
         print(String.format(format, data));
     }
 
@@ -812,10 +812,6 @@ public class Utils {
                 return old;
             }
         }
-    }
-
-    public static boolean isGameInPause() {
-        return Minecraft.getMinecraft().isGamePaused();
     }
 
     public static int getLight(World w, EnumSkyBlock e, BlockPos pos) {

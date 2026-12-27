@@ -15,7 +15,6 @@ import mods.eln.signalinductor.SignalInductorDescriptor
 import mods.eln.sim.ThermalLoadInitializer
 import mods.eln.sim.ThermalLoadInitializerByPowerDrop
 import mods.eln.sixnode.*
-import mods.eln.sixnode.TreeResinCollector.TreeResinCollectorDescriptor
 import mods.eln.sixnode.batterycharger.BatteryChargerDescriptor
 import mods.eln.sixnode.diode.DiodeDescriptor
 import mods.eln.sixnode.electricalalarm.ElectricalAlarmDescriptor
@@ -169,7 +168,6 @@ object Descriptors {
         registerElectricalEnvironmentalSensor(sixNodeItem, 104)
         registerElectricalRedstone(sixNodeItem, 108)
         registerElectricalGate(sixNodeItem, 109)
-        registerTreeResinCollector(sixNodeItem, 116)
         registerSixNodeMisc(sixNodeItem, 117)
         registerAnalogChips(sixNodeItem, 124)
 
@@ -896,10 +894,10 @@ object Descriptors {
     @JvmStatic
     private fun registerElectricalVuMeter(sixNodeItem: SixNodeItem, id: Int) {
         val vuMeterDescriptor = ElectricalVuMeterDescriptor(
-            "Electrical Vu Meter", "Vumeter", false
+            "Analog vuMeter", "Vumeter", false
         )
-        vuMeterDescriptor.setDefaultIcon("electricalvumeter")
         sixNodeItem.addDescriptor(0 + (id shl 6), vuMeterDescriptor)
+        sixNodeItem.addDescriptor(8 + (id shl 6), ElectricalVuMeterDescriptor("LED vuMeter", "Led", true))
     }
 
     @JvmStatic
@@ -957,6 +955,10 @@ object Descriptors {
         )
         entitySensorDescriptor.setDefaultIcon("proximitysensor")
         sixNodeItem.addDescriptor(4 + (id shl 6), entitySensorDescriptor)
+
+        sixNodeItem.addDescriptor(5 + (id shl 6), ElectricalLightSensorDescriptor("Electrical Daylight Sensor", Eln.obj.getObj("daylightsensor"), true))
+        sixNodeItem.addDescriptor(6 + (id shl 6), ElectricalFireDetectorDescriptor("Electrical Fire Buzzer", fireObj, 15.0, true))
+        sixNodeItem.addDescriptor(7 + (id shl 6), mods.eln.sixnode.ScannerDescriptor("Scanner", Eln.obj.getObj("scanner")))
     }
 
     @JvmStatic
@@ -1046,13 +1048,6 @@ object Descriptors {
     @JvmStatic
     private fun registerLogicalGates(sixNodeItem: SixNodeItem, id: Int) {
         // Logic chips already registered in registerElectricalGate
-    }
-
-    @JvmStatic
-    private fun registerTreeResinCollector(sixNodeItem: SixNodeItem, id: Int) {
-        val obj = Eln.obj.getObj("treeresincolector")
-        val desc = TreeResinCollectorDescriptor("Tree Resin Collector", obj)
-        sixNodeItem.addDescriptor(0 + (id shl 6), desc)
     }
 
     @JvmStatic
@@ -1666,21 +1661,23 @@ object Descriptors {
 
     @JvmStatic
     private fun registerElectricalAntenna(transparentNodeItem: TransparentNodeItem, id: Int) {
-        val P = 250.0
-
-        // Low Power Transmitter Antenna
-        val txDescriptor = ElectricalAntennaTxDescriptor(
-            "Low Power Transmitter Antenna", Eln.obj.getObj("lowpowertransmitterantenna"),
-            200, 0.9, 0.7, Cable.LVU, P, Cable.LVU * 1.3, P * 1.3, lowVoltageCableDescriptor
-        )
-        transparentNodeItem.addDescriptor(0 + (id shl 6), txDescriptor)
-
-        // Low Power Receiver Antenna
-        val rxDescriptor = ElectricalAntennaRxDescriptor(
-            "Low Power Receiver Antenna", Eln.obj.getObj("lowpowerreceiverantenna"),
-            Cable.LVU, P, Cable.LVU * 1.3, P * 1.3, lowVoltageCableDescriptor
-        )
-        transparentNodeItem.addDescriptor(1 + (id shl 6), rxDescriptor)
+        fun antennas(subId: Int, size: String, range: Int, start: Double, end: Double, voltage: Double, power: Double, cable: ElectricalCableDescriptor) {
+            val tx = ElectricalAntennaTxDescriptor(
+                "$size Power Transmitter Antenna", Eln.obj.getObj("lowpowertransmitterantenna"),
+                range, start, end, voltage, power, voltage * 1.3, power * 1.3, cable
+            )
+            tx.setDefaultIcon("lowpowertransmitterantenna")
+            transparentNodeItem.addDescriptor(subId + (id shl 6), tx)
+            val rx = ElectricalAntennaRxDescriptor(
+                "$size Power Receiver Antenna", Eln.obj.getObj("lowpowerreceiverantenna"),
+                voltage, power, voltage * 1.3, power * 1.3, cable
+            )
+            rx.setDefaultIcon("lowpowerreceiverantenna")
+            transparentNodeItem.addDescriptor(subId + 1 + (id shl 6), rx)
+        }
+        antennas(0, "Low", 200, 0.9, 0.7, Cable.LVU, 250.0, lowVoltageCableDescriptor)
+        antennas(2, "Medium", 250, 0.9, 0.75, Cable.MVU, 1000.0, mediumVoltageCableDescriptor)
+        antennas(4, "High", 300, 0.95, 0.8, Cable.HVU, 2000.0, highVoltageCableDescriptor)
     }
 
     @JvmStatic

@@ -2,52 +2,21 @@ package mods.eln.simplenode.energyconverter;
 
 import mods.eln.misc.DescriptorBase;
 
+/** What one size of converter takes, and the IC2 tier it feeds. */
 public class EnergyConverterElnToOtherDescriptor extends DescriptorBase {
 
-    public ElnDescriptor eln;
-    public Ic2Descriptor ic2;
-    public OcDescriptor oc;
+    final double voltage, power;
+    final int tier;
 
-    public EnergyConverterElnToOtherDescriptor(String key, ElnDescriptor eln, Ic2Descriptor ic2, OcDescriptor oc) {
+    public EnergyConverterElnToOtherDescriptor(String key, double voltage, double power, int tier) {
         super(key);
-        this.eln = eln;
-        this.ic2 = ic2;
-        this.oc = oc;
+        this.voltage = voltage;
+        this.power = power;
+        this.tier = tier;
     }
 
-    void applyTo(EnergyConverterElnToOtherNode node) {
-        node.inStdVoltage = eln.nominalU;
-        node.inPowerMax = eln.maxP;
-        node.energyBufferMax = eln.maxP * 2;
-        /*node.otherOutMax = otherOutMax;
-		node.energyBufferMax = otherOutMax / node.conversionRatio * 20;*/
-    }
-
-    public static class ElnDescriptor {
-        public double nominalU;
-        public double maxP;
-
-        public ElnDescriptor(double nominalU, double maxP) {
-            this.nominalU = nominalU;
-            this.maxP = maxP;
-        }
-    }
-
-    public static class Ic2Descriptor {
-        public double outMax;
-        public int tier;
-
-        public Ic2Descriptor(double outMax, int tier) {
-            this.outMax = outMax;
-            this.tier = tier;
-        }
-    }
-
-    public static class OcDescriptor {
-        public double outMax;
-
-        public OcDescriptor(double outMax) {
-            this.outMax = outMax;
-        }
+    /** The largest packet cables of this tier carry. */
+    double maxPacket() {
+        return 8 << 2 * tier;
     }
 }

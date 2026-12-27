@@ -275,7 +275,7 @@ public class AutoMinerSlowProcess implements IProcess, INBTTReady {
         // OreScanner scanner = (OreScanner) ElectricalDrillDescriptor.getDescriptor(miner.inventory.getStackInSlot(AutoMinerContainer.OreScannerSlotId));
         MiningPipeDescriptor pipe = (MiningPipeDescriptor) ElectricalDrillDescriptor.getDescriptor(miner.getInventory().getStackInSlot(AutoMinerContainer.MiningPipeSlotId));
 
-        int scannerRadius = Config.INSTANCE.getAutominerRange();
+        int scannerRadius = Config.autominerRange;
         double scannerEnergy = 0;
 
         jobCoord.setDimension(miner.node.coordinate.getDimension());
@@ -400,8 +400,6 @@ public class AutoMinerSlowProcess implements IProcess, INBTTReady {
         IBlockState state = chunk.getBlockState(coordinate.pos);
         Block block = state.getBlock();
         if (block instanceof BlockOre) return true;
-        if (block == ModBlock.copperOreBlock) return true;
-        if (block == ModBlock.leadOreBlock) return true;
         if (block == ModBlock.tungstenOreBlock) return true;
         if (block == ModBlock.cinnabarOreBlock) return true;
         if (block instanceof BlockRedstoneOre) return true;

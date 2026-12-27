@@ -1,6 +1,12 @@
 package mods.eln.init
 
 import mods.eln.Eln
+import mods.eln.item.CaseItemDescriptor
+import mods.eln.item.EntitySensorFilterDescriptor
+import mods.eln.item.MachineBoosterDescriptor
+import mods.eln.item.ThermalIsolatorElement
+import net.minecraft.entity.monster.IMob
+import net.minecraft.entity.player.EntityPlayer
 import mods.eln.generic.GenericItemUsingDamageDescriptor
 import mods.eln.generic.GenericItemUsingDamageDescriptorWithComment
 import mods.eln.init.Config
@@ -20,6 +26,7 @@ import net.minecraftforge.oredict.OreDictionary
  * These are damage-based items that share a single Item instance.
  */
 object Items {
+    private val ores = LinkedHashMap<String, GenericItemUsingDamageDescriptor>()
     // Multi-meter, thermometer, all-meter descriptors
     lateinit var multiMeterElement: GenericItemUsingDamageDescriptor
 
@@ -28,7 +35,6 @@ object Items {
     lateinit var allMeterElement: GenericItemUsingDamageDescriptor
 
     // Tree resin item
-    lateinit var treeResin: TreeResin
 
     /**
      * Initialize shared items. Must be called during preInit after sharedItem is created.
@@ -64,7 +70,6 @@ object Items {
         registerDust(sharedItem)
         registerElectricalMotor(sharedItem)
         registerSolarTracker(sharedItem)
-        registerTreeResinAndRubber(sharedItem)
         registerRawCable(sharedItem)
         registerMiscItem(sharedItem)
         registerBrush(sharedItem)
@@ -85,47 +90,30 @@ object Items {
 
     private fun registerArmor() {
         // Armor is handled in Eln.kt/ElnContent.kt usually, 
-        // but Eln_old had them. We assume they are already defined in ElnContent.
     }
 
     private fun registerTool() {
         // Same as armor.
     }
 
+    /** Names that other mods may share. Items have no number before they are registered, so this comes after that. */
+    @JvmStatic
+    fun registerOres() {
+        ores.forEach { (name, item) -> OreDictionary.registerOre(name, item.newItemStack()) }
+    }
+
     private fun registerPlate(sharedItem: mods.eln.generic.SharedItem) {
         val id = 12
         
-        val copperPlate = GenericItemUsingDamageDescriptorWithComment("Copper Plate", arrayOf())
-        sharedItem.addElement(0 + (id shl 6), copperPlate)
-        OreDictionary.registerOre("plateCopper", copperPlate.newItemStack())
-
-        val ironPlate = GenericItemUsingDamageDescriptorWithComment("Iron Plate", arrayOf())
-        sharedItem.addElement(1 + (id shl 6), ironPlate)
-        OreDictionary.registerOre("plateIron", ironPlate.newItemStack())
-
-        val goldPlate = GenericItemUsingDamageDescriptorWithComment("Gold Plate", arrayOf())
-        sharedItem.addElement(2 + (id shl 6), goldPlate)
-        OreDictionary.registerOre("plateGold", goldPlate.newItemStack())
-
-        val leadPlate = GenericItemUsingDamageDescriptorWithComment("Lead Plate", arrayOf())
-        sharedItem.addElement(3 + (id shl 6), leadPlate)
-        OreDictionary.registerOre("plateLead", leadPlate.newItemStack())
-
         val siliconPlate = GenericItemUsingDamageDescriptorWithComment("Silicon Plate", arrayOf())
         sharedItem.addElement(4 + (id shl 6), siliconPlate)
-        OreDictionary.registerOre("plateSilicon", siliconPlate.newItemStack())
 
         val alloyPlate = GenericItemUsingDamageDescriptorWithComment("Alloy Plate", arrayOf())
         sharedItem.addElement(5 + (id shl 6), alloyPlate)
-        OreDictionary.registerOre("plateAlloy", alloyPlate.newItemStack())
 
         val coalPlate = GenericItemUsingDamageDescriptorWithComment("Coal Plate", arrayOf())
         sharedItem.addElement(6 + (id shl 6), coalPlate)
-        OreDictionary.registerOre("plateCoal", coalPlate.newItemStack())
         
-        val tungstenPlate = GenericItemUsingDamageDescriptorWithComment("Tungsten Plate", arrayOf())
-        sharedItem.addElement(7 + (id shl 6), tungstenPlate)
-        OreDictionary.registerOre("plateTungsten", tungstenPlate.newItemStack())
     }
 
     private fun registerMagnet(sharedItem: mods.eln.generic.SharedItem) {
@@ -201,82 +189,34 @@ object Items {
     private fun registerIngot(sharedItem: mods.eln.generic.SharedItem) {
         val id = 8
         
-        val copperIngot = GenericItemUsingDamageDescriptorWithComment("Copper Ingot", arrayOf())
-        sharedItem.addElement(1 + (id shl 6), copperIngot)
-        OreDictionary.registerOre("ingotCopper", copperIngot.newItemStack())
-
-        val leadIngot = GenericItemUsingDamageDescriptorWithComment("Lead Ingot", arrayOf())
-        sharedItem.addElement(4 + (id shl 6), leadIngot)
-        OreDictionary.registerOre("ingotLead", leadIngot.newItemStack())
-
         val tungstenIngot = GenericItemUsingDamageDescriptorWithComment("Tungsten Ingot", arrayOf())
         sharedItem.addElement(5 + (id shl 6), tungstenIngot)
-        OreDictionary.registerOre("ingotTungsten", tungstenIngot.newItemStack())
+        ores["ingotTungsten"] = tungstenIngot
 
         val siliconIngot = GenericItemUsingDamageDescriptorWithComment("Silicon Ingot", arrayOf())
         sharedItem.addElement(7 + (id shl 6), siliconIngot)
-        OreDictionary.registerOre("ingotSilicon", siliconIngot.newItemStack())
 
         val alloyIngot = GenericItemUsingDamageDescriptorWithComment("Alloy Ingot", arrayOf())
         sharedItem.addElement(8 + (id shl 6), alloyIngot)
-        OreDictionary.registerOre("ingotAlloy", alloyIngot.newItemStack())
 
-        val ferriteIngot = GenericItemUsingDamageDescriptorWithComment("Ferrite Ingot", arrayOf("Useless", "Really useless"))
-        sharedItem.addElement(6 + (id shl 6), ferriteIngot)
-        OreDictionary.registerOre("ingotFerrite", ferriteIngot.newItemStack())
     }
 
     private fun registerDust(sharedItem: mods.eln.generic.SharedItem) {
         val id = 9
         
-        val copperDust = GenericItemUsingDamageDescriptorWithComment("Copper Dust", arrayOf())
-        sharedItem.addElement(1 + (id shl 6), copperDust)
-        OreDictionary.registerOre("dustCopper", copperDust.newItemStack())
-
-        val ironDust = GenericItemUsingDamageDescriptorWithComment("Iron Dust", arrayOf())
-        sharedItem.addElement(2 + (id shl 6), ironDust)
-        OreDictionary.registerOre("dustIron", ironDust.newItemStack())
-
-        val leadDust = GenericItemUsingDamageDescriptorWithComment("Lead Dust", arrayOf())
-        sharedItem.addElement(5 + (id shl 6), leadDust)
-        OreDictionary.registerOre("dustLead", leadDust.newItemStack())
-
         val tungstenDust = GenericItemUsingDamageDescriptorWithComment("Tungsten Dust", arrayOf())
         sharedItem.addElement(6 + (id shl 6), tungstenDust)
-        OreDictionary.registerOre("dustTungsten", tungstenDust.newItemStack())
-
-        val goldDust = GenericItemUsingDamageDescriptorWithComment("Gold Dust", arrayOf())
-        sharedItem.addElement(7 + (id shl 6), goldDust)
-        OreDictionary.registerOre("dustGold", goldDust.newItemStack())
-
-        val coalDust = GenericItemUsingDamageDescriptorWithComment("Coal Dust", arrayOf())
-        sharedItem.addElement(8 + (id shl 6), coalDust)
-        OreDictionary.registerOre("dustCoal", coalDust.newItemStack())
+        ores["dustTungsten"] = tungstenDust
 
         val siliconDust = GenericItemUsingDamageDescriptorWithComment("Silicon Dust", arrayOf())
         sharedItem.addElement(10 + (id shl 6), siliconDust)
-        OreDictionary.registerOre("dustSilicon", siliconDust.newItemStack())
 
         val alloyDust = GenericItemUsingDamageDescriptorWithComment("Alloy Dust", arrayOf())
         sharedItem.addElement(11 + (id shl 6), alloyDust)
-        OreDictionary.registerOre("dustAlloy", alloyDust.newItemStack())
 
         val cinnabarDust = GenericItemUsingDamageDescriptorWithComment("Cinnabar Dust", arrayOf())
         sharedItem.addElement(12 + (id shl 6), cinnabarDust)
-        OreDictionary.registerOre("dustCinnabar", cinnabarDust.newItemStack())
-    }
-
-    private fun registerTreeResinAndRubber(sharedItem: mods.eln.generic.SharedItem) {
-        val id = 64
-        // Tree Resin (subId=0)
-        treeResin = TreeResin("Tree Resin")
-        sharedItem.addElement(0 + (id shl 6), treeResin)
-        OreDictionary.registerOre("materialResin", treeResin.newItemStack())
-
-        // Rubber (subId=1)
-        val rubber = GenericItemUsingDamageDescriptor("Rubber")
-        sharedItem.addElement(1 + (id shl 6), rubber)
-        OreDictionary.registerOre("itemRubber", rubber.newItemStack())
+        ores["dustCinnabar"] = cinnabarDust
     }
 
     private fun registerElectricalDrill(sharedItem: mods.eln.generic.SharedItem) {
@@ -339,10 +279,25 @@ object Items {
 
     private fun registerMiscItem(sharedItem: mods.eln.generic.SharedItem) {
         val id = 120
-        sharedItem.addElement(0 + (id shl 6), GenericItemUsingDamageDescriptorWithComment("Cheap Chip", arrayOf()))
-        sharedItem.addElement(1 + (id shl 6), GenericItemUsingDamageDescriptorWithComment("Advanced Chip", arrayOf()))
+        val cheapChip = GenericItemUsingDamageDescriptorWithComment("Cheap Chip", arrayOf())
+        sharedItem.addElement(0 + (id shl 6), cheapChip)
+        ores[CraftingRecipes.CHEAP_CHIP] = cheapChip
+        val advancedChip = GenericItemUsingDamageDescriptorWithComment("Advanced Chip", arrayOf())
+        sharedItem.addElement(1 + (id shl 6), advancedChip)
+        ores[CraftingRecipes.ADVANCED_CHIP] = advancedChip
         sharedItem.addElement(2 + (id shl 6), GenericItemUsingDamageDescriptor("Dielectric"))
         sharedItem.addElement(3 + (id shl 6), GenericItemUsingDamageDescriptor("Mercury"))
+        sharedItem.addElement(4 + (id shl 6), GenericItemUsingDamageDescriptor("Machine Block"))
+        sharedItem.addElement(5 + (id shl 6), GenericItemUsingDamageDescriptor("Advanced Machine Block"))
+        sharedItem.addElement(6 + (id shl 6), GenericItemUsingDamageDescriptor("Electrical Probe Chip"))
+        sharedItem.addElement(7 + (id shl 6), GenericItemUsingDamageDescriptor("Thermal Probe Chip"))
+        sharedItem.addElement(8 + (id shl 6), GenericItemUsingDamageDescriptor("Signal Antenna"))
+        sharedItem.addElement(9 + (id shl 6), MachineBoosterDescriptor("Machine Booster"))
+        sharedItem.addElement(12 + (id shl 6), GenericItemUsingDamageDescriptorWithComment("Wrench", arrayOf("Turns the small wall blocks")))
+        sharedItem.addElement(14 + (id shl 6), CaseItemDescriptor("Casing"))
+        sharedItem.addElement(13 + (id shl 6), ThermalIsolatorElement("Thermal Insulation", 0.5, 500.0))
+        sharedItem.addElement(10 + (id shl 6), EntitySensorFilterDescriptor("Player Filter", EntityPlayer::class.java, 0f, 1f, 0f))
+        sharedItem.addElement(11 + (id shl 6), EntitySensorFilterDescriptor("Monster Filter", IMob::class.java, 1f, 0f, 0f))
     }
 
     private fun registerRegulatorItem(sharedItem: mods.eln.generic.SharedItem) {

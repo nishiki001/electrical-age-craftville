@@ -1027,3 +1027,8 @@ eln.you_can_set_an_initialnamount_of_available_energy.nwhen_the_counter_arrives_
 eln.you_have_%s_lives_left=You have %s lives left
 itemGroup.Eln=Electrical Age
 itemGroup.eln=Electrical Age
+tile.eln.energy_converter_lv.name=50V to EU Converter
+tile.eln.energy_converter_mv.name=200V to EU Converter
+tile.eln.energy_converter_hv.name=800V to EU Converter
+tile.eln.ore.tungsten_ore.name=Tungsten Ore
+tile.eln.ore.cinnabar_ore.name=Cinnabar Ore

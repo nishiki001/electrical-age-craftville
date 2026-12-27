@@ -76,7 +76,7 @@ public class PowerInductorSixElement extends SixNodeElement {
         Map<String, String> info = new HashMap<String, String>();
         info.put(I18N.tr("Inductance"), Utils.plotValue(inductor.getL(), "H"));
         info.put(I18N.tr("Charge"), Utils.plotEnergy("", inductor.getE()));
-        if (Config.INSTANCE.getWailaEasyMode()) {
+        if (Config.wailaEasyMode) {
             info.put(I18N.tr("Voltage drop"), Utils.plotVolt("", Math.abs(inductor.getU())));
             info.put(I18N.tr("Current"), Utils.plotAmpere("", Math.abs(inductor.getCurrent())));
         }

@@ -170,7 +170,7 @@ public class TurbineElement extends TransparentNodeElement {
         info.put(I18N.tr("Nominal") + " \u0394T",
             (warmLoad.Tc - coolLoad.Tc == descriptor.nominalDeltaT ? I18N.tr("Yes") : I18N.tr("No")));
         info.put(I18N.tr("Generated power"), Utils.plotPower("", electricalPowerSourceProcess.getP()));
-        if (Config.INSTANCE.getWailaEasyMode()) {
+        if (Config.wailaEasyMode) {
             info.put("\u0394T", Utils.plotCelsius("", warmLoad.Tc - coolLoad.Tc));
             info.put(I18N.tr("Voltage"), Utils.plotVolt("", electricalPowerSourceProcess.getU()));
         }

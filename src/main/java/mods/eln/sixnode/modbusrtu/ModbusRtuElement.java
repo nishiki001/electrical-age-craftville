@@ -142,7 +142,7 @@ public class ModbusRtuElement extends SixNodeElement implements IModbusSlave {
     @Override
     public Map<String, String> getWaila() {
         Map<String, String> info = new HashMap<String, String>();
-        if (Config.INSTANCE.getModbusEnable()) {
+        if (Config.modbusEnable) {
             info.put(I18N.tr("Modbus TCP"), Eln.modbusServer.getHost() + ":" + Eln.modbusServer.getPort());
             info.put(I18N.tr("Modbus Unit ID"), String.valueOf(station));
         } else {

@@ -95,7 +95,7 @@ class ScannerElement(sixNode: SixNode, side: Direction, descriptor: SixNodeDescr
             state.isOpaqueCube -> 0.8
             state.isBlockNormalCube -> 0.6
             state.isNormalCube -> 0.4
-            state.isTranslucent -> 0.2
+            state.material !== net.minecraft.block.material.Material.AIR -> 0.2
             else -> 0.0
         }
     }

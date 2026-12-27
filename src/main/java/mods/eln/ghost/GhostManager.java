@@ -169,17 +169,9 @@ public class GhostManager extends WorldSavedData {
         }
     }
 
-    //TODO(1.10):
+    /** Only where nothing stands, or nothing more than grass. */
     public boolean canCreateGhostAt(World world, BlockPos pos) {
-        //Probably isn't needed anymore since now when asked for a chunk even if it isnt generated it auto generates it
-        /*
-        if (!world.getChunkProvider().chunkExists(pos.getX() >> 4, pos.getZ() >> 4)) {
-            return false;
-        }
-        */
-        if (world.isAirBlock(pos) && !world.getBlockState(pos).getBlock().isReplaceable(world, pos)) {
-            return false;
-        } else return true;
+        return world.isBlockLoaded(pos) && world.getBlockState(pos).getBlock().isReplaceable(world, pos);
     }
 
     public void createGhost(Coordinate coordinate, Coordinate observerCoordinate, int UUID) {

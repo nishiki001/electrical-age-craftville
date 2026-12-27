@@ -13,20 +13,26 @@ import mods.eln.node.six.SixNode;
 import mods.eln.node.six.SixNodeElement;
 import mods.eln.node.transparent.TransparentNodeElement;
 import mods.eln.sim.ThermalLoad;
+import mods.eln.sixnode.electricaldatalogger.ElectricalDataLoggerElement;
 import mods.eln.sixnode.lampsocket.LampSocketElement;
 import net.minecraft.block.BlockCrops;
 import net.minecraft.block.BlockFarmland;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.init.Blocks;
+import net.minecraft.init.Items;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.math.BlockPos;
 import net.minecraftforge.common.util.FakePlayerFactory;
 import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidRegistry;
 import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.capability.CapabilityFluidHandler;
+import net.minecraftforge.fluids.capability.IFluidHandler;
+import org.apache.logging.log4j.LogManager;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -84,6 +90,17 @@ class WorkingParts {
         gridSwitch(5, true);
         gridSwitch(0, false);
         thermometer();
+        largeMachine("Radial Motor", true, "fuel_light", true);
+        largeMachine("Large Steam Turbine", false, "steam", true);
+        largeMachine("Large Flywheel", false, "steam", false);
+        crowded();
+        print();
+        wire("Low Voltage Switch");
+        wire("25A Diode");
+        switching(true, true, 80, 200);
+        switching(true, false, 45, 51);
+        switching(false, true, 15, 35);
+        switching(false, false, -1, 1);
     }
 
     void tick(Consumer<String> problems) {
@@ -428,5 +445,136 @@ class WorkingParts {
             }
             return false;
         });
+    }
+
+    private static IFluidHandler tanks(BlockPos pos) {
+        TileEntity tile = world().getTileEntity(pos);
+        return tile == null ? null : tile.getCapability(CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY, EnumFacing.UP);
+    }
+
+    /** A pipe at any part of the body fills a machine with tanks. */
+    private void largeMachine(String name, boolean low, String fluid, boolean tank) {
+        BlockPos floor = floor();
+        if (low) {
+            ground(floor.down(), 10);
+            world().setBlockState(floor, Blocks.STONE.getDefaultState(), 2);
+        }
+        put(ElnTests.part(name), floor);
+        BlockPos machine = floor.up();
+        List<BlockPos> ghosts = new ArrayList<>();
+        BlockPos.getAllInBox(machine.add(-3, -3, -3), machine.add(3, 3, 3)).forEach(pos -> {
+            if (world().getBlockState(pos).getBlock() == ModBlock.ghostBlock) {
+                ghosts.add(pos);
+            }
+        });
+        check(5, "the " + name + " has no body", () -> ghosts.size() > 8);
+        check(5, "pipes and the body of the " + name, () -> ghosts.stream().allMatch(pos -> tank == (tanks(pos) != null)));
+        check(5, "the update for players near the " + name, () -> ghosts.stream().allMatch(pos -> tank == world().getTileEntity(pos).getUpdateTag().getBoolean("fluid")));
+        if (tank) {
+            check(6, "the body of the " + name + " takes nothing", () -> tanks(ghosts.get(0)).fill(new FluidStack(FluidRegistry.getFluid(fluid), 4000), true) > 0);
+            check(6, "the " + name + " takes water", () -> tanks(ghosts.get(0)).fill(new FluidStack(FluidRegistry.WATER, 4000), true) == 0);
+            check(100, "the " + name + " does not turn", () -> shaft(floor).getRads() > 1);
+            check(101, "the body of the " + name + " stays behind", () -> {
+                world().setBlockToAir(ghosts.get(0));
+                return ghosts.stream().allMatch(world()::isAirBlock) && NodeManager.instance.getNodeFromCoordinate(new Coordinate(machine, world())) == null;
+            });
+        }
+    }
+
+    /** A large machine wants room, also where its axle ends, and leaves alone what stands in its way. */
+    private void crowded() {
+        for (EnumFacing side : EnumFacing.HORIZONTALS) {
+            BlockPos floor = floor(), wall = floor.up(2).offset(side);
+            world().setBlockState(wall, Blocks.CHEST.getDefaultState(), 2);
+            put(ElnTests.part("Large Flywheel"), floor);
+            check(5, "a large machine goes through a chest", () -> world().getBlockState(wall).getBlock() == Blocks.CHEST && world().isAirBlock(floor.up()));
+        }
+    }
+
+    /** The data logger prints on paper, once for each sheet. */
+    private void print() {
+        BlockPos floor = floor();
+        put(ElnTests.part("Data Logger"), floor);
+        SixNodeElement logger = onFloor(floor);
+        fill(logger.getInventory(), 0, new ItemStack(Items.PAPER, 2));
+        java.io.DataInputStream button = new java.io.DataInputStream(new java.io.ByteArrayInputStream(new byte[]{ElectricalDataLoggerElement.printId}));
+        logger.networkUnserialize(button, null);
+        check(20, "the data logger prints nothing", () -> logger.getInventory().getStackInSlot(0).getCount() == 1
+            && logger.getInventory().getStackInSlot(1).getTagCompound().hasKey("log"));
+    }
+
+    /** Puts a part down and turns its front to this side. */
+    private static SixNodeElement turned(String name, BlockPos floor, EnumFacing front) {
+        put(ElnTests.part(name), floor);
+        SixNodeElement part = onFloor(floor);
+        part.front = part.side.getLRDUGoingTo(Direction.fromFacing(front));
+        part.sixNode.reconnect();
+        return part;
+    }
+
+    /** Carries 15 A for as long as wanted. */
+    private void wire(String name) {
+        BlockPos in = floor(), out = in.east(2);
+        source(in, 50);
+        SixNodeElement part = turned(name, in.east(), name.endsWith("Diode") ? EnumFacing.WEST : EnumFacing.EAST);
+        part.onBlockActivated(FakePlayerFactory.getMinecraft(world()), Direction.YP, 0, 0, 0);
+        SixNodeElement load = turned("Resistor", out, EnumFacing.NORTH);
+        fill(load.getInventory(), 0, new ItemStack(Items.COAL, 30));
+        put(ElnTests.part("Ground Cable"), out.east());
+        check(190, "the " + name + " does not carry its current", () -> !world().isAirBlock(in.east().up()) && Math.abs(part.getElectricalLoad(part.side.getLRDUGoingTo(Direction.fromFacing(EnumFacing.EAST))).getCurrent()) > 10);
+    }
+
+    /**
+     * The two converters of the textbook, out of a coil, a relay, a diode, a capacitor and an oscillator chip for the beat.
+     * Boost makes more than 50 V out of 50 V, buck makes less, and with the relay at rest neither does anything.
+     */
+    private void switching(boolean boost, boolean beats, double least, double most) {
+        BlockPos in = floor().west(3), out = in.east(4);
+        source(in, 50);
+        SixNodeElement coil;
+        if (boost) {
+            BlockPos node = in.east(2);
+            coil = turned("Power Inductor", in.east(), EnumFacing.NORTH);
+            put(ElnTests.part("Medium Voltage Cable"), node);
+            turned("10A Diode", in.east(3), EnumFacing.WEST);
+            turned("Medium Voltage Relay", node.south(), EnumFacing.WEST);
+            put(ElnTests.part("Ground Cable"), node.south(2));
+            beat(node.south().west(), EnumFacing.EAST, beats);
+        } else {
+            BlockPos node = in.east(2);
+            turned("Medium Voltage Relay", in.east(), EnumFacing.SOUTH);
+            beat(in.east().south(), EnumFacing.NORTH, beats);
+            put(ElnTests.part("Medium Voltage Cable"), node);
+            turned("10A Diode", node.north(), EnumFacing.NORTH);
+            put(ElnTests.part("Ground Cable"), node.north(2));
+            coil = turned("Power Inductor", in.east(3), EnumFacing.NORTH);
+        }
+        put(ElnTests.part("Medium Voltage Cable"), out);
+        SixNodeElement load = turned("Resistor", in.east(5), EnumFacing.NORTH);
+        put(ElnTests.part("Ground Cable"), in.east(6));
+        SixNodeElement capacitor = turned("Power Capacitor", out.south(), EnumFacing.EAST);
+        put(ElnTests.part("Ground Cable"), out.south(2));
+        fill(coil.getInventory(), 0, item("Copper Cable", 13));
+        fill(coil.getInventory(), 1, item("Optimal Ferromagnetic Core", 1));
+        fill(load.getInventory(), 0, new ItemStack(Items.COAL, 48));
+        fill(capacitor.getInventory(), 0, new ItemStack(Items.REDSTONE, 7));
+        fill(capacitor.getInventory(), 1, item("Dielectric", 4));
+        double[] sum = new double[1];
+        everyTick.add(() -> sum[0] += tick > 100 && tick <= 180 ? onFloor(out).getElectricalLoad(LRDU.Down).getU() / 80 : 0);
+        String name = (boost ? "boost" : "buck") + " converter" + (beats ? "" : " at rest");
+        check(185, "the " + name, () -> {
+            LogManager.getLogger("ElnTests").info("50 V in, {} V out of the {}", Math.round(sum[0]), name);
+            return sum[0] > least && sum[0] < most;
+        });
+    }
+
+    /** Opens and closes the relay in front of it three times a second. */
+    private static void beat(BlockPos floor, EnumFacing relay, boolean beats) {
+        turned("Oscillator Chip", floor, relay);
+        if (beats) {
+            signal(floor.offset(relay.getOpposite()), 4);
+        } else {
+            world().setBlockToAir(floor.up());
+        }
     }
 }

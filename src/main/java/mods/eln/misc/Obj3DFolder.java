@@ -1,5 +1,6 @@
 package mods.eln.misc;
 
+import mods.eln.Eln;
 import mods.eln.misc.Obj3D.Obj3DPart;
 
 import java.io.File;
@@ -99,6 +100,7 @@ public class Obj3DFolder {
                     return entry.getValue();
                 }
             }
+            Eln.logger.error("There is no model {}", obj3DName);
         }
         return obj;
     }

@@ -1,9 +1,9 @@
 package mods.eln.sim.mna;
 
-import mods.eln.misc.Profiler;
 import mods.eln.misc.Utils;
 import mods.eln.sim.mna.component.Component;
 import mods.eln.sim.mna.component.Delay;
+import mods.eln.sim.mna.component.Diode;
 import mods.eln.sim.mna.component.Resistor;
 import mods.eln.sim.mna.component.VoltageSource;
 import mods.eln.sim.mna.misc.IDestructor;
@@ -14,6 +14,7 @@ import mods.eln.sim.mna.state.State;
 import mods.eln.sim.mna.state.VoltageState;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
 
@@ -24,6 +25,9 @@ public class SubSystem {
     public ArrayList<SubSystem> interSystemConnectivity = new ArrayList<SubSystem>();
     ArrayList<ISubSystemProcessI> processI = new ArrayList<ISubSystemProcessI>();
     State[] statesTab;
+    /** How often a step is solved again for diodes that turned out to be the wrong way. */
+    private static final int MAX_SETTLING = 10;
+    private final ArrayList<Diode> diodes = new ArrayList<>();
 
     RootSystem root;
 
@@ -135,8 +139,12 @@ public class SubSystem {
             }
         }
 
+        diodes.clear();
         for (Component c : component) {
             c.applyTo(this);
+            if (c instanceof Diode) {
+                diodes.add((Diode) c);
+            }
         }
 
         //	org.apache.commons.math3.linear.
@@ -194,23 +202,36 @@ public class SubSystem {
     }
 
     public void stepCalc() {
-        Profiler profiler = new Profiler();
-        //	profiler.add("generateMatrix");
+        calculate();
+        for (int again = 0; again < MAX_SETTLING && settleDiodes(); again++) {
+            calculate();
+        }
+    }
+
+    private boolean settleDiodes() {
+        boolean changed = false;
+        if (!singularMatrix) {
+            for (Diode diode : diodes) {
+                changed |= diode.settle(next(diode.aPin) - next(diode.bPin));
+            }
+        }
+        return changed;
+    }
+
+    /** What a state is about to become. */
+    private double next(State state) {
+        return state == null ? 0 : XtempData[state.getId()];
+    }
+
+    private void calculate() {
         if (!matrixValid) {
             generateMatrix();
         }
-
         if (!singularMatrix) {
-            //profiler.add("generateMatrix");
-            for (int y = 0; y < stateCount; y++) {
-                Idata[y] = 0;
-            }
-            //profiler.add("generateMatrix");
+            Arrays.fill(Idata, 0);
             for (ISubSystemProcessI p : processI) {
                 p.simProcessI(this);
             }
-            //	profiler.add("generateMatrix");
-
             for (int idx2 = 0; idx2 < stateCount; idx2++) {
                 double stack = 0;
                 for (int idx = 0; idx < stateCount; idx++) {
@@ -218,10 +239,7 @@ public class SubSystem {
                 }
                 XtempData[idx2] = stack;
             }
-            //Xtemp = Ainv.multiply(I);
         }
-        profiler.stop();
-        //Utils.println(profiler);
     }
 
     public double solve(State pin) {

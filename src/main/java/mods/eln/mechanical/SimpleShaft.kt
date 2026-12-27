@@ -1,5 +1,7 @@
 package mods.eln.mechanical
 
+import mods.eln.i18n.I18N.tr
+import mods.eln.Eln
 import mods.eln.cable.CableRender
 import mods.eln.cable.CableRenderDescriptor
 import mods.eln.cable.CableRenderType
@@ -20,7 +22,9 @@ import kotlin.reflect.KClass
 abstract class SimpleShaftDescriptor(name: String, elm: KClass<out TransparentNodeElement>, render: KClass<out TransparentNodeElementRender>, tag: EntityMetaTag) :
     TransparentNodeDescriptor(name, elm.java, render.java, tag) {
 
-    data class ShaftGhostPort(val offset: Coordinate, val localFacing: Direction, val localOwnerSide: Direction)
+    data class ShaftGhostPort(val offset: Coordinate, val localFacing: Direction, val localOwnerSide: Direction) {
+        fun position(origin: Coordinate, front: Direction) = Coordinate(offset).apply { applyTransformation(front, origin) }
+    }
 
     internal val shaftGhostPorts = mutableListOf<ShaftGhostPort>()
 
@@ -71,6 +75,10 @@ abstract class SimpleShaftDescriptor(name: String, elm: KClass<out TransparentNo
     fun addShaftGhostPort(offset: Coordinate, facing: Direction, ownerSide: Direction) {
         shaftGhostPorts.add(ShaftGhostPort(offset, facing, ownerSide))
     }
+
+    override fun checkCanPlace(coord: Coordinate, front: Direction): String? = super.checkCanPlace(coord, front)
+        ?: if (shaftGhostPorts.all { Eln.ghostManager.canCreateGhostAt(coord.world(), it.position(coord, front).pos) }) null
+        else tr("Not enough space for this block")
 }
 
 open class ShaftRender(entity: TransparentNodeEntity, desc: TransparentNodeDescriptor) : TransparentNodeElementRender(entity, desc) {

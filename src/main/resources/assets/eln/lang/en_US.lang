@@ -178,6 +178,7 @@ item.current_oriented_battery.name=Current Oriented Battery
 item.cyan_brush.name=Cyan Brush
 item.data_logger_print.name=Data Logger Print
 item.dielectric.name=Dielectric
+item.dataloggerprint.name=Data Logger Print
 item.ecoal_boots.name=E-Coal Boots
 item.ecoal_chestplate.name=E-Coal Chestplate
 item.ecoal_helmet.name=E-Coal Helmet

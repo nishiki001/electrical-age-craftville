@@ -6,6 +6,15 @@ shafts, wireless signals and logic chips.
 This is a fork of [Electrical Age: Re-Wired](https://github.com/brambora69123/electrical-age-rewired), the 1.12.2 port of the
 original [Electrical Age](https://github.com/Electrical-Age/ElectricalAge). It was made for the Craftville modpack.
 
+## Please fork this
+
+This fork lays the groundwork: the content of the 1.7.10 mod runs on 1.12.2 again. Its authors will probably not have the time and
+energy to keep it in step with the 1.7.10 mod, which is still being worked on.
+
+So you are not just allowed to fork it, you are encouraged to. Take it over, get together with others, and maintain it in line with the
+current 1.7.10 version. Nobody has to ask first, and we would be very happy if somebody adopted it. The licence at the end of this page
+is the only condition.
+
 ## What is different
 
 - Everything can be crafted again: 310 recipes, most of them those of the 1.7.10 mod, and the four machines have their own.
@@ -23,6 +32,10 @@ original [Electrical Age](https://github.com/Electrical-Age/ElectricalAge). It w
 - Every item has a picture. The test mod looks for missing ones.
 - Ores can be placed in any world and rock: see `tungstenVeins` and `cinnabarVeins` in the configuration.
 - Copper, lead, iron, gold and coal materials, copper tools and rubber are gone, because other mods have them. Recipes use the ore dictionary.
+- Machines with a tank take pipes at every block of a large body, and a bucket or can by hand.
+- Large machines no longer overwrite the blocks around them. They say so when there is no room.
+- Diodes, switches and capacitors work well enough to build boost and buck converters of your own. The guide has the parts and values, and the test mod runs both.
+- The data logger prints again, the resistors have their old values, and the crank shaft has a crank.
 - It never calls home: the usage statistics and the version check are gone.
 - JEI and HEI show what the machines make.
 

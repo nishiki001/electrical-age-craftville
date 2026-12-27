@@ -3,6 +3,7 @@ package mods.eln.init
 import mods.eln.Eln
 import mods.eln.generic.GenericItemUsingDamageDescriptor
 import mods.eln.ghost.GhostBlock
+import mods.eln.ghost.GhostEntity
 import mods.eln.ghost.GhostManager
 import mods.eln.item.MiningPipeDescriptor
 import mods.eln.item.electricalinterface.ItemEnergyInventoryProcess
@@ -299,6 +300,7 @@ object ElnContent {
         GameRegistry.registerTileEntity(TransparentNodeEntityWithFluid::class.java, Eln.MODID + ":TransparentNodeEntityWF")
 
         // Special tile entities
+        GameRegistry.registerTileEntity(GhostEntity::class.java, Eln.MODID + ":GhostEntity")
         GameRegistry.registerTileEntity(NodeBlockEntity::class.java, Eln.MODID + ":NodeBlockEntity")
         GameRegistry.registerTileEntity(EnergyConverterElnToOtherEntity::class.java, Eln.MODID + ":EnergyConverterElnToOtherEntity")
 

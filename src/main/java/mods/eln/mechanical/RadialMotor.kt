@@ -50,7 +50,7 @@ class RadialMotorDescriptor(baseName: String, obj: Obj3D) :
     // Maximum fluid consumed per second, mB.
     val fluidConsumption: Float = 64f
     // How we describe the fluid in the tooltip.
-    val fluidDescription: String = "gasoline"
+    val fluidDescription: String = "gasoline or gas"
     // The fluids actually accepted.
     val fluidTypes: Array<String> = FuelRegistry.gasolineList + FuelRegistry.gasList
     // Width of the efficiency curve.
@@ -92,7 +92,7 @@ class RadialMotorElement(node: TransparentNode, transparentNodeDescriptor: Trans
     SimpleShaftElement(node, transparentNodeDescriptor) {
     val desc = transparentNodeDescriptor as RadialMotorDescriptor
 
-    val tank = PreciseElementFluidHandler(desc.fluidConsumption.toInt())
+    val tank = PreciseElementFluidHandler(4000)
     var fluidRate = 0f
     var efficiency = 0f
     val radialMotorSlowProcess = RadialMotorSlowProcess()

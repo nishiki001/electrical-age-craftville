@@ -1,5 +1,7 @@
 package mods.eln.init
 
+import mods.eln.item.DielectricItem
+import mods.eln.sixnode.electricaldatalogger.DataLogsPrintDescriptor
 import mods.eln.mechanical.ClutchPinItem
 import mods.eln.mechanical.ClutchPlateItem
 import mods.eln.Eln
@@ -298,6 +300,9 @@ object Items {
         sharedItem.addElement(2 + (id shl 6), FuelBurnerDescriptor("Big Fuel Burner", 25000.0 * factor, 0, 1f))
     }
 
+    @JvmField
+    val dataLogsPrint = DataLogsPrintDescriptor("Data Logger Print")
+
     private fun registerMiscItem(sharedItem: mods.eln.generic.SharedItem) {
         val id = 120
         val cheapChip = GenericItemUsingDamageDescriptorWithComment("Cheap Chip", arrayOf())
@@ -306,8 +311,9 @@ object Items {
         val advancedChip = GenericItemUsingDamageDescriptorWithComment("Advanced Chip", arrayOf())
         sharedItem.addElement(1 + (id shl 6), advancedChip)
         ores[CraftingRecipes.ADVANCED_CHIP] = advancedChip
-        sharedItem.addElement(2 + (id shl 6), GenericItemUsingDamageDescriptor("Dielectric"))
+        sharedItem.addElement(2 + (id shl 6), DielectricItem("Dielectric", Cable.LVU))
         sharedItem.addElement(3 + (id shl 6), GenericItemUsingDamageDescriptor("Mercury"))
+        sharedItem.addWithoutRegistry(15 + (id shl 6), dataLogsPrint)
         sharedItem.addElement(4 + (id shl 6), GenericItemUsingDamageDescriptor("Machine Block"))
         sharedItem.addElement(5 + (id shl 6), GenericItemUsingDamageDescriptor("Advanced Machine Block"))
         sharedItem.addElement(6 + (id shl 6), GenericItemUsingDamageDescriptor("Electrical Probe Chip"))

@@ -16,7 +16,6 @@ import static mods.eln.i18n.I18N.tr;
 
 public class ElectricalTimeoutDescriptor extends SixNodeDescriptor {
 
-    Obj3D obj;
     Obj3DPart main, rot, led;
     float rotStart, rotEnd;
 

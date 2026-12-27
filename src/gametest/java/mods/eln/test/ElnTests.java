@@ -72,7 +72,7 @@ public class ElnTests {
     private static final Logger LOGGER = LogManager.getLogger("ElnTests");
     private static final int HEIGHT = 150, GAP = 12, ROW = 16, PLACE = 5, SAVE = 200, BREAK = 210, END = 230;
     /** Not made by crafting: found, creative only, or left behind by another item. */
-    private static final Set<String> NOT_CRAFTED = new HashSet<>(Arrays.asList("Electrical Source", "Signal Source", "Blown Lead Fuse", "Ghost", "Flubber"));
+    private static final Set<String> NOT_CRAFTED = new HashSet<>(Arrays.asList("Electrical Source", "Signal Source", "Blown Lead Fuse", "Data Logger Print", "Ghost", "Flubber"));
 
     /** With -Deln.test=build the parts stay in the world, and with -Deln.test=reload the next start looks for them. */
     private static final String MODE = System.getProperty("eln.test", "");
@@ -189,7 +189,26 @@ public class ElnTests {
             item.subItemList.forEach((meta, part) -> picture(part.name, "item/" + part.IconName.substring(part.IconName.indexOf(':') + 1)));
         }
         for (GenericItemBlockUsingDamage<?> item : new GenericItemBlockUsingDamage<?>[]{Eln.getSixNodeItem(), Eln.getTransparentNodeItem()}) {
-            item.subItemList.forEach((meta, part) -> picture(part.name, "item/" + part.IconName));
+            item.subItemList.forEach((meta, part) -> {
+                picture(part.name, "item/" + part.IconName);
+                models(part.name, part);
+            });
+        }
+    }
+
+    /** A part whose model was not found is invisible. */
+    private void models(String name, Object part) {
+        for (Class<?> type = part.getClass(); type != Object.class; type = type.getSuperclass()) {
+            for (java.lang.reflect.Field field : type.getDeclaredFields()) {
+                if (field.getType() == mods.eln.misc.Obj3D.class && field.getName().equals("obj")) {
+                    try {
+                        field.setAccessible(true);
+                        check(field.get(part) != null, name + " has no model for the world");
+                    } catch (IllegalAccessException e) {
+                        check(false, name + ": " + e);
+                    }
+                }
+            }
         }
     }
 
@@ -415,6 +434,12 @@ public class ElnTests {
             BlockPos floor = new BlockPos(1000 + i % ROW * GAP, HEIGHT, 1000 + i / ROW * GAP);
             ground(floor, 5);
             put(part, floor);
+            if (world().isAirBlock(floor.up())) {
+                // Some machines hang from their middle and want room below.
+                ground(floor.down(), 5);
+                world().setBlockState(floor, Blocks.STONE.getDefaultState(), 2);
+                put(part, floor);
+            }
             for (EnumFacing side : new EnumFacing[]{EnumFacing.NORTH, EnumFacing.DOWN}) {
                 BlockPos support = floor.up().offset(side.getOpposite());
                 if (world().isAirBlock(floor.up()) && world().isAirBlock(support)) {

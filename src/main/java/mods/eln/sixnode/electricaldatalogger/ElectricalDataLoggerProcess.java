@@ -2,6 +2,7 @@ package mods.eln.sixnode.electricaldatalogger;
 
 import mods.eln.Eln;
 import mods.eln.sim.IProcess;
+import mods.eln.init.Items;
 import net.minecraft.item.ItemStack;
 
 import java.io.ByteArrayOutputStream;
@@ -24,20 +25,17 @@ public class ElectricalDataLoggerProcess implements IProcess {
             e.sampleStack += value;
             e.sampleStackNbr++;
         }
-        // TODO(1.12)... er, does literally anyone ever use this?
-/*
         if (e.printToDo) {
             ItemStack paperStack = e.inventory.getStackInSlot(ElectricalDataLoggerContainer.paperSlotId);
             ItemStack printStack = e.inventory.getStackInSlot(ElectricalDataLoggerContainer.printSlotId);
-            if (paperStack != null && printStack == null) {
+            if (!paperStack.isEmpty() && printStack.isEmpty()) {
                 e.inventory.decrStackSize(ElectricalDataLoggerContainer.paperSlotId, 1);
-                ItemStack print = Eln.dataLogsPrintDescriptor.newItemStack(1);
-                Eln.dataLogsPrintDescriptor.initializeStack(print, e.logs);
+                ItemStack print = Items.dataLogsPrint.newItemStack(1);
+                Items.dataLogsPrint.initializeStack(print, e.logs);
                 e.inventory.setInventorySlotContents(ElectricalDataLoggerContainer.printSlotId, print);
             }
             e.printToDo = false;
         }
-*/
         if (e.timeToNextSample <= 0.0) {
             e.timeToNextSample += e.logs.samplingPeriod;
             if (e.timeToNextSample < 0.05) e.timeToNextSample = 0.05; // Cap sampling period

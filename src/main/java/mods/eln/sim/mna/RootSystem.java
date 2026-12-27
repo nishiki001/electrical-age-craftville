@@ -102,7 +102,8 @@ public class RootSystem {
         List<Component> sc = s.getConnectedComponentsNotAbstracted();
         if (sc.size() != 2) return false;
         for (Component c : sc) {
-            if (false == c instanceof Resistor) {
+            // A diode has to stay visible to its circuit, which opens and closes it.
+            if (!(c instanceof Resistor) || c instanceof Diode) {
                 return false;
             }
         }

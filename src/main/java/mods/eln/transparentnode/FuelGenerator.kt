@@ -23,9 +23,7 @@ import net.minecraft.client.audio.ISound
 import net.minecraft.entity.player.EntityPlayer
 import net.minecraft.item.ItemStack
 import net.minecraft.nbt.NBTTagCompound
-import net.minecraft.util.EnumHand
 import net.minecraftforge.fluids.Fluid
-import net.minecraftforge.fluids.FluidUtil
 import java.io.DataInputStream
 import java.io.DataOutputStream
 
@@ -150,11 +148,9 @@ class FuelGeneratorElement(transparentNode: TransparentNode, descriptor_: Transp
         stream.writeFloat((positiveLoad.u / descriptor.maxVoltage).toFloat())
     }
 
-    /** A bucket or can fills it, anything else but a meter starts and stops it. */
+    /** A click starts and stops it, unless it is with a meter. */
     override fun onBlockActivated(player: EntityPlayer, side: Direction, vx: Float, vy: Float, vz: Float): Boolean {
-        val hand = EnumHand.MAIN_HAND
-        val held = player.getHeldItem(hand)
-        if (FluidUtil.getFluidHandler(held) != null) return FluidUtil.interactWithFluidHandler(player, hand, tank)
+        val held = player.heldItemMainhand
         if (listOf(Items.multiMeterElement, Items.thermometerElement, Items.allMeterElement).any { it.checkSameItemStack(held) }) return false
         on = !on && tank.fluidAmount > 0
         if (on) voltageGracePeriod = FuelGeneratorDescriptor.VoltageStabilizationGracePeriod

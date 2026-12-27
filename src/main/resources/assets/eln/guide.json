@@ -1,8 +1,8 @@
 [
   {
     "title": "How to begin",
-    "parts": "Machine Block|Advanced Machine Block|Wrench|Casing|Cheap Chip|Advanced Chip|Dielectric|Thermal Insulation|Electrical Motor|Advanced Electrical Motor|.*Magnet|Signal Antenna|Machine Booster|.*Probe Chip|(Copper|Iron|Tungsten) Cable|(Silicon|Alloy|Coal) Plate|.* (Dust|Ingot)|Mercury",
-    "text": "Electricity here has a voltage (V) and a current (A). Four cables carry four voltages: 50, 200, 800 and 3200 V, green, blue, orange and red. A machine wants the voltage in its name. With less it works slowly, with much more it explodes.\n\nA first set-up: a Wind Turbine or a Stone Heat Furnace with a 50V Turbine, Low Voltage Cable, a Cost Oriented Battery, and a 50V Macerator on the same line. Carry a MultiMeter: a click shows volts and amperes.\n\nThis item is one of the materials. Look up its uses to see where it goes."
+    "parts": "Machine Block|Advanced Machine Block|Wrench|Casing|Cheap Chip|Advanced Chip|Dielectric|Thermal Insulation|Electrical Motor|Advanced Electrical Motor|(Basic|Advanced) Magnet|Signal Antenna|Machine Booster|.*Probe Chip|(Copper|Iron|Tungsten) Cable|(Silicon|Alloy|Coal) Plate|.* (Dust|Ingot)|Mercury",
+    "text": "Electricity here has a voltage (V) and a current (A). Four cables carry four voltages: 50, 200, 800 and 3200 V, green, blue, orange and red. A machine wants the voltage in its name. With less it works slowly, with much more it explodes.\n\nA first set-up: a Wind Turbine or a Stone Heat Furnace with a 50V Turbine, Low Voltage Cable, a Cost Oriented Battery, and a 50V Macerator on the same line. To see what a cable carries, click it with a MultiMeter: it tells volts and amperes.\n\nThis item is one of the materials. Look up its uses to see where it goes."
   },
   {
     "title": "Power cables",
@@ -72,7 +72,7 @@
   {
     "title": "The large machines",
     "parts": "Large (Steam Turbine|Gas Turbine|Generator|Flywheel)|Motor Cowling|Reinforced Shaft|Heavy Winding|Turbine Blade Set",
-    "text": "The big brothers of the shaft machines, made around the small ones. They do the same with a multiple of the power, and they take a lot of room. The generator gives 3200 V: have a grid ready for it."
+    "text": "The big brothers of the shaft machines, eight times as strong. The Reinforced Shaft, the cowling, the winding and the blades are only what they are made of; on the line you still use simple shafts, which bear any strength. Only speed is limited: 250 rad/s for everything.\n\nEach needs a room three wide, three high and three deep, and its axle comes out on the left and right, one block above the floor. Steam or fuel goes into a pipe at any part of the body.\n\nThe cable goes to the block at the very middle of the bottom: lay it under the body from the front or the back. That is where the generator gives its 3200 V, and where a turbine takes the signal that throttles it.\n\nHave Very High Voltage Cable and a grid ready for the generator. A turbine or motor on the other end of the axle has to turn it."
   },
   {
     "title": "Flywheel",
@@ -82,7 +82,7 @@
   {
     "title": "Motors on a shaft",
     "parts": "Shaft Motor|Radial Motor|Crank Shaft",
-    "text": "The Shaft Motor turns 800 V into motion, and starts gently. The Radial Motor burns gases. The Crank Shaft is turned by hand, by clicking it again and again: enough to start a small line and to try things out."
+    "text": "The Shaft Motor turns 800 V into motion, and starts gently.\n\nThe Radial Motor burns wood gas, ethanol and the light and gaseous fuels of BuildCraft. Its cylinders fill three by three blocks behind the axle and reach one block below it, so put it on a post one block high. Fill it with a pipe at any part of its body, or click it with a bucket. It starts by itself and wants a generator on the axle. A signal at its foot throttles it.\n\nThe Crank Shaft is turned by hand, by clicking it again and again: enough to start a small line and to try things out. No other shaft can be turned by hand."
   },
   {
     "title": "Clutches",
@@ -97,12 +97,12 @@
   {
     "title": "Machines",
     "parts": "(50V|200V) (Macerator|Compressor|Magnetizer|Plate Machine)|Electrical Furnace|.*Heating Corp",
-    "text": "Cable to the left or right side, items in from above and out below. The 200 V kinds are several times faster. Click the window's arrow in the recipe viewer to see everything they make.\n\nAn electrical furnace needs a heating corp, and a corp of the voltage you give it. A Machine Booster makes the others quicker and hungrier."
+    "text": "Cable to the left or right side, items in from above and out below. The 200 V kinds are several times faster. Click the window's arrow in the recipe viewer to see everything they make.\n\nAn electrical furnace needs a Heating Corp inside, one for the voltage you give it: the 200V Tungsten one is for the blue cable. A Machine Booster makes the others quicker and hungrier."
   },
   {
     "title": "Arc Furnace",
     "parts": "Arc Furnace|.*Graphite Rods?|Synthetic Diamond",
-    "text": "800 V and 10 kW through a lightning between graphite rods. It gets one more ingot out of tungsten ore and cinnabar than a macerator does, and more silicon out of sand.\n\nGraphite comes out of the compressor, from coal plates. Four rods pressed again make a diamond."
+    "text": "800 V and 10 kW through a lightning between graphite rods. It gets three ingots out of tungsten ore, where a macerator gets two and any furnace or kiln one, three mercury out of cinnabar, and more silicon out of sand.\n\nGraphite comes out of the compressor, from coal plates. Four rods pressed again make a diamond."
   },
   {
     "title": "Converters",
@@ -117,12 +117,12 @@
   {
     "title": "The grid",
     "parts": "Utility Pole.*|Downlink|Grid Transformer|Grid Switch",
-    "text": "Wires in the air, for long ways. Stand poles apart, click one with High Voltage Cable in hand and then the other. A Grid Transformer or a pole with a converter brings the voltage down at the end; a Downlink leads a wire to the ground.\n\nThe Grid Switch parts a line. Its motor wants 50 V, and a signal of 5 V opens it. Without power it stays as it is."
+    "text": "Wires in the air, for long ways. Stand poles apart, click one with High Voltage Cable in hand and then the other. A Grid Transformer or a pole with a converter brings the voltage down at the end.\n\nA Downlink is where the wires meet the ground: hang a wire from a pole on it, and join your cable at its foot.\n\nThe Grid Switch parts a line. Its motor wants 50 V, and a signal of 5 V opens it. Without power it stays as it is."
   },
   {
     "title": "Resistors and coils",
     "parts": "Resistor|Rheostat|Large Rheostat|Thermistor|Power Capacitor|Power Inductor|Signal 20H Inductor|.*Diode",
-    "text": "The bare parts of electronics. Resistors turn current into heat, a rheostat's value follows a signal, a thermistor's the temperature. Capacitors smooth a voltage, coils smooth a current, and diodes let it through one way. Coal, dust or cable in the window sets the value."
+    "text": "The bare parts of electronics. Resistors turn current into heat, a rheostat's value follows a signal, a thermistor's the temperature. Capacitors smooth a voltage, coils smooth a current, and diodes let it through one way. What you put in the window sets the value: coal dust in a resistor, redstone and dielectric in a capacitor, copper cable and a core in a coil.\n\nYou can build your own converters. The world counts in steps of a twentieth of a second, so they switch a few times a second instead of thousands, and want large coils and capacitors.\n\nBoost, 50 V in and about 100 V out: source, Power Inductor (13 cables, Optimal Core: 10 H), then a cable. From that cable a Medium Voltage Relay leads to the ground, and a 10A Diode leads on to the output. At the output a Power Capacitor (7 redstone, 4 dielectric) to the ground, and what you want to feed. An Oscillator Chip with 4 V at its input drives the relay.\n\nBuck, about 25 V out: the relay stands between source and cable, the diode leads from the ground to the cable, and the inductor from the cable to the output.\n\nThe voltage follows how long the relay is closed. Never switch a boost converter without a load: its voltage climbs until something bursts."
   },
   {
     "title": "Protection",
@@ -141,8 +141,8 @@
   },
   {
     "title": "Probes and displays",
-    "parts": ".*Probe|Analog vuMeter|(LED|Multicolor LED) vuMeter|Digital Display|Nixie Tube|.*Data Logger|Energy Meter|Advanced Energy Meter|.*Watch",
-    "text": "A probe sits on a cable and gives what it sees as a signal: choose what 0 V and 5 V stand for. A vuMeter shows a signal as a needle or a light, a display as a number, a nixie tube as one glowing digit, and a data logger draws a curve and prints it.\n\nAn energy meter counts what goes through it, and can cut the line when the credit is used up. Watches want a battery."
+    "parts": ".*Probe|Analog vuMeter|(LED|Multicolor LED) vuMeter|Digital Display|Nixie Tube|.*Data Logger|Data Logger Print|Energy Meter|Advanced Energy Meter|.*Watch",
+    "text": "A probe sits on a cable and gives what it sees as a signal: choose what 0 V and 5 V stand for. A vuMeter shows a signal as a needle or a light, a display as a number, a nixie tube as one glowing digit, and a data logger draws a curve and prints it on paper, for an item frame.\n\nAn energy meter counts what goes through it, and can cut the line when the credit is used up. Watches want a battery."
   },
   {
     "title": "Sensors",

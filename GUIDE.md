@@ -6,7 +6,7 @@ The same texts are in the game: look up any part in JEI or HEI and open its info
 
 Electricity here has a voltage (V) and a current (A). Four cables carry four voltages: 50, 200, 800 and 3200 V, green, blue, orange and red. A machine wants the voltage in its name. With less it works slowly, with much more it explodes.
 
-A first set-up: a Wind Turbine or a Stone Heat Furnace with a 50V Turbine, Low Voltage Cable, a Cost Oriented Battery, and a 50V Macerator on the same line. Carry a MultiMeter: a click shows volts and amperes.
+A first set-up: a Wind Turbine or a Stone Heat Furnace with a 50V Turbine, Low Voltage Cable, a Cost Oriented Battery, and a 50V Macerator on the same line. To see what a cable carries, click it with a MultiMeter: it tells volts and amperes.
 
 This item is one of the materials. Look up its uses to see where it goes.
 
@@ -106,7 +106,13 @@ The steam turbine starts by itself. The gas turbine has to be turned first: put 
 
 ## The large machines
 
-The big brothers of the shaft machines, made around the small ones. They do the same with a multiple of the power, and they take a lot of room. The generator gives 3200 V: have a grid ready for it.
+The big brothers of the shaft machines, eight times as strong. The Reinforced Shaft, the cowling, the winding and the blades are only what they are made of; on the line you still use simple shafts, which bear any strength. Only speed is limited: 250 rad/s for everything.
+
+Each needs a room three wide, three high and three deep, and its axle comes out on the left and right, one block above the floor. Steam or fuel goes into a pipe at any part of the body.
+
+The cable goes to the block at the very middle of the bottom: lay it under the body from the front or the back. That is where the generator gives its 3200 V, and where a turbine takes the signal that throttles it.
+
+Have Very High Voltage Cable and a grid ready for the generator. A turbine or motor on the other end of the axle has to turn it.
 
 *Motor Cowling, Reinforced Shaft, Heavy Winding, Turbine Blade Set, Large Steam Turbine, Large Gas Turbine, Large Generator, Large Flywheel*
 
@@ -118,7 +124,11 @@ Heavy iron on the shaft. It takes up speed slowly and gives it back slowly, so a
 
 ## Motors on a shaft
 
-The Shaft Motor turns 800 V into motion, and starts gently. The Radial Motor burns gases. The Crank Shaft is turned by hand, by clicking it again and again: enough to start a small line and to try things out.
+The Shaft Motor turns 800 V into motion, and starts gently.
+
+The Radial Motor burns wood gas, ethanol and the light and gaseous fuels of BuildCraft. Its cylinders fill three by three blocks behind the axle and reach one block below it, so put it on a post one block high. Fill it with a pipe at any part of its body, or click it with a bucket. It starts by itself and wants a generator on the axle. A signal at its foot throttles it.
+
+The Crank Shaft is turned by hand, by clicking it again and again: enough to start a small line and to try things out. No other shaft can be turned by hand.
 
 *Shaft Motor, Radial Motor, Crank Shaft*
 
@@ -140,13 +150,13 @@ A plate machine without a cable: it takes its work out of the shaft. The faster 
 
 Cable to the left or right side, items in from above and out below. The 200 V kinds are several times faster. Click the window's arrow in the recipe viewer to see everything they make.
 
-An electrical furnace needs a heating corp, and a corp of the voltage you give it. A Machine Booster makes the others quicker and hungrier.
+An electrical furnace needs a Heating Corp inside, one for the voltage you give it: the 200V Tungsten one is for the blue cable. A Machine Booster makes the others quicker and hungrier.
 
 *Small 50V Copper Heating Corp, 50V Copper Heating Corp, Small 200V Copper Heating Corp, 200V Copper Heating Corp, Small 50V Iron Heating Corp, 50V Iron Heating Corp, Small 200V Iron Heating Corp, 200V Iron Heating Corp, Small 50V Tungsten Heating Corp, 50V Tungsten Heating Corp, Small 200V Tungsten Heating Corp, 200V Tungsten Heating Corp, Electrical Furnace, 50V Macerator, 200V Macerator, 50V Compressor, 200V Compressor, 50V Magnetizer, 200V Magnetizer, 50V Plate Machine, 200V Plate Machine*
 
 ## Arc Furnace
 
-800 V and 10 kW through a lightning between graphite rods. It gets one more ingot out of tungsten ore and cinnabar than a macerator does, and more silicon out of sand.
+800 V and 10 kW through a lightning between graphite rods. It gets three ingots out of tungsten ore, where a macerator gets two and any furnace or kiln one, three mercury out of cinnabar, and more silicon out of sand.
 
 Graphite comes out of the compressor, from coal plates. Four rods pressed again make a diamond.
 
@@ -168,7 +178,9 @@ Volts in at the front, IndustrialCraft's EU out at the back. One EU is three jou
 
 ## The grid
 
-Wires in the air, for long ways. Stand poles apart, click one with High Voltage Cable in hand and then the other. A Grid Transformer or a pole with a converter brings the voltage down at the end; a Downlink leads a wire to the ground.
+Wires in the air, for long ways. Stand poles apart, click one with High Voltage Cable in hand and then the other. A Grid Transformer or a pole with a converter brings the voltage down at the end.
+
+A Downlink is where the wires meet the ground: hang a wire from a pole on it, and join your cable at its foot.
 
 The Grid Switch parts a line. Its motor wants 50 V, and a signal of 5 V opens it. Without power it stays as it is.
 
@@ -176,7 +188,15 @@ The Grid Switch parts a line. Its motor wants 50 V, and a signal of 5 V opens it
 
 ## Resistors and coils
 
-The bare parts of electronics. Resistors turn current into heat, a rheostat's value follows a signal, a thermistor's the temperature. Capacitors smooth a voltage, coils smooth a current, and diodes let it through one way. Coal, dust or cable in the window sets the value.
+The bare parts of electronics. Resistors turn current into heat, a rheostat's value follows a signal, a thermistor's the temperature. Capacitors smooth a voltage, coils smooth a current, and diodes let it through one way. What you put in the window sets the value: coal dust in a resistor, redstone and dielectric in a capacitor, copper cable and a core in a coil.
+
+You can build your own converters. The world counts in steps of a twentieth of a second, so they switch a few times a second instead of thousands, and want large coils and capacitors.
+
+Boost, 50 V in and about 100 V out: source, Power Inductor (13 cables, Optimal Core: 10 H), then a cable. From that cable a Medium Voltage Relay leads to the ground, and a 10A Diode leads on to the output. At the output a Power Capacitor (7 redstone, 4 dielectric) to the ground, and what you want to feed. An Oscillator Chip with 4 V at its input drives the relay.
+
+Buck, about 25 V out: the relay stands between source and cable, the diode leads from the ground to the cable, and the inductor from the cable to the output.
+
+The voltage follows how long the relay is closed. Never switch a boost converter without a load: its voltage climbs until something bursts.
 
 *Resistor, 10A Diode, 25A Diode, Signal Diode, Signal 20H Inductor, Power Capacitor, Power Inductor, Rheostat, Thermistor, Large Rheostat*
 
@@ -200,11 +220,11 @@ Click a cable or a machine. MultiMeter: volts and amperes. Thermometer: degrees.
 
 ## Probes and displays
 
-A probe sits on a cable and gives what it sees as a signal: choose what 0 V and 5 V stand for. A vuMeter shows a signal as a needle or a light, a display as a number, a nixie tube as one glowing digit, and a data logger draws a curve and prints it.
+A probe sits on a cable and gives what it sees as a signal: choose what 0 V and 5 V stand for. A vuMeter shows a signal as a needle or a light, a display as a number, a nixie tube as one glowing digit, and a data logger draws a curve and prints it on paper, for an item frame.
 
 An energy meter counts what goes through it, and can cut the line when the credit is used up. Watches want a battery.
 
-*Data Logger, Modern Data Logger, Industrial Data Logger, Energy Meter, Advanced Energy Meter, Electrical Probe, Voltage Probe, Thermal Probe, Temperature Probe, Analog vuMeter, LED vuMeter, Multicolor LED vuMeter, Analog Watch, Digital Watch, Digital Display, Nixie Tube*
+*Data Logger, Modern Data Logger, Industrial Data Logger, Energy Meter, Advanced Energy Meter, Electrical Probe, Voltage Probe, Thermal Probe, Temperature Probe, Analog vuMeter, LED vuMeter, Multicolor LED vuMeter, Analog Watch, Digital Watch, Digital Display, Nixie Tube, Data Logger Print*
 
 ## Sensors
 

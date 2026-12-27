@@ -14,6 +14,8 @@ import net.minecraft.inventory.Container;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.util.EnumHand;
+import net.minecraftforge.fluids.FluidUtil;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 
 import java.io.DataInputStream;
@@ -140,6 +142,10 @@ public class TransparentNode extends Node {
     }
 
     public boolean onBlockActivated(EntityPlayer entityPlayer, Direction side, float vx, float vy, float vz) {
+        IFluidHandler tanks = getFluidHandler();
+        if (tanks != null && FluidUtil.getFluidHandler(entityPlayer.getHeldItemMainhand()) != null) {
+            return FluidUtil.interactWithFluidHandler(entityPlayer, EnumHand.MAIN_HAND, tanks);
+        }
         if (element.onBlockActivated(entityPlayer, side, vx, vy, vz)) return true;
         return super.onBlockActivated(entityPlayer, side, vx, vy, vz);
     }

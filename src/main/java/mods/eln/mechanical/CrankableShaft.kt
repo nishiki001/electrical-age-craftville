@@ -14,8 +14,8 @@ import kotlin.math.abs
 class CrankableShaftDescriptor(name: String, override val obj: Obj3D, private val nominalRads: Float, val nominalP: Float) :
     SimpleShaftDescriptor(name, CrankableShaftElement::class, ShaftRender::class, EntityMetaTag.Basic) {
 
-    override val static = arrayOf(obj.getPart("Stand"), obj.getPart("Cowl"))
-    override val rotating = arrayOf(obj.getPart("Shaft"))
+    override val static = arrayOf(obj.getPart("Stand"))
+    override val rotating = arrayOf(obj.getPart("Shaft"), obj.getPart("Crank"), obj.getPart("Grip"))
 
     override fun addInformation(stack: ItemStack, player: EntityPlayer, list: MutableList<String>, par4: Boolean) {
         list.add(tr("Player crankable shaft"))

@@ -101,6 +101,13 @@ public class GhostGroup {
         return true;
     }
 
+    /** Tells what stands around it that the machine is there now: pipes ask for its tanks. */
+    public void notifyNeighbors(Coordinate machine) {
+        for (GhostGroupElement element : elementList) {
+            machine.world().notifyNeighborsOfStateChange(machine.pos.add(element.x, element.y, element.z), element.block, false);
+        }
+    }
+
     public void erase(Coordinate observerCoordinate) {
         Eln.ghostManager.removeGhostAndBlockWithObserver(observerCoordinate);
     }

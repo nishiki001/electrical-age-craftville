@@ -9,6 +9,7 @@ import net.minecraft.network.PacketBuffer;
 import net.minecraft.network.play.client.CPacketCustomPayload;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
+import net.minecraftforge.fml.common.Loader;
 import net.minecraftforge.fml.common.network.internal.FMLProxyPacket;
 import mods.eln.Eln;
 import mods.eln.GuiHandler;
@@ -577,12 +578,18 @@ public class UtilsClient {
         }
     }
 
+    /** JEI or HEI, which show the guide. */
+    private static final boolean GUIDE = Loader.isModLoaded("jei");
+
     public static void showItemTooltip(List src, List dst) {
         if (src.isEmpty()) return;
         if (showItemTooltip()) {
             dst.addAll(src);
         } else {
             dst.add("\u00a7F\u00a7o<" + tr("Hold shift") + ">");
+            if (GUIDE) {
+                dst.add("\u00a77" + tr("How it works: look up its uses, information page"));
+            }
         }
     }
 

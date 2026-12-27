@@ -676,9 +676,8 @@ object Descriptors {
     private fun registerPassiveComponent(sixNodeItem: SixNodeItem, transparentNodeItem: TransparentNodeItem, id: Int) {
         // Resistor - uses PowerElectricPrimitives model (subId=0)
         val resistorObj = Eln.obj.getObj("powerelectricprimitives")
-        val resistorSeries = SerieEE(1.0, doubleArrayOf(10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0))
         val resistorDescriptor = ResistorDescriptor(
-            "Resistor", resistorObj, resistorSeries, 0.0, false
+            "Resistor", resistorObj, SerieEE.newE12(-2.0), 0.0, false
         )
         sixNodeItem.addDescriptor(0 + (id shl 6), resistorDescriptor)
 
@@ -687,7 +686,7 @@ object Descriptors {
         val diode10AFunction = mods.eln.misc.IFunction { v -> if (v > 0.7) (v - 0.7) / 0.01 else 0.0 }
         val diode10ADescriptor = DiodeDescriptor(
             "10A Diode", diode10AFunction, 10.0, 1.0, 10.0,
-            Eln.cableThermalLoadInitializer, lowVoltageCableDescriptor, diodeObj
+            Eln.sixNodeThermalLoadInitializer.copy(), lowVoltageCableDescriptor, diodeObj
         )
         sixNodeItem.addDescriptor(1 + (id shl 6), diode10ADescriptor)
 
@@ -695,7 +694,7 @@ object Descriptors {
         val diode25AFunction = mods.eln.misc.IFunction { v -> if (v > 0.7) (v - 0.7) / 0.01 else 0.0 }
         val diode25ADescriptor = DiodeDescriptor(
             "25A Diode", diode25AFunction, 25.0, 1.0, 25.0,
-            Eln.cableThermalLoadInitializer, lowVoltageCableDescriptor, diodeObj
+            Eln.sixNodeThermalLoadInitializer.copy(), lowVoltageCableDescriptor, diodeObj
         )
         sixNodeItem.addDescriptor(2 + (id shl 6), diode25ADescriptor)
 
@@ -707,7 +706,7 @@ object Descriptors {
         val signalDiodeFunction = signalDiodeBaseFunction.duplicate(1.0, 0.1)
         val signalDiodeDescriptor = DiodeDescriptor(
             "Signal Diode", signalDiodeFunction, 0.1, 1.0, 0.1,
-            Eln.cableThermalLoadInitializer, signalDescriptor, diodeObj
+            Eln.sixNodeThermalLoadInitializer.copy(), signalDescriptor, diodeObj
         )
         sixNodeItem.addDescriptor(8 + (id shl 6), signalDiodeDescriptor)
 
@@ -771,7 +770,7 @@ object Descriptors {
             stdCableRender3200V, hvSwitchObj,
             Cable.VHVU, Cable.VHVP(), veryHighVoltageCableDescriptor.electricalRs * 2,
             Cable.VHVU * 1.5, Cable.VHVP() * 1.2,
-            Eln.cableThermalLoadInitializer, false
+            Eln.cableThermalLoadInitializer.copy(), false
         )
         vhvSwitchDescriptor.setDefaultIcon("veryhighvoltageswitch")
         sixNodeItem.addDescriptor(4 + (id shl 6), vhvSwitchDescriptor)
@@ -782,7 +781,7 @@ object Descriptors {
             stdCableRender800V, hvSwitchObj,
             Cable.HVU, Cable.HVP(), highVoltageCableDescriptor.electricalRs * 2,
             Cable.HVU * 1.5, Cable.HVP() * 1.2,
-            Eln.cableThermalLoadInitializer, false
+            Eln.cableThermalLoadInitializer.copy(), false
         )
         hvSwitchDescriptor.setDefaultIcon("highvoltageswitch")
         sixNodeItem.addDescriptor(0 + (id shl 6), hvSwitchDescriptor)
@@ -794,7 +793,7 @@ object Descriptors {
             stdCableRender50V, lvSwitchObj,
             Cable.LVU, Cable.LVP(), lowVoltageCableDescriptor.electricalRs * 2,
             Cable.LVU * 1.5, Cable.LVP() * 1.2,
-            Eln.cableThermalLoadInitializer, false
+            Eln.cableThermalLoadInitializer.copy(), false
         )
         lvSwitchDescriptor.setDefaultIcon("lowvoltageswitch")
         sixNodeItem.addDescriptor(1 + (id shl 6), lvSwitchDescriptor)
@@ -805,7 +804,7 @@ object Descriptors {
             stdCableRender200V, lvSwitchObj,
             Cable.MVU, Cable.MVP(), mediumVoltageCableDescriptor.electricalRs * 2,
             Cable.MVU * 1.5, Cable.MVP() * 1.2,
-            Eln.cableThermalLoadInitializer, false
+            Eln.cableThermalLoadInitializer.copy(), false
         )
         mvSwitchDescriptor.setDefaultIcon("mediumvoltageswitch")
         sixNodeItem.addDescriptor(2 + (id shl 6), mvSwitchDescriptor)
@@ -816,7 +815,7 @@ object Descriptors {
             stdCableRenderSignal, lvSwitchObj,
             Cable.SVU, Cable.SVP, 0.02,
             Cable.SVU * 1.5, Cable.SVP * 1.2,
-            Eln.cableThermalLoadInitializer, true
+            Eln.cableThermalLoadInitializer.copy(), true
         )
         signalSwitchDescriptor.setDefaultIcon("signalswitch")
         sixNodeItem.addWithoutRegistry(3 + (id shl 6), signalSwitchDescriptor)
@@ -828,7 +827,7 @@ object Descriptors {
             stdCableRenderSignal, ledSwitchObj,
             Cable.SVU, Cable.SVP, 0.02,
             Cable.SVU * 1.5, Cable.SVP * 1.2,
-            Eln.cableThermalLoadInitializer, true
+            Eln.cableThermalLoadInitializer.copy(), true
         )
         signalSwitchLedDescriptor.setDefaultIcon("signalswitch")
         sixNodeItem.addWithoutRegistry(8 + (id shl 6), signalSwitchLedDescriptor)
@@ -1554,7 +1553,7 @@ object Descriptors {
     private fun registerWindTurbine(transparentNodeItem: TransparentNodeItem, id: Int) {
         val PfW = FunctionTable(doubleArrayOf(0.0, 0.1, 0.4, 0.6, 0.8, 1.0), 1.0)
         val windTurbine = WindTurbineDescriptor(
-            "Wind Turbine", Eln.obj.getObj("windturbine"),
+            "Wind Turbine", Eln.obj.getObj("windturbinemini"),
             lowVoltageCableDescriptor, PfW, 160.0 * Config.windTurbinePowerFactor, 10.0, Cable.LVU * 1.18, 22.0,
             3, 7, 2, 2, 2, 0.07, "eln:wind", 1.0f
         )
@@ -1734,14 +1733,14 @@ object Descriptors {
         val generator50V = GeneratorDescriptor(
             "50V Generator", stdGeneratorObj, lowVoltageCableDescriptor,
             200f, Cable.LVU.toFloat(), 250f, 500f,
-            Eln.sixNodeThermalLoadInitializer
+            Eln.sixNodeThermalLoadInitializer.copy()
         )
         transparentNodeItem.addDescriptor(0 + (id shl 6), generator50V)
 
         val generator200V = GeneratorDescriptor(
             "200V Generator", stdGeneratorObj, mediumVoltageCableDescriptor,
             200f, Cable.MVU.toFloat(), 312.5f, 2500f,
-            Eln.sixNodeThermalLoadInitializer
+            Eln.sixNodeThermalLoadInitializer.copy()
         )
         transparentNodeItem.addDescriptor(1 + (id shl 6), generator200V)
 
@@ -1779,7 +1778,7 @@ object Descriptors {
         })
         part(20, ClutchDescriptor("Clutch", Eln.obj.getObj("clutch")))
         part(21, FixedShaftDescriptor("Fixed Shaft", Eln.obj.getObj("fixedshaft")))
-        part(22, CrankableShaftDescriptor("Crank Shaft", jointObj, 20f, 200f))
+        part(22, CrankableShaftDescriptor("Crank Shaft", Eln.obj.getObj("crankshaft"), 20f, 200f))
         part(23, RollingShaftMachineDescriptor("Rolling Shaft Machine", Eln.obj.getObj("platemachinea")))
 
         // Three blocks wide and as many times stronger as they are heavier.

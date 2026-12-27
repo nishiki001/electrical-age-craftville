@@ -1,17 +1,18 @@
 package mods.eln.sim;
 
-import mods.eln.sim.mna.component.ResistorSwitch;
+import mods.eln.sim.mna.component.Diode;
 
+/** For a diode between two circuits, which neither of them settles. */
 public class DiodeProcess implements IProcess {
 
-    ResistorSwitch resistor;
+    private final Diode diode;
 
-    public DiodeProcess(ResistorSwitch resistor) {
-        this.resistor = resistor;
+    public DiodeProcess(Diode diode) {
+        this.diode = diode;
     }
 
     @Override
     public void process(double time) {
-        resistor.setState(resistor.getU() > 0);
+        diode.settle(diode.getU());
     }
 }

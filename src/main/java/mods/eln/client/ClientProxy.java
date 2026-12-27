@@ -13,6 +13,7 @@ import mods.eln.node.six.SixNodeEntity;
 import mods.eln.node.six.SixNodeRender;
 import mods.eln.node.transparent.TransparentNodeEntity;
 import mods.eln.node.transparent.TransparentNodeRender;
+import mods.eln.sixnode.electricaldatalogger.DataLogsPrintRenderer;
 import mods.eln.sound.SoundClientEventListener;
 import net.minecraft.block.Block;
 import net.minecraft.client.renderer.block.model.ModelResourceLocation;
@@ -62,6 +63,8 @@ public class ClientProxy extends CommonProxy {
                 registerSimpleModel(item);
             }
         }
+
+        Eln.getSharedItem().setTileEntityItemStackRenderer(new DataLogsPrintRenderer());
 
         // It is never drawn, so it needs no models for its states.
         ModelLoader.setCustomStateMapper(ModBlock.lightBlock, block -> Collections.emptyMap());

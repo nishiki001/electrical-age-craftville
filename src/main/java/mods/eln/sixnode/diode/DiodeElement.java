@@ -13,7 +13,7 @@ import mods.eln.node.six.SixNodeElement;
 import mods.eln.sim.DiodeProcess;
 import mods.eln.sim.ElectricalLoad;
 import mods.eln.sim.ThermalLoad;
-import mods.eln.sim.mna.component.ResistorSwitch;
+import mods.eln.sim.mna.component.Diode;
 import mods.eln.sim.nbt.NbtElectricalLoad;
 import mods.eln.sim.nbt.NbtThermalLoad;
 import mods.eln.sim.process.destruct.ThermalLoadWatchDog;
@@ -34,7 +34,7 @@ public class DiodeElement extends SixNodeElement {
     public DiodeDescriptor descriptor;
     public NbtElectricalLoad anodeLoad = new NbtElectricalLoad("anodeLoad");
     public NbtElectricalLoad catodeLoad = new NbtElectricalLoad("catodeLoad");
-    public ResistorSwitch resistorSwitch = new ResistorSwitch("resistorSwitch", anodeLoad, catodeLoad);
+    public Diode resistorSwitch = new Diode("resistorSwitch", anodeLoad, catodeLoad);
     public NbtThermalLoad thermalLoad = new NbtThermalLoad("thermalLoad");
     public DiodeHeatThermalLoad heater = new DiodeHeatThermalLoad(resistorSwitch, thermalLoad);
     public ThermalLoadWatchDog thermalWatchdog = new ThermalLoadWatchDog();

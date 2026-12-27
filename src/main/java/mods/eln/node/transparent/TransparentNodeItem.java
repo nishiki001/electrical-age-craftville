@@ -83,6 +83,8 @@ public class TransparentNodeItem extends GenericItemBlockUsingDamage<Transparent
                 // Notify block
                 ((NodeBlock) this.block).onBlockPlacedBy(world, adjustedPos, front, player, newState);
                 
+                if (ghostgroup != null) ghostgroup.notifyNeighbors(coord);
+
                 stack.shrink(1);
                 node.checkCanStay(true);
                 return EnumActionResult.SUCCESS;

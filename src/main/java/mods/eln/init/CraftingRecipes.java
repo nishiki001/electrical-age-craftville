@@ -222,61 +222,61 @@ public final class CraftingRecipes {
             "IG",
             "G ",
             'G', "paneGlass",
-            'I', "ingotIron");
+            'I', "plateIron");
 
         shaped(item("Lamp Socket B Projector", 3),
             " I",
             "IG",
             " I",
             'G', "paneGlass",
-            'I', "ingotIron");
+            'I', "plateIron");
 
         shaped(item("Street Light"),
             "G",
             "I",
             "I",
             'G', "paneGlass",
-            'I', "ingotIron");
+            'I', "plateIron");
 
         shaped(item("Robust Lamp Socket", 3),
             "GIG",
             'G', "paneGlass",
-            'I', "ingotIron");
+            'I', "plateIron");
         shaped(item("Flat Lamp Socket", 3),
             "IGI",
             'G', "paneGlass",
-            'I', "ingotIron");
+            'I', "plateIron");
         shaped(item("Simple Lamp Socket", 3),
             " I ",
             "GGG",
             'G', "paneGlass",
-            'I', "ingotIron");
+            'I', "plateIron");
 
         shaped(item("Fluorescent Lamp Socket", 3),
             " I ",
             "I I",
-            'I', "ingotIron");
+            'I', "plateIron");
 
 
         shaped(item("Suspended Lamp Socket", 2),
             "I",
             "G",
             'G', item("Robust Lamp Socket"),
-            'I', "ingotIron");
+            'I', "plateIron");
 
         shaped(item("Long Suspended Lamp Socket", 2),
             "I",
             "I",
             "G",
             'G', item("Robust Lamp Socket"),
-            'I', "ingotIron");
+            'I', "plateIron");
 
         shaped(item("Sconce Lamp Socket", 2),
             "GCG",
             "GIG",
             'G', "paneGlass",
             'C', "dustCoal",
-            'I', "ingotIron");
+            'I', "plateIron");
 
         shaped(item("50V Emergency Lamp"),
             "cbc",
@@ -295,6 +295,39 @@ public final class CraftingRecipes {
             'b', item("Portable Battery Pack"),
             'l', item("200V LED Bulb"),
             'g', "paneGlass");
+
+        shaped(item("50V Floodlight"),
+            "SGS",
+            "S S",
+            "SCS",
+            'S', "plateIron",
+            'G', "paneGlass",
+            'C', item("Low Voltage Cable"));
+
+        shaped(item("200V Motorized Floodlight"),
+            "SMS",
+            "SFS",
+            "ScS",
+            'S', "plateIron",
+            'M', item("Electrical Motor"),
+            'F', item("50V Floodlight"),
+            'c', item("Signal Cable"));
+
+        shaped(item("Wall Street Light"),
+            "GI",
+            " I",
+            'G', item("200V LED Bulb"),
+            'I', "plateIron");
+
+        shapeless(item("String Lights", 2), item("200V LED Bulb"), "string");
+        shapeless(item("Christmas Tree"), item("String Lights"), item("String Lights"), new ItemStack(Blocks.SAPLING, 1, 1));
+        shaped(item("Holiday Candle"),
+            " g ",
+            "gbg",
+            " i ",
+            'g', "paneGlass",
+            'b', item("200V LED Bulb"),
+            'i', "plateIron");
     }
 
     private static void recipeLampSupply() {
@@ -303,7 +336,7 @@ public final class CraftingRecipes {
             "ICI",
             " I ",
             'C', "ingotCopper",
-            'I', "ingotIron");
+            'I', "plateIron");
 
     }
 
@@ -351,7 +384,7 @@ public final class CraftingRecipes {
         shaped(item("Power Capacitor"),
             "cPc",
             "III",
-            'I', "ingotIron",
+            'I', "plateIron",
             'c', item("Iron Cable"),
             'P', "plateIron");
 
@@ -496,7 +529,7 @@ public final class CraftingRecipes {
             " R ",
             "ICI",
             'R', "dustRedstone",
-            'I', "ingotIron",
+            'I', "plateIron",
             'C', CHEAP_CHIP,
             'S', item("Signal Antenna"));
 
@@ -505,14 +538,14 @@ public final class CraftingRecipes {
             "R R",
             "ICI",
             'R', "dustRedstone",
-            'I', "ingotIron",
+            'I', "plateIron",
             'C', CHEAP_CHIP,
             'S', item("Signal Antenna"));
 
         shaped(item("Wireless Signal Receiver"),
             " S ",
             "ICI",
-            'I', "ingotIron",
+            'I', "plateIron",
             'C', CHEAP_CHIP,
             'S', item("Signal Antenna"));
     }
@@ -684,7 +717,14 @@ public final class CraftingRecipes {
             "C C",
             "III",
             'C', item("Copper Cable"),
-            'I', "ingotIron");
+            'I', "plateIron");
+
+        shaped(item("Variable DC-DC Converter"),
+            "CBC",
+            "III",
+            'C', item("Copper Cable"),
+            'I', "plateIron",
+            'B', CHEAP_CHIP);
     }
 
     private static void recipeHeatFurnace() {
@@ -703,8 +743,17 @@ public final class CraftingRecipes {
             'c', item("Cheap Chip"),
             'm', item("Electrical Motor"),
             'C', new ItemStack(Items.CAULDRON),
-            'I', "ingotIron",
+            'I', "plateIron",
             'i', item("Copper Thermal Cable"));
+
+        shaped(item("Thermal Heat Exchanger"),
+            "STS",
+            "CCC",
+            "SAS",
+            'S', "plateSteel",
+            'T', item("Copper Thermal Cable"),
+            'C', "plateCopper",
+            'A', item("Advanced Machine Block"));
     }
 
     private static void recipeTurbine() {
@@ -742,13 +791,13 @@ public final class CraftingRecipes {
             " ME",
             'm', item("Advanced Electrical Motor"),
             'M', item("Advanced Machine Block"),
-            'a', "ingotSteel",
+            'a', "plateSteel",
             'E', item("Medium Voltage Cable"));
         shaped(item("Steam Turbine"),
             " a ",
             "aAa",
             " M ",
-            'a', "ingotSteel",
+            'a', "plateSteel",
             'A', "blockSteel",
             'M', item("Advanced Machine Block")
         );
@@ -758,7 +807,7 @@ public final class CraftingRecipes {
             " M ",
             'm', item("Advanced Electrical Motor"),
             'H', item("Copper Thermal Cable"),
-            's', "ingotSteel",
+            's', "plateSteel",
             'S', "blockSteel",
             'M', item("Advanced Machine Block")
         );
@@ -797,6 +846,165 @@ public final class CraftingRecipes {
             'p', item("Electrical Probe Chip"),
             'c', item("Signal Cable")
         );
+
+        shaped(item("Shaft Motor"),
+            "imi",
+            " ME",
+            'i', "plateIron",
+            'M', item("Advanced Machine Block"),
+            'm', item("Advanced Electrical Motor"),
+            'E', item("High Voltage Cable"));
+
+        shaped(item("Radial Motor"),
+            " r ",
+            "rSr",
+            " rM",
+            'r', item("Alloy Plate"),
+            'S', "blockSteel",
+            'M', item("Advanced Machine Block"));
+
+        shaped(item("Clutch"),
+            "iIi",
+            " c ",
+            'i', "ingotIron",
+            'I', "plateIron",
+            'c', item("Machine Block"));
+
+        shaped(item("Fixed Shaft"),
+            "iBi",
+            " c ",
+            'i', "ingotIron",
+            'B', "blockIron",
+            'c', item("Machine Block"));
+
+        shaped(item("Crank Shaft"),
+            "  i",
+            "iii",
+            " m ",
+            'i', "ingotIron",
+            'm', item("Machine Block"));
+
+        shaped(item("Rolling Shaft Machine"),
+            "IiI",
+            "IcI",
+            "IiI",
+            'i', "ingotIron",
+            'I', "plateIron",
+            'c', item("Machine Block"));
+
+        shaped(item("Motor Cowling"),
+            "ISI",
+            "MAM",
+            "ISI",
+            'I', "plateIron",
+            'S', "ingotSteel",
+            'M', item("Machine Block"),
+            'A', item("Advanced Machine Block"));
+
+        shaped(item("Heavy Winding"),
+            "cRc",
+            "RTR",
+            "cRc",
+            'c', item("Copper Cable"),
+            'R', "itemRubber",
+            'T', item("Optimal Ferromagnetic Core"));
+
+        shaped(item("Reinforced Shaft"),
+            " s ",
+            "sFs",
+            "AMA",
+            's', "ingotSteel",
+            'F', item("Fixed Shaft"),
+            'A', item("Advanced Machine Block"),
+            'M', "blockSteel");
+
+        shaped(item("Turbine Blade Set"),
+            "SIS",
+            "BAB",
+            "SIS",
+            'S', "plateSteel",
+            'I', "plateIron",
+            'B', item("Alloy Plate"),
+            'A', item("Advanced Machine Block"));
+
+        shaped(item("Large Generator"),
+            "CMC",
+            "RWR",
+            "CHC",
+            'C', item("Motor Cowling"),
+            'H', item("Very High Voltage Cable"),
+            'R', item("Reinforced Shaft"),
+            'W', item("Heavy Winding"),
+            'M', item("Advanced Machine Block"));
+
+        shaped(item("Large Gas Turbine"),
+            "CTC",
+            "RHR",
+            "MAM",
+            'C', item("Motor Cowling"),
+            'T', item("Turbine Blade Set"),
+            'R', item("Reinforced Shaft"),
+            'H', item("Heavy Winding"),
+            'M', item("Copper Thermal Cable"),
+            'A', item("Gas Turbine"));
+
+        shaped(item("Large Steam Turbine"),
+            "TTT",
+            "RMR",
+            "SAS",
+            'T', item("Turbine Blade Set"),
+            'R', item("Reinforced Shaft"),
+            'M', item("Copper Thermal Cable"),
+            'S', "plateSteel",
+            'A', item("Steam Turbine"));
+
+        shaped(item("Large Flywheel"),
+            "PPP",
+            "RMR",
+            "PPP",
+            'P', "blockLead",
+            'R', item("Reinforced Shaft"),
+            'M', item("Flywheel"));
+
+        shaped(item("Iron Clutch Plate"),
+            " t ",
+            "tPt",
+            " t ",
+            't', "dustTungsten",
+            'P', "plateIron");
+
+        shaped(item("Gold Clutch Plate"),
+            " t ",
+            "tPt",
+            " t ",
+            't', "dustTungsten",
+            'P', "plateGold");
+
+        shaped(item("Copper Clutch Plate"),
+            " t ",
+            "tPt",
+            " t ",
+            't', "dustTungsten",
+            'P', "plateCopper");
+
+        shaped(item("Lead Clutch Plate"),
+            " t ",
+            "tPt",
+            " t ",
+            't', "dustTungsten",
+            'P', "plateLead");
+
+        shaped(item("Coal Clutch Plate"),
+            " t ",
+            "tPt",
+            " t ",
+            't', "dustTungsten",
+            'P', item("Coal Plate"));
+
+        shaped(item("Clutch Pin", 4),
+            "s",
+            "s",
+            's', "ingotSteel");
     }
 
     private static void recipeBattery() {
@@ -805,35 +1013,35 @@ public final class CraftingRecipes {
             "PPP",
             "PPP",
             'C', item("Low Voltage Cable"),
-            'P', "ingotLead");
+            'P', "plateLead");
 
         shaped(item("Capacity Oriented Battery"),
             "PPP",
             "PBP",
             "PPP",
             'B', item("Cost Oriented Battery"),
-            'P', "ingotLead");
+            'P', "plateLead");
 
         shaped(item("Voltage Oriented Battery"),
             "PPP",
             "PBP",
             "PPP",
             'B', item("Cost Oriented Battery"),
-            'P', "ingotIron");
+            'P', "plateIron");
 
         shaped(item("Current Oriented Battery"),
             "PPP",
             "PBP",
             "PPP",
             'B', item("Cost Oriented Battery"),
-            'P', "ingotCopper");
+            'P', "plateCopper");
 
         shaped(item("Life Oriented Battery"),
             "P P",
             " B ",
             "P P",
             'B', item("Cost Oriented Battery"),
-            'P', "ingotGold");
+            'P', "plateGold");
 
         shaped(item("Single-use Battery"),
             "ppp",
@@ -857,7 +1065,7 @@ public final class CraftingRecipes {
             "ICI",
             'C', item("Low Voltage Cable"),
             'F', new ItemStack(Blocks.FURNACE),
-            'I', "ingotIron");
+            'I', "plateIron");
     }
 
     private static void recipeSixNodeMisc() {
@@ -866,21 +1074,21 @@ public final class CraftingRecipes {
             "III",
             'c', item("Iron Cable"),
             'r', "dustRedstone",
-            'I', "ingotIron");
+            'I', "plateIron");
 
         shaped(item("Digital Watch"),
             "rcr",
             "III",
             'c', item("Iron Cable"),
             'r', "dustRedstone",
-            'I', "ingotIron");
+            'I', "plateIron");
 
         shaped(item("Hub"),
             "I I",
             " c ",
             "I I",
             'c', item("Copper Cable"),
-            'I', "ingotIron");
+            'I', "plateIron");
 
 
         shaped(item("Energy Meter"),
@@ -889,7 +1097,7 @@ public final class CraftingRecipes {
             "IcI",
             'c', item("Copper Cable"),
             'R', CHEAP_CHIP,
-            'I', "ingotIron");
+            'I', "plateIron");
 
         shaped(item("Advanced Energy Meter"),
             " c ",
@@ -899,6 +1107,19 @@ public final class CraftingRecipes {
             'R', ADVANCED_CHIP,
             'P', "plateIron");
 
+        shaped(item("Digital Display"),
+            "rrr",
+            "iii",
+            'r', "dustRedstone",
+            'i', item("Iron Cable"));
+
+        shaped(item("Nixie Tube"),
+            " g ",
+            "grg",
+            "iii",
+            'g', "paneGlass",
+            'r', "dustRedstone",
+            'i', item("Iron Cable"));
     }
 
     private static void recipeAutoMiner() {
@@ -960,14 +1181,14 @@ public final class CraftingRecipes {
             "CSC",
             "III",
             'S', item("Silicon Plate"),
-            'I', "ingotIron",
+            'I', "plateIron",
             'C', item("Low Voltage Cable"));
 
         shaped(item("Small Rotating Solar Panel"),
             "ISI",
             "I I",
             'S', item("Small Solar Panel"),
-            'I', "ingotIron");
+            'I', "plateIron");
 
         shaped(item("2x3 Solar Panel"),
             "PPP",
@@ -981,7 +1202,7 @@ public final class CraftingRecipes {
             "I I",
             'S', item("2x3 Solar Panel"),
             'M', item("Electrical Motor"),
-            'I', "ingotIron");
+            'I', "plateIron");
     }
 
     private static void recipeThermalDissipatorPassiveAndActive() {
@@ -990,7 +1211,7 @@ public final class CraftingRecipes {
             "I I",
             "III",
             "CIC",
-            'I', "ingotCopper",
+            'I', "plateCopper",
             'C', item("Copper Thermal Cable"));
 
 	
@@ -1206,6 +1427,21 @@ public final class CraftingRecipes {
             'S', item("Silicon Ingot"),
             'C', item("Medium Voltage Cable"));
 
+        shaped(item("50V Halogen Light Bulb", 2),
+            "GGG",
+            "CTC",
+            "GGG",
+            'G', "paneGlass",
+            'C', item("Low Voltage Cable"),
+            'T', "ingotTungsten");
+
+        shaped(item("200V Halogen Light Bulb", 2),
+            "GGG",
+            "CTC",
+            "GGG",
+            'G', "paneGlass",
+            'C', item("Medium Voltage Cable"),
+            'T', "ingotTungsten");
     }
 
     private static void recipeProtection() {
@@ -1242,7 +1478,7 @@ public final class CraftingRecipes {
             "LLL",
             "L  ",
             "LLL",
-            'L', Items.IRON_INGOT);
+            'L', "plateIron");
 
         shaped(item("Average Ferromagnetic Core"),
             "PCP",
@@ -1293,7 +1529,7 @@ public final class CraftingRecipes {
             'Q', new ItemStack(Items.QUARTZ),
             'V', "paneGlass",
             'R', "dustRedstone",
-            'I', "ingotIron");
+            'I', "plateIron");
 
     }
 
@@ -1358,6 +1594,22 @@ public final class CraftingRecipes {
             'M', item("Advanced Electrical Motor"),
             'P', new ItemStack(Items.DIAMOND_PICKAXE));
 
+        shaped(item("Turbo Electrical Drill"),
+            "RCR",
+            " F ",
+            " D ",
+            'R', item("Graphite Rod"),
+            'C', ADVANCED_CHIP,
+            'F', item("Fast Electrical Drill"),
+            'D', item("Synthetic Diamond"));
+
+        ItemStack rod = item("Graphite Rod");
+        ItemStack[] bundles = {rod, item("2x Graphite Rods"), item("3x Graphite Rods"), item("4x Graphite Rods")};
+        for (int rods = 2; rods <= 4; rods++) {
+            shapeless(bundles[rods - 1], bundles[rods - 2], rod);
+            shapeless(item("Graphite Rod", rods), bundles[rods - 1]);
+        }
+        shapeless(new ItemStack(Items.DIAMOND), item("Synthetic Diamond"));
     }
 
     private static void recipeOreScanner() {
@@ -1367,7 +1619,7 @@ public final class CraftingRecipes {
             "IGI",
             'C', CHEAP_CHIP,
             'R', "dustRedstone",
-            'I', "ingotIron",
+            'I', "plateIron",
             'G', "ingotGold");
 
     }
@@ -1400,8 +1652,8 @@ public final class CraftingRecipes {
             " I ",
             "IPI",
             "IPI",
-            'P', "ingotLead",
-            'I', "ingotIron");
+            'P', "plateLead",
+            'I', "plateIron");
         shapeless(
             item("Portable Battery Pack"),
             item("Portable Battery"), item("Portable Battery"), item("Portable Battery"));
@@ -1415,7 +1667,7 @@ public final class CraftingRecipes {
             'L', item("50V Incandescent Light Bulb"),
             'B', item("Portable Battery"),
             'G', "paneGlass",
-            'I', "ingotIron");
+            'I', "plateIron");
         shaped(item("Improved Flashlight"),
             "GLG",
             "IBI",
@@ -1423,7 +1675,7 @@ public final class CraftingRecipes {
             'L', item("50V LED Bulb"),
             'B', item("Portable Battery Pack"),
             'G', "paneGlass",
-            'I', "ingotIron");
+            'I', "plateIron");
 
         shaped(item("Portable Electrical Mining Drill"),
             " T ",
@@ -1431,7 +1683,7 @@ public final class CraftingRecipes {
             " I ",
             'T', item("Average Electrical Drill"),
             'B', item("Portable Battery"),
-            'I', "ingotIron");
+            'I', "plateIron");
 
         shaped(item("Portable Electrical Axe"),
             " T ",
@@ -1440,7 +1692,7 @@ public final class CraftingRecipes {
             'T', new ItemStack(Items.IRON_AXE),
             'B', item("Portable Battery"),
             'M', item("Electrical Motor"),
-            'I', "ingotIron");
+            'I', "plateIron");
 
         shaped(item("X-Ray Scanner"),
             "PGP",
@@ -1517,7 +1769,7 @@ public final class CraftingRecipes {
             "LLL",
             "LcL",
             "LLL",
-            'L', "ingotIron",
+            'L', "plateIron",
             'c', item("Copper Cable"));
 
         shaped(item("Advanced Machine Block"),
@@ -1654,7 +1906,7 @@ public final class CraftingRecipes {
             'M', item("Machine Block"),
             'c', item("Electrical Motor"),
             'F', new ItemStack(Items.FLINT),
-            'I', "ingotIron",
+            'I', "plateIron",
             'R', "dustRedstone");
         shaped(item("200V Macerator"),
             "ICI",
@@ -1673,7 +1925,7 @@ public final class CraftingRecipes {
             'M', item("Machine Block"),
             'c', item("Electrical Motor"),
             'F', "plateIron",
-            'I', "ingotIron",
+            'I', "plateIron",
             'R', "dustRedstone");
         shaped(item("200V Compressor"),
             "ICI",
@@ -1691,7 +1943,7 @@ public final class CraftingRecipes {
             "IcI",
             'M', item("Machine Block"),
             'c', item("Electrical Motor"),
-            'I', "ingotIron",
+            'I', "plateIron",
             'R', "dustRedstone");
 
         shaped(item("200V Plate Machine"),
@@ -1709,7 +1961,7 @@ public final class CraftingRecipes {
             "III",
             'M', item("Machine Block"),
             'c', item("Electrical Motor"),
-            'I', "ingotIron",
+            'I', "plateIron",
             'R', "dustRedstone");
 
         shaped(item("200V Magnetizer"),
@@ -1721,6 +1973,15 @@ public final class CraftingRecipes {
             'c', item("Advanced Electrical Motor"),
             'I', item("Alloy Ingot"));
 
+        shaped(item("Arc Furnace"),
+            "ICI",
+            "DMD",
+            "IcI",
+            'M', item("Advanced Machine Block"),
+            'C', item("3x Graphite Rods"),
+            'c', item("Synthetic Diamond"),
+            'D', "plateGold",
+            'I', item("Alloy Ingot"));
     }
 
     private static void recipeElectricalGate() {
@@ -1804,6 +2065,21 @@ public final class CraftingRecipes {
             new ItemStack(Items.COMPARATOR),
             ADVANCED_CHIP);
 
+        shaped(item("Humidity Sensor"),
+            " r ",
+            "rRr",
+            " s ",
+            'r', "itemRubber",
+            'R', "dustRedstone",
+            's', "string");
+
+        shaped(item("Thermometer Sensor"),
+            " q ",
+            "rRr",
+            " r ",
+            'q', "gemQuartz",
+            'R', "dustRedstone",
+            'r', "itemRubber");
     }
 
     private static void recipeElectricalVuMeter() {
@@ -1827,6 +2103,14 @@ public final class CraftingRecipes {
                 'T', new ItemStack(Blocks.REDSTONE_TORCH),
                 'S', item("Signal Cable"));
         }
+
+        shaped(item("Multicolor LED vuMeter"),
+            " W ",
+            "WRW",
+            " S ",
+            'W', "plankWood",
+            'R', "dustRedstone",
+            'S', item("Signal Cable"));
     }
 
     private static void recipeElectricalBreaker() {
@@ -1946,7 +2230,7 @@ public final class CraftingRecipes {
             "IcI",
             'c', item("Signal Cable"),
             'T', new ItemStack(Blocks.REDSTONE_TORCH),
-            'I', "ingotIron",
+            'I', "plateIron",
             'M', new ItemStack(Blocks.NOTEBLOCK));
         shaped(item("Standard Alarm"),
             "MTM",
@@ -1954,7 +2238,7 @@ public final class CraftingRecipes {
             "III",
             'c', item("Signal Cable"),
             'T', new ItemStack(Blocks.REDSTONE_TORCH),
-            'I', "ingotIron",
+            'I', "plateIron",
             'M', new ItemStack(Blocks.NOTEBLOCK));
 
     }
@@ -2111,6 +2395,15 @@ public final class CraftingRecipes {
             'H', item("High Voltage Cable"),
             'C', item("Optimal Ferromagnetic Core"),
             'T', item("DC-DC Converter"));
+
+        shaped(item("Grid Switch"),
+            "AGA",
+            "MRM",
+            "AGA",
+            'A', "ingotSteel",
+            'G', "plateGold",
+            'M', item("Advanced Electrical Motor"),
+            'R', "itemRubber");
     }
 
     /** What the 1.7.10 mod left without a recipe. */

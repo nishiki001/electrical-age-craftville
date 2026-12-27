@@ -1,5 +1,18 @@
 package mods.eln.init
 
+import mods.eln.gridnode.GridSwitchDescriptor
+import mods.eln.sixnode.electricaldigitaldisplay.ElectricalDigitalDisplayDescriptor
+import mods.eln.sixnode.electricalhumiditysensor.ElectricalHumiditySensorDescriptor
+import mods.eln.sixnode.thermometersensor.ThermometerSensorDescriptor
+import mods.eln.transparentnode.NixieTubeDescriptor
+import mods.eln.transparentnode.ThermalHeatExchangerDescriptor
+import mods.eln.transparentnode.floodlight.FloodlightDescriptor
+import mods.eln.transparentnode.electricalmachine.ArcFurnaceDescriptor
+import mods.eln.transparentnode.channellamp.ChristmasTreeDescriptor
+import mods.eln.transparentnode.channellamp.HolidayCandleDescriptor
+import mods.eln.transparentnode.channellamp.StringLightsDescriptor
+import mods.eln.transparentnode.channellamp.StreetLightWallDescriptor
+import mods.eln.mechanical.*
 import mods.eln.Eln
 import mods.eln.cable.CableRenderDescriptor
 import mods.eln.ghost.GhostGroup
@@ -96,6 +109,8 @@ object Descriptors {
     val plateMachineRecipes = RecipesList()
     @JvmField
     val magnetizerRecipes = RecipesList()
+    @JvmField
+    val arcFurnaceRecipes = RecipesList()
 
     // Cable render descriptors (shared)
     lateinit var stdCableRenderSignal: CableRenderDescriptor
@@ -180,6 +195,7 @@ object Descriptors {
         registerBattery(transparentNodeItem, 16)
         registerElectricalFurnace(transparentNodeItem, 32)
         registerMacerator(transparentNodeItem, 33)
+        registerArcFurnace(transparentNodeItem, 34)
         registerCompressor(transparentNodeItem, 35)
         registerMagnetizer(transparentNodeItem, 36)
         registerPlateMachine(transparentNodeItem, 37)
@@ -191,6 +207,8 @@ object Descriptors {
         registerTransparentNodeMisc(transparentNodeItem, 65)
         registerTurret(transparentNodeItem, 66)
         registerFuelGenerator(transparentNodeItem, 67)
+        registerFloodlight(transparentNodeItem, 68)
+        registerChannelLamps(transparentNodeItem, 69)
         registerGridDevices(transparentNodeItem, 123)
         registerMechanical(transparentNodeItem, 8)
 
@@ -898,6 +916,7 @@ object Descriptors {
         )
         sixNodeItem.addDescriptor(0 + (id shl 6), vuMeterDescriptor)
         sixNodeItem.addDescriptor(8 + (id shl 6), ElectricalVuMeterDescriptor("LED vuMeter", "Led", true))
+        sixNodeItem.addDescriptor(9 + (id shl 6), ElectricalVuMeterDescriptor("Multicolor LED vuMeter", "Led", false))
     }
 
     @JvmStatic
@@ -958,6 +977,8 @@ object Descriptors {
 
         sixNodeItem.addDescriptor(5 + (id shl 6), ElectricalLightSensorDescriptor("Electrical Daylight Sensor", Eln.obj.getObj("daylightsensor"), true))
         sixNodeItem.addDescriptor(6 + (id shl 6), ElectricalFireDetectorDescriptor("Electrical Fire Buzzer", fireObj, 15.0, true))
+        sixNodeItem.addDescriptor(8 + (id shl 6), ElectricalHumiditySensorDescriptor("Humidity Sensor", weatherObj))
+        sixNodeItem.addDescriptor(9 + (id shl 6), ThermometerSensorDescriptor("Thermometer Sensor", weatherObj))
         sixNodeItem.addDescriptor(7 + (id shl 6), mods.eln.sixnode.ScannerDescriptor("Scanner", Eln.obj.getObj("scanner")))
     }
 
@@ -1133,6 +1154,9 @@ object Descriptors {
         )
         sixNodeItem.addDescriptor(5 + (id shl 6), digitalWatchDescriptor)
 
+        sixNodeItem.addDescriptor(6 + (id shl 6), ElectricalDigitalDisplayDescriptor("Digital Display", Eln.obj.getObj("DigitalDisplay")))
+        Eln.transparentNodeItem.addDescriptor(7 + (id shl 6), NixieTubeDescriptor("Nixie Tube", Eln.obj.getObj("NixieTube")))
+
         // Tutorial Sign (subId=8)
         val tutorialSignObj = Eln.obj.getObj("tutoplate")
         val tutorialSignDescriptor = TutorialSignDescriptor("Tutorial Sign", tutorialSignObj)
@@ -1167,6 +1191,7 @@ object Descriptors {
             "DC-DC Converter", transformerObj, null, null, 0.1f
         )
         transparentNodeItem.addDescriptor(0 + (id shl 6), transformerDescriptor)
+        transparentNodeItem.addDescriptor(1 + (id shl 6), TransformerDescriptor("Variable DC-DC Converter", transformerObj, null, null, 0.1f, true))
     }
 
     @JvmStatic
@@ -1269,6 +1294,11 @@ object Descriptors {
             ThermalLoadInitializerByPowerDrop(780.0, -100.0, 10.0, 2.0)
         )
         transparentNodeItem.addDescriptor(1 + (id shl 6), fuelHeatFurnace)
+
+        transparentNodeItem.addDescriptor(2 + (id shl 6), ThermalHeatExchangerDescriptor(
+            "Thermal Heat Exchanger", Eln.obj.getObj("thermal_heat_exchanger"),
+            ThermalLoadInitializerByPowerDrop(780.0, -100.0, 10.0, 2.0)
+        ))
     }
 
     @JvmStatic
@@ -1345,6 +1375,32 @@ object Descriptors {
         )
         transparentNodeItem.addDescriptor(1 + (id shl 6), macerator200V)
         macerator200V.setRunningSound("eln:macerator")
+    }
+
+    @JvmStatic
+    private fun registerArcFurnace(transparentNodeItem: TransparentNodeItem, id: Int) {
+        val arcFurnace = ArcFurnaceDescriptor(
+            "Arc Furnace", Eln.obj.getObj("arcfurnaceold"),
+            Cable.HVU, 10000.0, Cable.HVU * 1.25,
+            ThermalLoadInitializer(80.0, -100.0, 10.0, 100000.0),
+            highVoltageCableDescriptor, arcFurnaceRecipes
+        )
+        transparentNodeItem.addDescriptor(0 + (id shl 6), arcFurnace)
+        arcFurnace.setRunningSound("eln:arcfurnace_loop")
+    }
+
+    @JvmStatic
+    private fun registerFloodlight(transparentNodeItem: TransparentNodeItem, id: Int) {
+        transparentNodeItem.addDescriptor(0 + (id shl 6), FloodlightDescriptor("50V Floodlight", Eln.obj.getObj("floodlight"), false))
+        transparentNodeItem.addDescriptor(1 + (id shl 6), FloodlightDescriptor("200V Motorized Floodlight", Eln.obj.getObj("floodlightmotor"), true))
+    }
+
+    @JvmStatic
+    private fun registerChannelLamps(transparentNodeItem: TransparentNodeItem, id: Int) {
+        transparentNodeItem.addDescriptor(0 + (id shl 6), ChristmasTreeDescriptor("Christmas Tree", Eln.obj.getObj("Christmas_Tree")))
+        transparentNodeItem.addDescriptor(1 + (id shl 6), HolidayCandleDescriptor("Holiday Candle", Eln.obj.getObj("Candle_Light")))
+        transparentNodeItem.addDescriptor(2 + (id shl 6), StringLightsDescriptor("String Lights", Eln.obj.getObj("Christmas_Lights")))
+        transparentNodeItem.addDescriptor(3 + (id shl 6), StreetLightWallDescriptor("Wall Street Light", Eln.obj.getObj("StreetLightWall")))
     }
 
     @JvmStatic
@@ -1611,6 +1667,15 @@ object Descriptors {
             transparentNodeItem.addDescriptor(3 + (id shl 6), gridTransformer)
         }
 
+        transparentNodeItem.addDescriptor(8 + (id shl 6), GridSwitchDescriptor("Grid Switch", Eln.obj.getObj("ElnGridSwitch"), "eln:textures/wire.png", highVoltageCableDescriptor).apply {
+            setGhostGroup(GhostGroup().apply {
+                addRectangle(-1, 1, 0, 4, -2, 2)
+                for (side in intArrayOf(-1, 1)) removeRectangle(side, side, 2, 4, -1, 1)
+                removeRectangle(0, 0, 1, 4, -2, 2)
+                removeElement(0, 0, 0)
+            })
+        })
+
         val poleGhost = GhostGroup().apply {
             addElement(0, 1, 0)
             addElement(0, 2, 0)
@@ -1663,42 +1728,85 @@ object Descriptors {
         val gasTurbineObj = Eln.obj.getObj("gasturbine")
         val flywheelObj = Eln.obj.getObj("flywheel")
         val jointObj = Eln.obj.getObj("straightjoint")
-        val jointHubObj = Eln.obj.getObj("jointhub")
         val tachometerObj = Eln.obj.getObj("tachometer")
 
         // Generators
-        val generator50V = mods.eln.mechanical.GeneratorDescriptor(
+        val generator50V = GeneratorDescriptor(
             "50V Generator", stdGeneratorObj, lowVoltageCableDescriptor,
-            800f, Cable.LVU.toFloat(), 250f, 500f,
+            200f, Cable.LVU.toFloat(), 250f, 500f,
             Eln.sixNodeThermalLoadInitializer
         )
         transparentNodeItem.addDescriptor(0 + (id shl 6), generator50V)
 
-        val generator200V = mods.eln.mechanical.GeneratorDescriptor(
+        val generator200V = GeneratorDescriptor(
             "200V Generator", stdGeneratorObj, mediumVoltageCableDescriptor,
-            800f, Cable.MVU.toFloat(), 312.5f, 2500f,
+            200f, Cable.MVU.toFloat(), 312.5f, 2500f,
             Eln.sixNodeThermalLoadInitializer
         )
         transparentNodeItem.addDescriptor(1 + (id shl 6), generator200V)
 
         // Turbines
-        val steamTurbine = mods.eln.mechanical.SteamTurbineDescriptor("Steam Turbine", turbineObj)
+        val steamTurbine = SteamTurbineDescriptor("Steam Turbine", turbineObj)
         transparentNodeItem.addDescriptor(8 + (id shl 6), steamTurbine)
 
-        val gasTurbine = mods.eln.mechanical.GasTurbineDescriptor("Gas Turbine", gasTurbineObj)
+        val gasTurbine = GasTurbineDescriptor("Gas Turbine", gasTurbineObj)
         transparentNodeItem.addDescriptor(9 + (id shl 6), gasTurbine)
 
         // Shafts & Joints
-        val flywheel = mods.eln.mechanical.FlywheelDescriptor("Flywheel", flywheelObj)
+        val flywheel = FlywheelDescriptor("Flywheel", flywheelObj)
         transparentNodeItem.addDescriptor(16 + (id shl 6), flywheel)
 
-        val simpleShaft = mods.eln.mechanical.StraightJointDescriptor("Simple Shaft", jointObj)
+        val simpleShaft = StraightJointDescriptor("Simple Shaft", jointObj)
         transparentNodeItem.addDescriptor(17 + (id shl 6), simpleShaft)
 
-        val jointHub = mods.eln.mechanical.JointHubDescriptor("Joint Hub", jointHubObj)
+        val jointHub = VerticalHubDescriptor("Joint Hub", Eln.obj.getObj("VerticalHub"))
         transparentNodeItem.addDescriptor(18 + (id shl 6), jointHub)
 
-        val tachometer = mods.eln.mechanical.TachometerDescriptor("Tachometer", tachometerObj)
+        val tachometer = TachometerDescriptor("Tachometer", tachometerObj)
         transparentNodeItem.addDescriptor(19 + (id shl 6), tachometer)
+
+        val motorObj = Eln.obj.getObj("motor")
+        fun part(subId: Int, descriptor: SimpleShaftDescriptor) = transparentNodeItem.addDescriptor(subId + (id shl 6), descriptor)
+        fun motor(name: String, power: Float) = MotorDescriptor(
+            name, motorObj, highVoltageCableDescriptor, 200f, Cable.HVU.toFloat(), power,
+            25f * power / Cable.HVU.toFloat(), 25f * power / Cable.HVU.toFloat(), Eln.sixNodeThermalLoadInitializer.copy()
+        )
+        part(2, motor("Shaft Motor", 4000f))
+        part(10, RadialMotorDescriptor("Radial Motor", Eln.obj.getObj("starter_motor")).apply {
+            setGhostGroup(GhostGroup().apply {
+                addRectangle(-1, 1, -1, 1, -2, -1)
+            })
+        })
+        part(20, ClutchDescriptor("Clutch", Eln.obj.getObj("clutch")))
+        part(21, FixedShaftDescriptor("Fixed Shaft", Eln.obj.getObj("fixedshaft")))
+        part(22, CrankableShaftDescriptor("Crank Shaft", jointObj, 20f, 200f))
+        part(23, RollingShaftMachineDescriptor("Rolling Shaft Machine", Eln.obj.getObj("platemachinea")))
+
+        // Three blocks wide and as many times stronger as they are heavier.
+        part(32, large(SteamTurbineDescriptor("Large Steam Turbine", turbineObj, LARGE)))
+        part(33, large(GasTurbineDescriptor("Large Gas Turbine", gasTurbineObj, LARGE)))
+        part(34, large(GeneratorDescriptor(
+            "Large Generator", stdGeneratorObj, veryHighVoltageCableDescriptor,
+            200f, Cable.VHVU.toFloat(), 25f * 2500f * LARGE / Cable.VHVU.toFloat(), 2500f * LARGE, Eln.sixNodeThermalLoadInitializer.copy()
+        )))
+        part(35, large(FlywheelDescriptor("Large Flywheel", flywheelObj)))
+    }
+
+    /** How much heavier and stronger a machine of three by three by three blocks is. */
+    private const val LARGE = 8f
+
+    private fun <T : SimpleShaftDescriptor> large(descriptor: T) = descriptor.apply {
+        setGhostGroup(GhostGroup().apply {
+            addRectangle(-1, 1, 1, 2, -1, 1)
+            addElement(0, 0, -1)
+            addElement(0, 0, 1)
+            removeElement(0, 1, -1)
+            removeElement(0, 1, 1)
+        })
+        addShaftGhostPort(Coordinate(0, 1, -1, 0), Direction.ZN, Direction.ZN)
+        addShaftGhostPort(Coordinate(0, 1, 1, 0), Direction.ZP, Direction.ZP)
+        modelScale = 3f
+        shaftMass *= LARGE
+        disableCameraOptimization = true
     }
 }

@@ -2,6 +2,7 @@ package mods.eln.init
 
 import mods.eln.Eln
 import mods.eln.ghost.GhostBlock
+import mods.eln.light.LightBlock
 import mods.eln.node.six.SixNodeBlock
 import mods.eln.node.six.SixNodeEntity
 import mods.eln.node.transparent.TransparentNodeBlock
@@ -41,6 +42,9 @@ object ModBlock {
     lateinit var ghostBlock: GhostBlock
 
     @JvmStatic
+    lateinit var lightBlock: LightBlock
+
+    @JvmStatic
     lateinit var sixNodeBlock: SixNodeBlock
 
     @JvmStatic
@@ -63,6 +67,7 @@ object ModBlock {
             setTranslationKey("ghost")
             setRegistryName(Eln.MODID, "ghost")
         }
+        lightBlock = LightBlock()
         sixNodeBlock = SixNodeBlock(Material.ROCK, SixNodeEntity::class.java).apply {
             setRegistryName(Eln.MODID, "sixnode")
             setTranslationKey("sixnode")

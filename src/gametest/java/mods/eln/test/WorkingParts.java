@@ -1,0 +1,378 @@
+package mods.eln.test;
+
+import mods.eln.Eln;
+import mods.eln.generic.GenericItemUsingDamage;
+import mods.eln.gridnode.GridElement;
+import mods.eln.init.ModBlock;
+import mods.eln.mechanical.ShaftElement;
+import mods.eln.misc.Coordinate;
+import mods.eln.misc.Direction;
+import mods.eln.misc.LRDU;
+import mods.eln.node.NodeManager;
+import mods.eln.node.six.SixNode;
+import mods.eln.node.six.SixNodeElement;
+import mods.eln.node.transparent.TransparentNodeElement;
+import mods.eln.sim.ThermalLoad;
+import mods.eln.sixnode.lampsocket.LampSocketElement;
+import net.minecraft.block.BlockCrops;
+import net.minecraft.block.BlockFarmland;
+import net.minecraft.block.state.IBlockState;
+import net.minecraft.init.Blocks;
+import net.minecraft.inventory.IInventory;
+import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.util.EnumFacing;
+import net.minecraft.util.math.BlockPos;
+import net.minecraftforge.common.util.FakePlayerFactory;
+import net.minecraftforge.fluids.Fluid;
+import net.minecraftforge.fluids.FluidRegistry;
+import net.minecraftforge.fluids.FluidStack;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.BooleanSupplier;
+import java.util.function.Consumer;
+
+import static mods.eln.test.ElnTests.element;
+import static mods.eln.test.ElnTests.ground;
+import static mods.eln.test.ElnTests.inventory;
+import static mods.eln.test.ElnTests.put;
+import static mods.eln.test.ElnTests.source;
+import static mods.eln.test.ElnTests.world;
+
+/** Small set-ups that show each machine at work, most of them next to one that must stand still. */
+class WorkingParts {
+    private static final int GAP = 24;
+
+    private static class Check {
+        final int tick;
+        final String problem;
+        final BooleanSupplier fine;
+
+        Check(int tick, String problem, BooleanSupplier fine) {
+            this.tick = tick;
+            this.problem = problem;
+            this.fine = fine;
+        }
+    }
+
+    private final List<Runnable> everyTick = new ArrayList<>();
+    private final List<Check> checks = new ArrayList<>();
+    private final BlockPos corner;
+    private int scenes, tick;
+
+    WorkingParts(BlockPos corner) {
+        this.corner = corner;
+        shafts();
+        clutch(5, true, true);
+        clutch(0, true, false);
+        clutch(5, false, false);
+        rolling();
+        arcFurnace(800, true);
+        arcFurnace(0, false);
+        floodlight();
+        channelLamps();
+        farmingLamp();
+        exchanger(FluidRegistry.WATER, 400, "steam", true);
+        exchanger(FluidRegistry.WATER, 20, "steam", false);
+        exchanger(FluidRegistry.LAVA, 20, null, true);
+        converter(5, 200);
+        converter(2.5, 50);
+        converter(0, 12.5);
+        gridSwitch(5, true);
+        gridSwitch(0, false);
+        thermometer();
+    }
+
+    void tick(Consumer<String> problems) {
+        tick++;
+        everyTick.forEach(Runnable::run);
+        for (Check check : checks) {
+            if (check.tick == tick) {
+                try {
+                    if (!check.fine.getAsBoolean()) {
+                        problems.accept(check.problem);
+                    }
+                } catch (RuntimeException e) {
+                    problems.accept(check.problem + ": " + e + " " + e.getStackTrace()[0]);
+                }
+            }
+        }
+    }
+
+    private void check(int after, String problem, BooleanSupplier fine) {
+        checks.add(new Check(after, problem, fine));
+    }
+
+    /** A free floor for the next set-up. */
+    private BlockPos floor() {
+        BlockPos floor = corner.add(scenes % 8 * GAP, 0, scenes / 8 * GAP);
+        scenes++;
+        ground(floor, 10);
+        return floor;
+    }
+
+    private static ItemStack item(String name, int count) {
+        for (GenericItemUsingDamage<?> item : new GenericItemUsingDamage<?>[]{Eln.getSharedItem(), Eln.getSharedItemStackOne()}) {
+            for (int meta : item.subItemList.keySet()) {
+                if (item.subItemList.get(meta).name.equals(name)) {
+                    return new ItemStack(item, count, meta);
+                }
+            }
+        }
+        throw new IllegalArgumentException(name);
+    }
+
+    private static ItemStack part(String name, int count) {
+        ItemStack stack = ElnTests.part(name);
+        stack.setCount(count);
+        return stack;
+    }
+
+    private static mods.eln.mechanical.ShaftNetwork shaft(BlockPos floor) {
+        ShaftElement part = (ShaftElement) element(floor.up());
+        for (Direction side : Direction.values()) {
+            if (part.getShaft(side) != null) {
+                return part.getShaft(side);
+            }
+        }
+        throw new IllegalStateException("no shaft");
+    }
+
+    private static SixNodeElement onFloor(BlockPos floor) {
+        return ((SixNode) NodeManager.instance.getNodeFromCoordinate(new Coordinate(floor.up(), world()))).getElement(Direction.YN);
+    }
+
+    private static void fill(IInventory inventory, int slot, ItemStack stack) {
+        inventory.setInventorySlotContents(slot, stack);
+        inventory.markDirty();
+    }
+
+    private static void signal(BlockPos floor, double voltage) {
+        source("Signal Source", floor, voltage);
+    }
+
+    /** A motor on 800 V turns a large generator, a crank only turns while somebody holds it, and a fixed shaft stops everything. */
+    private void shafts() {
+        BlockPos motor = floor(), idle = floor(), crank = floor(), brake = floor();
+        for (BlockPos floor : new BlockPos[]{motor, idle}) {
+            put(ElnTests.part("Shaft Motor"), floor);
+            put(ElnTests.part("Flywheel"), floor.east());
+            source(floor.north(), floor == motor ? 800 : 0);
+        }
+        check(190, "the shaft motor does not turn", () -> shaft(motor.east()).getRads() > 20);
+        check(190, "the shaft motor turns without power", () -> shaft(idle.east()).getRads() < 0.1);
+
+        put(ElnTests.part("Crank Shaft"), crank);
+        put(ElnTests.part("Simple Shaft"), crank.east());
+        everyTick.add(() -> {
+            if (tick < 40) {
+                element(crank.up()).onBlockActivated(FakePlayerFactory.getMinecraft(world()), Direction.YP, 0, 0, 0);
+            }
+        });
+        check(40, "the crank does not turn", () -> shaft(crank.east()).getRads() > 1);
+
+        put(ElnTests.part("Fixed Shaft"), brake);
+        put(ElnTests.part("Simple Shaft"), brake.east());
+        shaft(brake.east()).setRads(100);
+        check(60, "the fixed shaft lets go", () -> shaft(brake.east()).getRads() < 0.1);
+    }
+
+    private void clutch(double signal, boolean plate, boolean joins) {
+        BlockPos floor = floor();
+        put(ElnTests.part("Flywheel"), floor.west());
+        put(ElnTests.part("Clutch"), floor);
+        put(ElnTests.part("Flywheel"), floor.east());
+        signal(floor.north(), signal);
+        if (plate) {
+            fill(inventory(floor.up()), 0, item("Iron Clutch Plate", 1));
+        }
+        check(2, "the clutch joins the shafts for good", () -> {
+            shaft(floor.west()).setRads(100);
+            return shaft(floor.west()) != shaft(floor.east());
+        });
+        String name = "the clutch with " + signal + " V " + (plate ? "and" : "without") + " a plate " + (joins ? "slips" : "grips");
+        check(190, name, () -> shaft(floor.east()).getRads() > 20 == joins && shaft(floor.west()).getRads() > 20);
+    }
+
+    /** It takes its work out of the shaft. */
+    private void rolling() {
+        BlockPos floor = floor();
+        put(ElnTests.part("Rolling Shaft Machine"), floor);
+        put(ElnTests.part("Flywheel"), floor.east());
+        put(ElnTests.part("Rolling Shaft Machine"), floor.south(5));
+        shaft(floor).setRads(200);
+        for (BlockPos machine : new BlockPos[]{floor, floor.south(5)}) {
+            fill(inventory(machine.up()), 0, item("Alloy Ingot", 2));
+        }
+        check(190, "the rolling machine rolls nothing", () -> !inventory(floor.up()).getStackInSlot(1).isEmpty());
+        check(190, "the rolling machine works without a shaft", () -> inventory(floor.south(5).up()).getStackInSlot(1).isEmpty());
+    }
+
+    private void arcFurnace(double voltage, boolean works) {
+        BlockPos floor = floor();
+        put(ElnTests.part("Arc Furnace"), floor);
+        for (EnumFacing side : EnumFacing.HORIZONTALS) {
+            source(floor.offset(side), voltage);
+        }
+        IInventory slots = inventory(floor.up());
+        fill(slots, slots.getSizeInventory() - 2, item("Alloy Dust", 2));
+        check(190, "the arc furnace at " + voltage + " V does the wrong thing", () -> item("Alloy Ingot", 1).isItemEqual(slots.getStackInSlot(0)) == works);
+    }
+
+    private static int lights(BlockPos around) {
+        int lights = 0;
+        for (BlockPos pos : BlockPos.getAllInBoxMutable(around.add(-10, 0, -10), around.add(10, 40, 10))) {
+            lights += world().getBlockState(pos).getBlock() == ModBlock.lightBlock ? 1 : 0;
+        }
+        return lights;
+    }
+
+    private void floodlight() {
+        BlockPos floor = floor();
+        put(ElnTests.part("50V Floodlight"), floor);
+        for (EnumFacing side : EnumFacing.HORIZONTALS) {
+            source(floor.offset(side), 50);
+        }
+        IInventory bulbs = inventory(floor.up());
+        fill(bulbs, 0, item("50V Halogen Light Bulb", 1));
+        check(100, "the floodlight throws no light", () -> {
+            boolean shines = lights(floor.up()) > 0;
+            fill(bulbs, 0, ItemStack.EMPTY);
+            return shines;
+        });
+        check(190, "the light of the floodlight stays behind", () -> lights(floor.up()) == 0);
+    }
+
+    /** One supply lights the lamps on its channel, and a tree nobody sends to stays dark. */
+    private void channelLamps() {
+        BlockPos floor = floor(), dark = floor();
+        put(ElnTests.part("Lamp Supply"), floor);
+        SixNodeElement supply = onFloor(floor);
+        fill(supply.getInventory(), 0, part("Medium Voltage Cable", 4));
+        NBTTagCompound channel = supply.writeToNBT(new NBTTagCompound());
+        channel.setString("entry_p0", "light");
+        supply.readFromNBT(channel);
+        for (EnumFacing side : EnumFacing.HORIZONTALS) {
+            source(floor.offset(side), 200);
+        }
+        supply.sixNode.reconnect();
+        BlockPos wall = floor.up(2).south(4);
+        world().setBlockState(wall, Blocks.STONE.getDefaultState(), 2);
+        put(ElnTests.part("Wall Street Light"), wall, EnumFacing.NORTH);
+        put(ElnTests.part("Christmas Tree"), dark);
+        check(190, "the wall street light stays dark", () -> element(wall.north()).node.getLightValue() > 8);
+        check(190, "the tree lights up by itself", () -> element(dark.up()).node.getLightValue() == 0);
+    }
+
+    private void farmingLamp() {
+        BlockPos floor = floor(), ceiling = floor.up(4), field = floor.up();
+        world().setBlockState(ceiling, Blocks.STONE.getDefaultState(), 2);
+        world().setBlockState(ceiling.north(), Blocks.STONE.getDefaultState(), 2);
+        BlockPos.getAllInBox(field.add(-3, 0, -3), field.add(3, 0, 3)).forEach(pos -> {
+            world().setBlockState(pos, Blocks.FARMLAND.getDefaultState().withProperty(BlockFarmland.MOISTURE, 7), 2);
+            world().setBlockState(pos.up(), Blocks.WHEAT.getDefaultState(), 2);
+        });
+        put(ElnTests.part("Lamp Socket A"), ceiling, EnumFacing.DOWN);
+        LampSocketElement socket = (LampSocketElement) ((SixNode) NodeManager.instance.getNodeFromCoordinate(new Coordinate(ceiling.down(), world()))).getElement(Direction.YP);
+        fill(socket.getInventory(), 0, item("50V Farming Lamp", 1));
+        fill(socket.getInventory(), 1, part("Low Voltage Cable", 1));
+        NBTTagCompound wired = socket.writeToNBT(new NBTTagCompound());
+        wired.setBoolean("poweredByLampSupply", false);
+        socket.readFromNBT(wired);
+        put(ElnTests.part("Electrical Source"), ceiling.north(), EnumFacing.DOWN);
+        SixNodeElement source = ((SixNode) NodeManager.instance.getNodeFromCoordinate(new Coordinate(ceiling.north().down(), world()))).getElement(Direction.YP);
+        NBTTagCompound nbt = source.writeToNBT(new NBTTagCompound());
+        nbt.setDouble("voltage", 50);
+        source.readFromNBT(nbt);
+        socket.sixNode.reconnect();
+        check(190, "nothing grows under the farming lamp", () -> {
+            // Hours of growth in one go.
+            for (int i = 0; i < 1500; i++) {
+                socket.lampProcess.process(20);
+            }
+            int grown = 0;
+            for (BlockPos pos : BlockPos.getAllInBox(field.add(-3, 1, -3), field.add(3, 1, 3))) {
+                IBlockState crop = world().getBlockState(pos);
+                grown += crop.getBlock() == Blocks.WHEAT ? crop.getValue(BlockCrops.AGE) : 0;
+            }
+            return grown > 5;
+        });
+    }
+
+    /** Kept at a temperature from outside: water boils off in a hot one, lava cools down in a cool one. */
+    private void exchanger(Fluid in, double temperature, String out, boolean works) {
+        BlockPos floor = floor();
+        put(ElnTests.part("Thermal Heat Exchanger"), floor);
+        TransparentNodeElement exchanger = element(floor.up());
+        ThermalLoad heat = exchanger.getThermalLoad(exchanger.front.getInverse(), LRDU.Down);
+        int[] filled = {0};
+        everyTick.add(() -> {
+            if (tick < 190) {
+                heat.Tc = temperature;
+                filled[0] += exchanger.getFluidHandler().fill(new FluidStack(in, 1000), true);
+            }
+        });
+        check(190, "the heat exchanger at " + temperature + " degrees does the wrong thing with " + in.getName(), () -> {
+            if (filled[0] > 1000 != works) {
+                return false;
+            }
+            FluidStack made = exchanger.getFluidHandler().drain(100000, false);
+            return out == null || !works ? made == null : made != null && made.getFluid().getName().equals(out) && made.amount == (filled[0] - 1000) * 160;
+        });
+    }
+
+    private void converter(double signal, double expected) {
+        BlockPos floor = floor();
+        put(ElnTests.part("Variable DC-DC Converter"), floor);
+        TransparentNodeElement converter = element(floor.up());
+        IInventory slots = converter.getInventory();
+        fill(slots, 0, part("Low Voltage Cable", 4));
+        fill(slots, 1, part("Low Voltage Cable", 4));
+        fill(slots, 2, item("Optimal Ferromagnetic Core", 1));
+        source(floor.offset(converter.front.left().toForge()), 50);
+        signal(floor.offset(converter.front.toForge()), signal);
+        converter.reconnect();
+        check(190, "the variable converter does not give " + expected + " V at a signal of " + signal + " V", () -> {
+            double voltage = Math.abs(converter.getElectricalLoad(converter.front.right(), LRDU.Down).getU());
+            return Math.abs(voltage - expected) < expected * 0.1;
+        });
+    }
+
+    private void gridSwitch(double signal, boolean opens) {
+        BlockPos floor = floor();
+        put(ElnTests.part("Grid Switch"), floor);
+        BlockPos here = null;
+        for (BlockPos pos : BlockPos.getAllInBox(floor.add(-2, 1, -2), floor.add(2, 3, 2))) {
+            if (NodeManager.instance.getNodeFromCoordinate(new Coordinate(pos, world())) instanceof mods.eln.node.transparent.TransparentNode) {
+                here = pos;
+            }
+        }
+        GridElement grid = (GridElement) element(here);
+        source(beside(grid, -1).down(), 50);
+        signal(beside(grid, 0).down(), signal);
+        check(190, "the grid switch at " + signal + " V stands wrong", () -> grid.writeToNBT(new NBTTagCompound()).getBoolean("open") == opens);
+    }
+
+    /** The place next to a terminal of the grid switch, outside of it. */
+    private static BlockPos beside(GridElement grid, int row) {
+        Coordinate place = new Coordinate(-2, 0, row, 0);
+        place.applyTransformation(grid.front, grid.node.coordinate);
+        return place.pos.toImmutable();
+    }
+
+    private void thermometer() {
+        BlockPos floor = floor();
+        put(ElnTests.part("Thermometer Sensor"), floor);
+        SixNodeElement sensor = onFloor(floor);
+        check(190, "the thermometer shows nothing", () -> {
+            for (LRDU side : LRDU.values()) {
+                if (sensor.getElectricalLoad(side) != null) {
+                    double voltage = sensor.getElectricalLoad(side).getU();
+                    return voltage > 0.1 && voltage < 5;
+                }
+            }
+            return false;
+        });
+    }
+}

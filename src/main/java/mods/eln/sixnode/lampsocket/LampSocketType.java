@@ -2,5 +2,7 @@ package mods.eln.sixnode.lampsocket;
 
 public enum LampSocketType {
     Douille,
-    Tube
+    Tube,
+    /** Only floodlights take these. */
+    Halogen
 }

@@ -14,7 +14,13 @@ class FlywheelDescriptor(baseName: String, obj: Obj3D) : SimpleShaftDescriptor(b
 }
 
 class FlyWheelElement(node: TransparentNode, desc_: TransparentNodeDescriptor) : StraightJointElement(node, desc_) {
-    override val shaftMass = 100.0
+    override val shaftMass get() = MASS * (desc.shaftMass / BASE)
+    private val desc get() = transparentNodeDescriptor as FlywheelDescriptor
+
+    private companion object {
+        const val MASS = 50.0
+        const val BASE = 5.0
+    }
 
     override fun getWaila(): Map<String, String> {
         var info = mutableMapOf<String, String>()

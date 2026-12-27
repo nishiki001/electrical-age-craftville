@@ -1,5 +1,7 @@
 package mods.eln.init
 
+import mods.eln.mechanical.ClutchPinItem
+import mods.eln.mechanical.ClutchPlateItem
 import mods.eln.Eln
 import mods.eln.item.CaseItemDescriptor
 import mods.eln.item.EntitySensorFilterDescriptor
@@ -79,6 +81,7 @@ object Items {
         registerElectricalDrill(sharedItem) // id 15
         registerOreScanner(sharedItem) // id 16
         registerMiningPipe(sharedItem) // id 17
+        registerMechanicalParts(sharedItem)
         
         registerElectricalTool(sharedItemStackOne)
         registerPortableItem(sharedItemStackOne)
@@ -168,6 +171,23 @@ object Items {
         sharedItem.addElement(1 + (id shl 6), GenericItemUsingDamageDescriptorWithComment("Advanced Electrical Motor", arrayOf()))
     }
 
+    /** What the bigger shaft machines and the arc furnace are made of, and what wears out in a clutch. */
+    private fun registerMechanicalParts(sharedItem: mods.eln.generic.SharedItem) {
+        val id = 20
+        listOf(
+            "Motor Cowling", "Reinforced Shaft", "Heavy Winding", "Turbine Blade Set",
+            "Graphite Rod", "2x Graphite Rods", "3x Graphite Rods", "4x Graphite Rods", "Synthetic Diamond"
+        ).forEachIndexed { subId, name -> sharedItem.addElement(subId + (id shl 6), GenericItemUsingDamageDescriptor(name)) }
+        fun plate(subId: Int, metal: String, grip: ClosedFloatingPointRange<Float>, slip: ClosedFloatingPointRange<Float>, wear: Float, explodes: Boolean = false) =
+            sharedItem.addElement(subId + (id shl 6), ClutchPlateItem("$metal Clutch Plate", grip.endInclusive, grip.start, slip.endInclusive, slip.start, wear, explodes))
+        plate(16, "Iron", 640f..5120f, 160f..640f, 0.0001f)
+        plate(17, "Gold", 2048f..10240f, 512f..1024f, 0.001f)
+        plate(18, "Copper", 4096f..8192f, 512f..1024f, 0.0003f)
+        plate(19, "Lead", 1024f..15360f, 768f..1536f, 0.0015f)
+        plate(20, "Coal", 128f..1024f, 32f..128f, 0.1f, explodes = true)
+        sharedItem.addElement(21 + (id shl 6), ClutchPinItem("Clutch Pin"))
+    }
+
     private fun registerFerromagneticCore(sharedItem: mods.eln.generic.SharedItem) {
         val id = 7
         val obj = Eln.obj.getObj("feromagneticcorea")
@@ -224,6 +244,7 @@ object Items {
         sharedItem.addElement(0 + (id shl 6), ElectricalDrillDescriptor("Cheap Electrical Drill", 8.0, 4000.0))
         sharedItem.addElement(1 + (id shl 6), ElectricalDrillDescriptor("Average Electrical Drill", 5.0, 5000.0))
         sharedItem.addElement(2 + (id shl 6), ElectricalDrillDescriptor("Fast Electrical Drill", 3.0, 6000.0))
+        sharedItem.addElement(3 + (id shl 6), ElectricalDrillDescriptor("Turbo Electrical Drill", 1.0, 10000.0))
     }
 
     private fun registerOreScanner(sharedItem: mods.eln.generic.SharedItem) {
@@ -467,6 +488,10 @@ object Items {
             lightLevel[14],
             Config.ledLampLife,
             standardGrowRate
+        ))
+        for ((subId, name, voltage) in listOf(Triple(44, "50V", Cable.LVU), Triple(45, "200V", Cable.MVU))) addLamp(subId, LampDescriptor(
+            "$name Halogen Light Bulb", "halogenlamp", LampDescriptor.Type.Incandescent, LampSocketType.Halogen,
+            voltage, 100.0, lightLevel[15], Config.incandescentLampLife * 2, 0.0
         ))
     }
 }

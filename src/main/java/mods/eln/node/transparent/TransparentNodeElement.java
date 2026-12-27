@@ -35,6 +35,8 @@ import java.util.Map;
 public abstract class TransparentNodeElement implements GhostObserver, IPlayer, INodeElement {
 
     public ArrayList<IProcess> slowProcessList = new ArrayList<IProcess>(4);
+    public ArrayList<IProcess> slowPreProcessList = new ArrayList<IProcess>(0);
+    public ArrayList<IProcess> slowPostProcessList = new ArrayList<IProcess>(0);
 
     public ArrayList<IProcess> electricalProcessList = new ArrayList<IProcess>(4);
     public ArrayList<Component> electricalComponentList = new ArrayList<Component>(4);
@@ -47,7 +49,7 @@ public abstract class TransparentNodeElement implements GhostObserver, IPlayer, 
 
     public static final byte unserializeGroundedId = -127;
     public static final byte unserializeNulldId = -128;
-    TransparentNodeDescriptor transparentNodeDescriptor;
+    public final TransparentNodeDescriptor transparentNodeDescriptor;
 
     public TransparentNodeDescriptor getDescriptor() {
         return transparentNodeDescriptor;
@@ -61,7 +63,9 @@ public abstract class TransparentNodeElement implements GhostObserver, IPlayer, 
         // If we are about to destruct ourselves, do not add any elements to the simulation anymore.
         if (node != null && node.isDestructing()) return;
         
+        Eln.simulator.addAllSlowPreProcess(slowPreProcessList);
         Eln.simulator.addAllSlowProcess(slowProcessList);
+        Eln.simulator.addAllSlowPostProcess(slowPostProcessList);
 
         Eln.simulator.addAllElectricalComponent(electricalComponentList);
         for (State load : electricalLoadList) Eln.simulator.addElectricalLoad(load);
@@ -73,7 +77,9 @@ public abstract class TransparentNodeElement implements GhostObserver, IPlayer, 
     }
 
     public void disconnectJob() {
+        Eln.simulator.removeAllSlowPreProcess(slowPreProcessList);
         Eln.simulator.removeAllSlowProcess(slowProcessList);
+        Eln.simulator.removeAllSlowPostProcess(slowPostProcessList);
 
         Eln.simulator.removeAllElectricalComponent(electricalComponentList);
         for (State load : electricalLoadList) Eln.simulator.removeElectricalLoad(load);
@@ -268,16 +274,26 @@ public abstract class TransparentNodeElement implements GhostObserver, IPlayer, 
     }
 
 
-    public abstract ElectricalLoad getElectricalLoad(Direction side, LRDU lrdu);
+    public ElectricalLoad getElectricalLoad(Direction side, LRDU lrdu) {
+        return null;
+    }
 
-    public abstract ThermalLoad getThermalLoad(Direction side, LRDU lrdu);
+    public ThermalLoad getThermalLoad(Direction side, LRDU lrdu) {
+        return null;
+    }
 
-    public abstract int getConnectionMask(Direction side, LRDU lrdu);
+    public int getConnectionMask(Direction side, LRDU lrdu) {
+        return 0;
+    }
 
 
-    public abstract String multiMeterString(Direction side);
+    public String multiMeterString(Direction side) {
+        return "";
+    }
 
-    public abstract String thermoMeterString(Direction side);
+    public String thermoMeterString(Direction side) {
+        return "";
+    }
 
 
     public void networkSerialize(DataOutputStream stream) {
@@ -305,8 +321,10 @@ public abstract class TransparentNodeElement implements GhostObserver, IPlayer, 
 
     //  public abstract void destroyFrom(SixNode sixNode);
 
-    public abstract boolean onBlockActivated(EntityPlayer entityPlayer, Direction side,
-                                             float vx, float vy, float vz);
+    public boolean onBlockActivated(EntityPlayer entityPlayer, Direction side,
+                                             float vx, float vy, float vz) {
+        return false;
+    }
 
 
     public void readFromNBT(NBTTagCompound nbt) {

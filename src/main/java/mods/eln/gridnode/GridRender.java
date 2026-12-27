@@ -31,7 +31,7 @@ public abstract class GridRender extends TransparentNodeElementRender {
 
     @Override
     public void draw() {
-        descriptor.draw(idealRenderingAngle);
+        drawBody();
 
         UtilsClient.bindTexture(cableTexture);
         // TODO: Try not to need this. (How? Math.)
@@ -40,6 +40,10 @@ public abstract class GridRender extends TransparentNodeElementRender {
             catenary.draw();
         }
         glEnable(GL_CULL_FACE);
+    }
+
+    protected void drawBody() {
+        descriptor.draw(idealRenderingAngle);
     }
 
     private Vec3d readVec(DataInputStream stream) throws IOException {

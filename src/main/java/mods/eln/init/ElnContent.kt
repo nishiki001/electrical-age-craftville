@@ -84,6 +84,7 @@ object ElnContent {
             listOf(
                 ModBlock.flubberBlock,
                 ModBlock.ghostBlock,
+                ModBlock.lightBlock,
                 ModBlock.sixNodeBlock,
                 ModBlock.transparentNodeBlock
             )
@@ -220,7 +221,7 @@ object ElnContent {
             itemBlock.registryName = block.registryName
 
             // Explicitly set creative tab based on block type
-            if (block === ModBlock.flubberBlock || block === ModBlock.ghostBlock) {
+            if (block === ModBlock.flubberBlock || block === ModBlock.ghostBlock || block === ModBlock.lightBlock) {
                 itemBlock.creativeTab = null
             } else {
                 itemBlock.creativeTab = Eln.Tab

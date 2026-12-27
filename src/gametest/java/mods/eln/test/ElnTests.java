@@ -78,6 +78,7 @@ public class ElnTests {
 
     private final List<ItemStack> parts = new ArrayList<>();
     private final Map<ItemStack, BlockPos> placed = new LinkedHashMap<>();
+    private WorkingParts working;
     private int tick, problems, before;
     private long started, slowest;
     private BlockPos poweredBox, idleBox, press, burning, dry;
@@ -106,7 +107,7 @@ public class ElnTests {
             item.subItemList.forEach((meta, part) -> {
                 ItemStack stack = new ItemStack(item, 1, meta);
                 all.put(key(stack), part.name);
-                check(!stack.getDisplayName().isEmpty(), part.name + " has no name");
+                check(!stack.getDisplayName().endsWith(".name"), part.name + " has no name");
             });
         }
         for (GenericItemBlockUsingDamage<?> item : new GenericItemBlockUsingDamage<?>[]{Eln.getSixNodeItem(), Eln.getTransparentNodeItem()}) {
@@ -114,6 +115,7 @@ public class ElnTests {
                 ItemStack stack = new ItemStack(item, 1, meta);
                 parts.add(stack);
                 all.put(key(stack), item.getDescriptor(meta).name);
+                check(!stack.getDisplayName().endsWith(".name"), item.getDescriptor(meta).name + " has no name");
             }
         }
         Set<String> made = new HashSet<>();
@@ -181,26 +183,30 @@ public class ElnTests {
         }
     }
 
-    private static WorldServer world() {
+    static WorldServer world() {
         return DimensionManager.getWorld(0);
     }
 
-    private static void ground(BlockPos centre, int radius) {
+    static void ground(BlockPos centre, int radius) {
         BlockPos.getAllInBox(centre.add(-radius, 0, -radius), centre.add(radius, 0, radius)).forEach(pos -> world().setBlockState(pos, Blocks.STONE.getDefaultState(), 2));
         BlockPos.getAllInBox(centre.add(-radius, 1, -radius), centre.add(radius, 7, radius)).forEach(pos -> world().setBlockState(pos, Blocks.AIR.getDefaultState(), 2));
     }
 
     /** Uses the item on the floor as a player looking south would. */
-    private static void put(ItemStack stack, BlockPos floor) {
+    static void put(ItemStack stack, BlockPos floor) {
+        put(stack, floor, EnumFacing.UP);
+    }
+
+    static void put(ItemStack stack, BlockPos floor, EnumFacing side) {
         FakePlayer player = FakePlayerFactory.getMinecraft(world());
         player.setPosition(floor.getX() + 0.5, floor.getY() + 1, floor.getZ() - 3);
         player.rotationYaw = 0;
         player.rotationPitch = 0;
         player.setHeldItem(EnumHand.MAIN_HAND, stack.copy());
-        stack.getItem().onItemUse(player, world(), floor, EnumHand.MAIN_HAND, EnumFacing.UP, 0.5f, 1, 0.5f);
+        stack.getItem().onItemUse(player, world(), floor, EnumHand.MAIN_HAND, side, 0.5f, 1, 0.5f);
     }
 
-    private ItemStack part(String name) {
+    static ItemStack part(String name) {
         for (GenericItemBlockUsingDamage<?> item : new GenericItemBlockUsingDamage<?>[]{Eln.getSixNodeItem(), Eln.getTransparentNodeItem()}) {
             for (int meta : item.orderList) {
                 if (item.getDescriptor(meta).name.equals(name)) {
@@ -212,8 +218,12 @@ public class ElnTests {
     }
 
     /** A source set to this voltage. */
-    private void source(BlockPos floor, double voltage) {
-        put(part("Electrical Source"), floor);
+    static void source(BlockPos floor, double voltage) {
+        source("Electrical Source", floor, voltage);
+    }
+
+    static void source(String name, BlockPos floor, double voltage) {
+        put(part(name), floor);
         SixNodeElement source = ((SixNode) NodeManager.instance.getNodeFromCoordinate(new Coordinate(floor.up(), world()))).getElement(Direction.YN);
         NBTTagCompound nbt = source.writeToNBT(new NBTTagCompound());
         nbt.setDouble("voltage", voltage);
@@ -264,6 +274,7 @@ public class ElnTests {
             burning = turbine(lines.east(60));
             dry = turbine(lines.east(80));
             press = lines.east(40);
+            working = new WorkingParts(lines.add(0, 0, -200));
             ground(press, 5);
             source(press.east(2), 200);
             put(part("Medium Voltage Cable"), press.east());
@@ -273,6 +284,9 @@ public class ElnTests {
         }
         if (tick > PLACE && tick < SAVE) {
             ((TurbineElement) element(burning)).getTank().fill(new FluidStack(FluidRegistry.getFluid("woodgas"), 100), true);
+        }
+        if (tick > PLACE && tick < SAVE) {
+            working.tick(problem -> check(false, problem));
         }
         if (tick == SAVE) {
             running();
@@ -325,11 +339,11 @@ public class ElnTests {
         }
     }
 
-    private static TransparentNodeElement element(BlockPos pos) {
+    static TransparentNodeElement element(BlockPos pos) {
         return ((TransparentNode) NodeManager.instance.getNodeFromCoordinate(new Coordinate(pos, world()))).element;
     }
 
-    private static IInventory inventory(BlockPos pos) {
+    static IInventory inventory(BlockPos pos) {
         return element(pos).getInventory();
     }
 
@@ -372,10 +386,17 @@ public class ElnTests {
             BlockPos floor = new BlockPos(1000 + i % ROW * GAP, HEIGHT, 1000 + i / ROW * GAP);
             ground(floor, 5);
             put(part, floor);
+            for (EnumFacing side : new EnumFacing[]{EnumFacing.NORTH, EnumFacing.DOWN}) {
+                BlockPos support = floor.up().offset(side.getOpposite());
+                if (world().isAirBlock(floor.up()) && world().isAirBlock(support)) {
+                    world().setBlockState(support, Blocks.STONE.getDefaultState(), 2);
+                    put(part, support, side);
+                }
+            }
             if (!world().isAirBlock(floor.up())) {
                 placed.put(part, floor.up());
             } else {
-                LOGGER.info("Not for a floor: {}", part.getDisplayName());
+                LOGGER.info("Not placed: {}", part.getDisplayName());
             }
         }
         LOGGER.info("Placed {} of {} parts", placed.size(), parts.size());

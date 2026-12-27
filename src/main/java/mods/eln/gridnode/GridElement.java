@@ -265,10 +265,8 @@ abstract public class GridElement extends TransparentNodeElement {
                 // It's always the "a" side doing this.
                 Coordinate offset = link.b.subtract(link.a);
                 for (int i = 0; i < 2; i++) {
-                    final Vec3d start = getCablePoint(ourSide, i);
-                    start.rotateYaw((float) Math.toRadians(idealRenderingAngle));
-                    Vec3d end = target.getCablePoint(theirSide, i);
-                    end.rotateYaw((float) Math.toRadians(target.idealRenderingAngle));
+                    final Vec3d start = getCablePoint(ourSide, i).rotateYaw((float) Math.toRadians(idealRenderingAngle));
+                    Vec3d end = target.getCablePoint(theirSide, i).rotateYaw((float) Math.toRadians(target.idealRenderingAngle));
                     end = end.add(offset.pos.getX(), offset.pos.getY(), offset.pos.getZ());
                     writeVec(stream, start);
                     writeVec(stream, end);

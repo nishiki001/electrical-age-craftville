@@ -38,6 +38,8 @@ public enum Direction {
      */
     ZP(5);
 
+    /** The three axes, each as its two ends. */
+    public static final Direction[][] axes = {{XN, XP}, {YN, YP}, {ZN, ZP}};
     static final Direction[] intToDir = {XN, XP, YN, YP, ZN, ZP};
 
     int dir;
@@ -615,6 +617,19 @@ public enum Direction {
             default:
                 break;
         }
+    }
+
+    /** Turns a side of an unturned block (facing XN) into the side of one that faces front. */
+    public static Direction rotateLocalDirection(Direction front, Direction local) {
+        int[] v = new int[3];
+        local.applyTo(v, 1);
+        front.rotateFromXN(v);
+        for (Direction d : values()) {
+            int[] w = new int[3];
+            d.applyTo(w, 1);
+            if (java.util.Arrays.equals(v, w)) return d;
+        }
+        return local;
     }
 
     public static Direction fromFacing(EnumFacing direction) {

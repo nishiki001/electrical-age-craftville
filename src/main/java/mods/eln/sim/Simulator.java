@@ -22,6 +22,7 @@ public class Simulator /* ,IPacketHandler */ {
     public RootSystem mna;
 
     private ArrayList<IProcess> slowProcessList;
+    private ArrayList<IProcess> slowPostProcessList;
     private List<IProcess> slowPreProcessList;
 
     private ArrayList<IProcess> electricalProcessList;
@@ -76,6 +77,7 @@ public class Simulator /* ,IPacketHandler */ {
         mna = new RootSystem(electricalPeriod, electricalInterSystemOverSampling);
 
         slowProcessList = new ArrayList<IProcess>();
+        slowPostProcessList = new ArrayList<IProcess>();
         slowPreProcessList = new ArrayList<IProcess>();
 
         electricalProcessList = new ArrayList<IProcess>();
@@ -103,6 +105,7 @@ public class Simulator /* ,IPacketHandler */ {
         mna = new RootSystem(electricalPeriod, electricalInterSystemOverSampling);
 
         slowProcessList.clear();
+        slowPostProcessList.clear();
         slowPreProcessList.clear();
 
         electricalProcessList.clear();
@@ -124,6 +127,7 @@ public class Simulator /* ,IPacketHandler */ {
         mna = null;
 
         slowProcessList.clear();
+        slowPostProcessList.clear();
         slowPreProcessList.clear();
 
         electricalProcessList.clear();
@@ -207,6 +211,24 @@ public class Simulator /* ,IPacketHandler */ {
             thermalSlowLoadList.remove(load);
             thermalFastLoadList.remove(load);
         }
+    }
+
+    /** Runs before every slow process of the same tick. */
+    public void addAllSlowPreProcess(ArrayList<IProcess> process) {
+        slowPreProcessList.addAll(process);
+    }
+
+    public void removeAllSlowPreProcess(ArrayList<IProcess> process) {
+        slowPreProcessList.removeAll(process);
+    }
+
+    /** Runs after every slow process of the same tick. */
+    public void addAllSlowPostProcess(ArrayList<IProcess> process) {
+        slowPostProcessList.addAll(process);
+    }
+
+    public void removeAllSlowPostProcess(ArrayList<IProcess> process) {
+        slowPostProcessList.removeAll(process);
     }
 
     public void addSlowProcess(IProcess process) {
@@ -426,10 +448,8 @@ public class Simulator /* ,IPacketHandler */ {
 
         stackStart = System.nanoTime();
 
-        for (Object o : slowProcessList.toArray()) {
-            IProcess process = (IProcess) o;
-            process.process(0.05);
-        }
+        for (IProcess process : slowProcessList.toArray(new IProcess[0])) process.process(0.05);
+        for (IProcess process : slowPostProcessList.toArray(new IProcess[0])) process.process(0.05);
 
         for (IDestructable d : destructableSet) {
             d.destructImpl();

@@ -1,5 +1,6 @@
 package mods.eln.sixnode.lampsocket;
 
+import mods.eln.light.LightBlock;
 import mods.eln.Eln;
 import mods.eln.generic.GenericItemUsingDamage;
 import mods.eln.generic.GenericItemUsingDamageDescriptor;
@@ -16,14 +17,12 @@ import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
 
 import java.io.ByteArrayOutputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
 import java.util.List;
-import java.util.Random;
 
 public class LampSocketProcess implements IProcess, INBTTReady {
 
@@ -44,6 +43,7 @@ public class LampSocketProcess implements IProcess, INBTTReady {
     double vp[] = new double[3];
 
     private LampSupplyElement oldLampSupply;
+    private long nextShine = 0;
 
     double updateLifeTimeout = 0, updateLifeTimeoutMax = 5;
 
@@ -132,13 +132,10 @@ public class LampSocketProcess implements IProcess, INBTTReady {
                 double randTarget = 1.0 / lampDescriptor.vegetableGrowRate * time * (1.0 * light / lampDescriptor.nominalLight / 15.0);
                 if (randTarget > Math.random()) {
                     boolean exit = false;
-                    Vec3d vv = new Vec3d(1, 0, 0);
                     Vec3d vp = new Vec3d(myCoord().pos.getX() + 0.5, myCoord().pos.getY() + 0.5, myCoord().pos.getZ() + 0.5);
-
-                    // TODO(1.10): I may have swapped these two.
-                    vv = vv.rotatePitch((float) (alphaZ * Math.PI / 180.0));
-                    vv = vv.rotateYaw((float) ((Math.random() - 0.5) * 2 * Math.PI / 4));
-                    vv = vv.rotatePitch((float) ((Math.random() - 0.5) * 2 * Math.PI / 4));
+                    Vec3d vv = tilted()
+                        .rotateYaw((float) ((Math.random() - 0.5) * Math.PI / 2))
+                        .rotatePitch((float) ((Math.random() - 0.5) * Math.PI / 2));
 
                     vv = lamp.front.rotateOnXnLeft(vv);
                     vv = lamp.side.rotateFromXN(vv);
@@ -161,12 +158,8 @@ public class LampSocketProcess implements IProcess, INBTTReady {
                         }
                     }
 
-                    if (!exit) {
-                        Block b = c.getBlockState().getBlock();
-
-                        if (c.isAir()) {
-                            b.updateTick(c.world(), new BlockPos(c.pos.getX(), c.pos.getY(), c.pos.getZ()), c.getBlockState(), new Random());
-                        }
+                    if (!exit && !c.isAir()) {
+                        c.getBlock().updateTick(c.world(), c.pos.toImmutable(), c.getBlockState(), c.world().rand);
                     }
                 }
             }
@@ -294,6 +287,22 @@ public class LampSocketProcess implements IProcess, INBTTReady {
 
         // Set light directly on the node (like emergency lamp)
         setLight(newLight);
+        shine();
+    }
+
+    /** Where the lamp points, seen from the wall it hangs on. */
+    private Vec3d tilted() {
+        double alpha = Math.toRadians(alphaZ);
+        return new Vec3d(Math.cos(alpha), -Math.sin(alpha), 0);
+    }
+
+    /** A lamp with a range throws a spot of light onto whatever is in front of it. */
+    private void shine() {
+        long now = myCoord().world().getTotalWorldTime();
+        if (light == 0 || lamp.socketDescriptor.range == 0 || now < nextShine) return;
+        nextShine = now + LightBlock.PERIOD;
+        Vec3d direction = lamp.side.rotateFromXN(lamp.front.rotateOnXnLeft(tilted()));
+        LightBlock.shine(myCoord().world(), myCoord().pos.toImmutable(), direction, lamp.socketDescriptor.range, 0, light);
     }
 
     // ElectricalConnectionOneWay connection = null;

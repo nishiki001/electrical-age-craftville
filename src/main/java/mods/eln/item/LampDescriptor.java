@@ -1,5 +1,7 @@
 package mods.eln.item;
 
+import mods.eln.server.SaveConfig;
+import mods.eln.init.Config;
 import mods.eln.misc.Utils;
 import mods.eln.misc.VoltageLevelColor;
 import mods.eln.sim.mna.component.Resistor;
@@ -98,6 +100,23 @@ public class LampDescriptor extends GenericItemUsingDamageDescriptorUpgrade {
     @Override
     public ItemStack newItemStack(int size) {
         return super.newItemStack(size);
+    }
+
+    /** The light, up to 15, that this bulb gives at a voltage once it is warm. */
+    public int lightAt(double voltage) {
+        return (int) Math.max(0, Math.min(15, nominalLight * 16 * (voltage - minimalU) / (nominalU - minimalU)));
+    }
+
+    /** Uses the bulb up a little; true once it is burnt out. */
+    public boolean wear(ItemStack stack, double voltage, double seconds) {
+        if (type == Type.LED && Config.ledLampInfiniteLife) return false;
+        if (SaveConfig.instance != null && !SaveConfig.instance.electricalLampAging) return false;
+        double overload = voltage * voltage / getR() / nominalP;
+        double lost = overload * seconds / nominalLife;
+        if (overload >= 1.21) lost *= overload;
+        double life = getLifeInTag(stack) - lost;
+        setLifeInTag(stack, life);
+        return life < 0 || overload > 3;
     }
 
     public void applyTo(Resistor resistor) {

@@ -9,5 +9,5 @@ class ShaftSpeedWatchdog(shaftElement: ShaftElement, max: Double) : ValueWatchdo
         this.max = max
     }
 
-    override fun getValue(): Double = shaftElement.shaft.rads
+    override fun getValue(): Double = shaftElement.shaftConnectivity.maxOf { shaftElement.getShaft(it)?.rads ?: 0.0 }
 }

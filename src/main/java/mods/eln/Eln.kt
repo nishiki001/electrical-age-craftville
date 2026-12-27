@@ -32,7 +32,6 @@ import mods.eln.sixnode.wirelesssignal.tx.WirelessSignalTxElement
 import mods.eln.transparentnode.teleporter.TeleporterElement
 import net.minecraft.command.ServerCommandManager
 import net.minecraft.creativetab.CreativeTabs
-import net.minecraft.init.Blocks
 import net.minecraft.item.Item
 import net.minecraft.item.ItemArmor
 import net.minecraft.item.ItemStack
@@ -474,7 +473,7 @@ class Eln {
         val Tab = object : CreativeTabs("eln") {
             @SideOnly(Side.CLIENT)
             override fun createIcon(): ItemStack {
-                return ItemStack(Blocks.REDSTONE_BLOCK)
+                return Items.multiMeterElement.newItemStack()
             }
         }
     }

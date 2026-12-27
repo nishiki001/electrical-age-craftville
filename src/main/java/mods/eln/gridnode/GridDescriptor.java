@@ -30,7 +30,7 @@ public class GridDescriptor extends TransparentNodeDescriptor {
         this.obj = obj;
         this.cableDescriptor = cableDescriptor;
 
-        rotating_parts.add(obj.getPart("main"));
+        if (obj.getPart("main") != null) rotating_parts.add(obj.getPart("main"));
         for (int i = 0; ; i++) {
             Obj3D.Obj3DPart plus = obj.getPart("p" + i);
             Obj3D.Obj3DPart gnd = obj.getPart("g" + i);

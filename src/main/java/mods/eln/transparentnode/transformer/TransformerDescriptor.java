@@ -18,9 +18,18 @@ import static mods.eln.i18n.I18N.tr;
 public class TransformerDescriptor extends TransparentNodeDescriptor {
     public final float minimalLoadToHum;
 
+    /** Whether a signal at the front moves the ratio, up to this many times up or down. */
+    public static final double VARIABLE_RANGE = 4;
+    public final boolean variable;
+
     public TransformerDescriptor(String name, Obj3D obj, Obj3D defaultFeroObj, Obj3D casing, float minimalLoadToHum) {
+        this(name, obj, defaultFeroObj, casing, minimalLoadToHum, false);
+    }
+
+    public TransformerDescriptor(String name, Obj3D obj, Obj3D defaultFeroObj, Obj3D casing, float minimalLoadToHum, boolean variable) {
         super(name, TransformerElement.class, TransformerRender.class);
         this.minimalLoadToHum = minimalLoadToHum;
+        this.variable = variable;
 
         if (obj != null) {
             main = obj.getPart("main");
@@ -56,6 +65,10 @@ public class TransformerDescriptor extends TransparentNodeDescriptor {
         super.addInformation(itemStack, entityPlayer, list, par4);
         Collections.addAll(list, tr("Transforms an input voltage to\nan output voltage.").split("\n"));
         Collections.addAll(list, tr("The voltage ratio is proportional\nto the cable stacks count ratio.").split("\n"));
+        if (variable) {
+            list.add(tr("A signal at the front moves the ratio:"));
+            list.add(tr("a quarter at 0V, as wound at 2.5V, four times at 5V."));
+        }
     }
 
     // TODO(1.10): Fix item render.

@@ -1,5 +1,6 @@
 package mods.eln.transparentnode.transformer;
 
+import mods.eln.init.Cable;
 import mods.eln.cable.CableRenderDescriptor;
 import mods.eln.cable.CableRenderType;
 import mods.eln.item.FerromagneticCoreDescriptor;
@@ -52,11 +53,16 @@ public class TransformerRender extends TransparentNodeElementRender {
         GL11.glPopMatrix();
         cableRenderType = drawCable(front.down(), priRender, priConn, cableRenderType);
         cableRenderType = drawCable(front.down(), secRender, secConn, cableRenderType);
+        cableRenderType = drawCable(front.down(), Cable.signal.descriptor.render, controlConn, cableRenderType);
     }
 
     @Override
     public GuiScreen newGuiDraw(Direction side, EntityPlayer player) {
         return new TransformerGuiDraw(player, inventory, this);
+    }
+
+    boolean variable() {
+        return descriptor.variable;
     }
 
     private byte primaryStackSize;
@@ -67,6 +73,7 @@ public class TransformerRender extends TransparentNodeElementRender {
 
     private Obj3DPart feroPart;
     private boolean hasCasing = false;
+    private final LRDUMask controlConn = new LRDUMask();
 
     private final Coordinate coordinate;
     private final PhysicalInterpolator doorOpen;
@@ -102,11 +109,13 @@ public class TransformerRender extends TransparentNodeElementRender {
 
             priConn.mask = 0;
             secConn.mask = 0;
+            controlConn.mask = 0;
             for (LRDU lrdu : LRDU.values()) {
                 if (!eConn.get(lrdu) || front.down().applyLRDU(lrdu) == front.left() || front.down().applyLRDU(lrdu) == front.right())
                     continue;
                 CableRenderDescriptor render = getCableRender(front.down().applyLRDU(lrdu), LRDU.Down);
 
+                if (render == Cable.signal.descriptor.render) controlConn.set(lrdu, true);
                 if (render == priRender) priConn.set(lrdu, true);
                 if (render == secRender) secConn.set(lrdu, true);
 
@@ -132,6 +141,7 @@ public class TransformerRender extends TransparentNodeElementRender {
         if (lrdu == LRDU.Down) {
             if (side == front.left()) return priRender;
             if (side == front.right()) return secRender;
+            if (side == front && descriptor.variable) return Cable.signal.descriptor.render;
             if (side == front && !grounded) return priRender;
             if (side == front.back() && !grounded) return secRender;
         }

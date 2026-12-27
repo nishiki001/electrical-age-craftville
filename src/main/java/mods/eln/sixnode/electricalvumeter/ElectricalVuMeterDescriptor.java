@@ -66,8 +66,7 @@ public class ElectricalVuMeterDescriptor extends SixNodeDescriptor {
         switch (objType) {
             case LedOnOff:
                 main.draw();
-                boolean s = factor > 0.5;
-                Color c = UtilsClient.ledOnOffColorC(s);
+                Color c = onOffOnly ? UtilsClient.ledOnOffColorC(factor > 0.5) : factor > 0.005f ? Color.getHSBColor(factor, 1f, 1f) : Color.GRAY;
                 GL11.glColor3f(c.getRed() / 255f, c.getGreen() / 255f, c.getBlue() / 255f);
                 UtilsClient.drawLight(led);
                 //Utils.enableBilinear();
@@ -92,7 +91,7 @@ public class ElectricalVuMeterDescriptor extends SixNodeDescriptor {
     @Override
     public void addInformation(ItemStack itemStack, EntityPlayer entityPlayer, List list, boolean par4) {
         super.addInformation(itemStack, entityPlayer, list, par4);
-        list.add(tr("Displays the value of a signal."));
+        list.add(objType == ObjType.LedOnOff && !onOffOnly ? tr("Shows the value of a signal as a colour.") : tr("Displays the value of a signal."));
     }
 
     // TODO(1.10): Fix item render.

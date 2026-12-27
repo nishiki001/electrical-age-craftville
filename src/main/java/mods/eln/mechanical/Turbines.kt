@@ -20,7 +20,7 @@ import net.minecraftforge.fluids.FluidStack
 import java.io.DataInputStream
 import java.io.DataOutputStream
 
-abstract class TurbineDescriptor(baseName: String, obj: Obj3D) :
+abstract class TurbineDescriptor(baseName: String, obj: Obj3D, val size: Float) :
     SimpleShaftDescriptor(baseName, TurbineElement::class, TurbineRender::class, EntityMetaTag.Fluid) {
     // Overall time for steam input changes to take effect, in seconds.
     abstract val inertia: Float
@@ -69,13 +69,13 @@ abstract class TurbineDescriptor(baseName: String, obj: Obj3D) :
     }
 }
 
-class SteamTurbineDescriptor(baseName: String, obj: Obj3D) :
-    TurbineDescriptor(baseName, obj) {
+class SteamTurbineDescriptor(baseName: String, obj: Obj3D, size: Float = 1f) :
+    TurbineDescriptor(baseName, obj, size) {
     // Steam turbines are for baseload.
     override val inertia = 20f
     // Computed to equal a single 36LP Railcraft boiler, or half of a 36HP.
-    override fun fluidConsumption(heat: Double) = 7200f
-    override val tankCapacity = 7200
+    override fun fluidConsumption(heat: Double) = 7200f * size
+    override val tankCapacity = (7200 * size).toInt()
     // Computed to equal what you'd get from Railcraft steam engines, plus a small
     // bonus because you're using Electrical Age you crazy person you.
     // This pretty much fills up a VHV line. The generator drag gives us a bit of leeway.
@@ -86,13 +86,13 @@ class SteamTurbineDescriptor(baseName: String, obj: Obj3D) :
     override val sound = "eln:steam_turbine"
 }
 
-class GasTurbineDescriptor(basename: String, obj: Obj3D) :
-    TurbineDescriptor(basename, obj) {
+class GasTurbineDescriptor(basename: String, obj: Obj3D, size: Float = 1f) :
+    TurbineDescriptor(basename, obj, size) {
     // The main benefit of gas turbines.
     override val inertia = 5f
     // Thin fuels run through it faster.
-    override fun fluidConsumption(heat: Double) = if (heat > 0) (POWER / heat).toFloat() else 0f
-    override val tankCapacity = 4000
+    override fun fluidConsumption(heat: Double) = if (heat > 0) (POWER / heat).toFloat() * size else 0f
+    override val tankCapacity = (4000 * size).toInt()
     override val fluidDescription = "gasoline or gas"
     // It runs on puns.
     override val fluidTypes = FuelRegistry.gasolineList + FuelRegistry.gasList

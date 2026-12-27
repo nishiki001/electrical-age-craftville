@@ -18,6 +18,7 @@ import mods.eln.sim.ThermalLoad;
 import mods.eln.sim.mna.component.Transformer;
 import mods.eln.sim.mna.component.VoltageSource;
 import mods.eln.sim.mna.process.TransformerInterSystemProcess;
+import mods.eln.sim.nbt.NbtElectricalGateInput;
 import mods.eln.sim.nbt.NbtElectricalLoad;
 import mods.eln.sim.process.destruct.VoltageStateWatchDog;
 import mods.eln.sim.process.destruct.WorldExplosion;
@@ -52,6 +53,9 @@ public class TransformerElement extends TransparentNodeElement {
     private final TransformerDescriptor transformerDescriptor;
 
     private boolean isIsolator = false;
+    private final NbtElectricalGateInput control = new NbtElectricalGateInput("control");
+    /** Secondary windings per primary one. */
+    private double windings = 1;
 
     public TransformerElement(TransparentNode transparentNode, TransparentNodeDescriptor descriptor) {
         super(transparentNode, descriptor);
@@ -65,6 +69,17 @@ public class TransformerElement extends TransparentNodeElement {
         transformerDescriptor = (TransformerDescriptor) descriptor;
 
         slowProcessList.add(new NodePeriodicPublishProcess(node, 1., .5));
+        if (transformerDescriptor.variable) {
+            // Only the split circuit can change its ratio without being solved anew.
+            isIsolator = true;
+            electricalLoadList.add(control);
+            slowProcessList.add(time -> interSystemProcess.setRatio(ratio()));
+        }
+    }
+
+    private double ratio() {
+        if (!transformerDescriptor.variable) return windings;
+        return windings * Math.pow(TransformerDescriptor.VARIABLE_RANGE, 2 * control.getNormalized() - 1);
     }
 
     private final VoltageStateWatchDog voltagePrimaryWatchdog = new VoltageStateWatchDog();
@@ -89,6 +104,7 @@ public class TransformerElement extends TransparentNodeElement {
         if (lrdu != LRDU.Down) return null;
         if (side == front.left()) return primaryLoad;
         if (side == front.right()) return secondaryLoad;
+        if (side == front && transformerDescriptor.variable) return control;
         return null;
     }
 
@@ -102,6 +118,7 @@ public class TransformerElement extends TransparentNodeElement {
         if (lrdu == LRDU.Down) {
             if (side == front.left()) return NodeBase.maskElectricalPower;
             if (side == front.right()) return NodeBase.maskElectricalPower;
+            if (side == front && transformerDescriptor.variable) return NodeBase.maskElectricalInputGate;
             if (side == front && !grounded) return NodeBase.maskElectricalPower;
             if (side == front.back() && !grounded) return NodeBase.maskElectricalPower;
         }
@@ -178,13 +195,9 @@ public class TransformerElement extends TransparentNodeElement {
             secondaryMaxCurrent = (float) secondaryCableDescriptor.electricalMaximalCurrent;
         }
 
-        if (!primaryCable.isEmpty() && !secondaryCable.isEmpty()) {
-            transformer.setRatio(1.0 * secondaryCable.getCount() / primaryCable.getCount());
-            interSystemProcess.setRatio(1.0 * secondaryCable.getCount() / primaryCable.getCount());
-        } else {
-            transformer.setRatio(1);
-            interSystemProcess.setRatio(1);
-        }
+        windings = primaryCable.isEmpty() || secondaryCable.isEmpty() ? 1 : 1.0 * secondaryCable.getCount() / primaryCable.getCount();
+        transformer.setRatio(windings);
+        interSystemProcess.setRatio(ratio());
     }
 
     private void applyIsolation() {
@@ -251,6 +264,7 @@ public class TransformerElement extends TransparentNodeElement {
     public byte networkUnserialize(DataInputStream stream) {
         switch (super.networkUnserialize(stream)) {
             case toogleIsIsolator:
+                if (transformerDescriptor.variable) break;
                 disconnect();
                 isIsolator = !isIsolator;
                 applyIsolation();
@@ -301,13 +315,13 @@ public class TransformerElement extends TransparentNodeElement {
     @Override
     public void readFromNBT(NBTTagCompound nbt) {
         super.readFromNBT(nbt);
-        isIsolator = nbt.getBoolean("isIsolated");
+        isIsolator = transformerDescriptor.variable || nbt.getBoolean("isIsolated");
     }
 
     @Override
     public Map<String, String> getWaila() {
         Map<String, String> info = new HashMap<String, String>();
-        info.put(I18N.tr("Ratio"), Utils.plotValue(transformer.getRatio()));
+        info.put(I18N.tr("Ratio"), Utils.plotValue(ratio()));
         info.put(I18N.tr("Isolated"), isIsolator ? I18N.tr("Yes") : I18N.tr("No"));
         if (Config.wailaEasyMode) {
             FerromagneticCoreDescriptor core =

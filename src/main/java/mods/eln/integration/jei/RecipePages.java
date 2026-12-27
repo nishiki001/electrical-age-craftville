@@ -22,6 +22,7 @@ public class RecipePages implements IModPlugin {
         machines.put("Compressor", Descriptors.compressorRecipes);
         machines.put("Plate Machine", Descriptors.plateMachineRecipes);
         machines.put("Magnetizer", Descriptors.magnetizerRecipes);
+        machines.put("Arc Furnace", Descriptors.arcFurnaceRecipes);
         return machines;
     }
 

@@ -17,7 +17,7 @@ public final class Recipes {
 
     static void init() {
         RecipesList macerator = Descriptors.maceratorRecipes, compressor = Descriptors.compressorRecipes;
-        RecipesList plates = Descriptors.plateMachineRecipes, magnetizer = Descriptors.magnetizerRecipes;
+        RecipesList plates = Descriptors.plateMachineRecipes, magnetizer = Descriptors.magnetizerRecipes, arc = Descriptors.arcFurnaceRecipes;
 
         macerator.addRecipe(new Recipe(new ItemStack(ModBlock.getTungstenOreBlock()), item("Tungsten Dust", 2), 8000));
         macerator.addRecipe(new Recipe(new ItemStack(ModBlock.getCinnabarOreBlock()), item("Cinnabar Dust", 2), 8000));
@@ -26,6 +26,15 @@ public final class Recipes {
 
         compressor.addRecipe(new Recipe(new ItemStack(Items.COAL, 4), item("Coal Plate"), 4000));
         compressor.addRecipe(new Recipe(new ItemStack(Blocks.SAND), item("Dielectric"), 2000));
+
+        compressor.addRecipe(new Recipe(item("Coal Plate"), item("Graphite Rod"), 20000));
+        compressor.addRecipe(new Recipe(item("4x Graphite Rods"), item("Synthetic Diamond"), 200000));
+
+        // One more than the macerator gets out of the ores.
+        arc.addRecipe(new Recipe(new ItemStack(ModBlock.getTungstenOreBlock()), item("Tungsten Ingot", 3), 60000));
+        arc.addRecipe(new Recipe(new ItemStack(ModBlock.getCinnabarOreBlock()), item("Mercury", 3), 60000));
+        arc.addRecipe(new Recipe(item("Alloy Dust"), item("Alloy Ingot"), 5000));
+        arc.addRecipe(new Recipe(new ItemStack(Blocks.SAND, 2), item("Silicon Ingot", 3), 60000));
 
         plates.addRecipe(new Recipe(item("Silicon Ingot", 4), item("Silicon Plate"), 10000));
         plates.addRecipe(new Recipe(item("Alloy Ingot"), item("Alloy Plate"), 10000));

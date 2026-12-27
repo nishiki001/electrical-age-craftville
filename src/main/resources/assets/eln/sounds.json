@@ -259,5 +259,59 @@
                 "stream": false
             }
         ]
+    },
+    "clutch": {
+        "category": "block",
+        "sounds": [
+            {
+                "name": "eln:clutch",
+                "stream": false
+            }
+        ]
+    },
+    "click": {
+        "category": "block",
+        "sounds": [
+            {
+                "name": "eln:click",
+                "stream": false
+            }
+        ]
+    },
+    "shaft_motor": {
+        "category": "block",
+        "sounds": [
+            {
+                "name": "eln:shaft_motor",
+                "stream": false
+            }
+        ]
+    },
+    "radialengine": {
+        "category": "block",
+        "sounds": [
+            {
+                "name": "eln:radialengine",
+                "stream": false
+            }
+        ]
+    },
+    "arcfurnace_loop": {
+        "category": "block",
+        "sounds": [
+            {
+                "name": "eln:arcfurnace_loop",
+                "stream": false
+            }
+        ]
+    },
+    "arc": {
+        "category": "block",
+        "sounds": [
+            {
+                "name": "eln:arc",
+                "stream": false
+            }
+        ]
     }
 }

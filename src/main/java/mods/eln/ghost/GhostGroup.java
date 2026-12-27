@@ -51,6 +51,10 @@ public class GhostGroup {
         elementList.add(new GhostGroupElement(x, y, z, block, meta));
     }
 
+    public void removeRectangle(int x1, int x2, int y1, int y2, int z1, int z2) {
+        elementList.removeIf(e -> e.x >= x1 && e.x <= x2 && e.y >= y1 && e.y <= y2 && e.z >= z1 && e.z <= z2);
+    }
+
     public void removeElement(int x, int y, int z) {
         java.util.Iterator<GhostGroupElement> i = elementList.iterator();
         GhostGroupElement g;

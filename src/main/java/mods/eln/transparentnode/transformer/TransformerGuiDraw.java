@@ -23,6 +23,7 @@ public class TransformerGuiDraw extends GuiContainerEln {
         super.initGui();
 
         isIsolator = newGuiButton(176 / 2 - 36, 8 + 3 + 60, 72, "");
+        isIsolator.visible = !render.variable();
         isIsolator.setComment(0, "Can be used to improve");
         isIsolator.setComment(1, "simulation performance.");
         isIsolator.setComment(2, "When isolated is selected");

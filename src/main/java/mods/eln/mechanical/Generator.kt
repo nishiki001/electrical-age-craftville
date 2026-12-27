@@ -180,7 +180,7 @@ class GeneratorElement(node: TransparentNode, desc_: TransparentNodeDescriptor) 
         desc.thermalLoadInitializer.applyTo(thermalLoadWatchDog)
         thermal.setAsSlow()
         thermalLoadList.add(thermal)
-        thermalLoadWatchDog.set(thermal).set(WorldExplosion(this).machineExplosion())
+        thermalLoadWatchDog.set(thermal).set(WorldExplosion(coordinate()).machineExplosion())
 
         heater = ElectricalLoadHeatThermalLoad(inputLoad, thermal)
         thermalFastProcessList.add(heater)
@@ -267,7 +267,7 @@ class GeneratorElement(node: TransparentNode, desc_: TransparentNodeDescriptor) 
         return 0
     }
 
-    override fun multiMeterString(side: Direction?) =
+    override fun multiMeterString(side: Direction) =
         Utils.plotER(shaft.energy, shaft.rads) + Utils.plotUIP(electricalPowerSource.getU(), electricalPowerSource.getI())
 
     override fun thermoMeterString(side: Direction?) = Utils.plotCelsius("T", thermal.getT())

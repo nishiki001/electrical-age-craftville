@@ -1,0 +1,13 @@
+{
+  "name": "Signal cable",
+  "icon": "eln:sixnode:2048",
+  "category": "signals",
+  "sortnum": 0,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Carries a thought, not power: 0 V is nothing, 5 V is everything, and all between counts. Sensors, chips, switches and controls speak it. It does not join a power cable: a relay or a probe stands between the two."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Wireless signals",
+  "icon": "eln:sixnode:5888",
+  "category": "signals",
+  "sortnum": 8,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "A transmitter sends a signal under a name, every receiver with that name gets it, and repeaters carry it further. Walls weaken it.$(br2)Antennas send power itself: transmitter and receiver face each other, with nothing between them. What the receiver takes is set by a signal."
+    }
+  ]
+}

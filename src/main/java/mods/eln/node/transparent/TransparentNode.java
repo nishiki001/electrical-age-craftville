@@ -22,6 +22,8 @@ import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
+import net.minecraft.util.math.BlockPos;
+import javax.annotation.Nullable;
 
 public class TransparentNode extends Node {
 
@@ -98,6 +100,11 @@ public class TransparentNode extends Node {
 
     public IFluidHandler getFluidHandler() {
         return element.getFluidHandler();
+    }
+
+    @Nullable
+    public IFluidHandler getFluidHandler(BlockPos at) {
+        return element.getFluidHandler(at);
     }
 
     @Override

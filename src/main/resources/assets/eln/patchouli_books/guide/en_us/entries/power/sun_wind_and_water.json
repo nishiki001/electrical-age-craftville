@@ -1,0 +1,17 @@
+{
+  "name": "Sun, wind and water",
+  "icon": "eln:transparentnode:3136",
+  "category": "power",
+  "sortnum": 10,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Solar panels want the open sky. The fixed ones have a plus on one side and a minus on the other: if you read less than 0 V, that is the minus, and a Ground Cable belongs there. The rotating ones follow the sun with a Solar Tracker inside."
+    },
+    {
+      "type": "text",
+      "text": "The wind turbine wants height and free air around it, and the Anemometer tells you how much wind there is. The water turbine stands where water flows past."
+    }
+  ]
+}

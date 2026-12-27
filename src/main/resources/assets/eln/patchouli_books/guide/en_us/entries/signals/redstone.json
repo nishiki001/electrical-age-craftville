@@ -1,0 +1,13 @@
+{
+  "name": "Redstone",
+  "icon": "eln:sixnode:6912",
+  "category": "signals",
+  "sortnum": 9,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Redstone strength 0 to 15 becomes 0 to 5 V, and back."
+    }
+  ]
+}

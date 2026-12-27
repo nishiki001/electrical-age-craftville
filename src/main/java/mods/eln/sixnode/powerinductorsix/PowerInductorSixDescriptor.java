@@ -1,5 +1,7 @@
 package mods.eln.sixnode.powerinductorsix;
 
+import static mods.eln.i18n.I18N.tr;
+import java.util.List;
 import mods.eln.Eln;
 import mods.eln.init.Cable;
 import mods.eln.item.FerromagneticCoreDescriptor;
@@ -101,5 +103,13 @@ public class PowerInductorSixDescriptor extends SixNodeDescriptor {
     @Override
     public LRDU getFrontFromPlace(Direction side, EntityPlayer player) {
         return super.getFrontFromPlace(side, player).left();
+    }
+
+    @Override
+    public void addInformation(ItemStack itemStack, EntityPlayer entityPlayer, List list, boolean par4) {
+        super.addInformation(itemStack, entityPlayer, list, par4);
+        list.add(tr("Lets nothing through while it is empty. Click it:"));
+        list.add(tr("it needs Copper Cable and a Ferromagnetic Core."));
+        list.add(tr("More cable makes it larger. Cables go to its left and right."));
     }
 }

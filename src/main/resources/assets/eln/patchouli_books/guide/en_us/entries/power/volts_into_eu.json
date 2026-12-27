@@ -1,0 +1,13 @@
+{
+  "name": "Volts into EU",
+  "icon": "eln:transparentnode:128",
+  "category": "power",
+  "sortnum": 13,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Volts in at the front, IndustrialCraft's EU out at the back. One EU is three joules. It only goes this way. The window sets how much it takes."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Buck Converter",
+  "icon": "eln:sixnode:6176",
+  "category": "converters",
+  "sortnum": 1,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Makes fewer volts, and wastes little.$(br2)The relay stands in the line and is closed half of the time. The coil and the capacitor even that out to half the voltage. While the relay is open, the diode lets the coil draw its current from the ground."
+    },
+    {
+      "type": "eln:circuit",
+      "circuit": "buck",
+      "title": "50 V to 28 V"
+    }
+  ]
+}

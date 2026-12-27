@@ -122,6 +122,33 @@ public class GhostGroup {
         }
     }
 
+    /** Whether a machine that faces this way has one of these blocks so far from its middle. Pipes ask often, so this makes no copy. */
+    public boolean holds(Direction front, int x, int y, int z) {
+        for (GhostGroupElement element : elementList) {
+            boolean there;
+            switch (front) {
+                case XN:
+                    there = x == element.x && z == element.z;
+                    break;
+                case XP:
+                    there = x == -element.x && z == -element.z;
+                    break;
+                case ZN:
+                    there = x == -element.z && z == element.x;
+                    break;
+                case ZP:
+                    there = x == element.z && z == -element.x;
+                    break;
+                default:
+                    there = false;
+            }
+            if (there && y == element.y) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public GhostGroup newRotate(Direction dir) {
         GhostGroup other = new GhostGroup();
         other.setUuid(uuid);

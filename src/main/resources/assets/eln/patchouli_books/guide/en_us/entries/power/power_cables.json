@@ -1,0 +1,17 @@
+{
+  "name": "Power cables",
+  "icon": "eln:sixnode:2052",
+  "category": "power",
+  "sortnum": 1,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Lie on floors, walls and ceilings, and join by themselves. Each has a voltage it bears and a current it bears. Too much voltage and it blows up at once; too much current and it gets hot, and melts after a while."
+    },
+    {
+      "type": "text",
+      "text": "Power is volts times amperes, so ten times the voltage carries ten times the power through the same wire and loses far less. That is what DC-DC converters are for.$(br2)A brush colours a cable. Cables of different colours do not join."
+    }
+  ]
+}

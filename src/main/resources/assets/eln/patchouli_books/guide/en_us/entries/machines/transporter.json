@@ -1,0 +1,13 @@
+{
+  "name": "Transporter",
+  "icon": "eln:transparentnode:4160",
+  "category": "machines",
+  "sortnum": 6,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Two of these, each with a name and a great deal of power, send what stands in one into the other."
+    }
+  ]
+}

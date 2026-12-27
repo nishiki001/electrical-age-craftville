@@ -1,0 +1,17 @@
+{
+  "name": "Machines",
+  "icon": "eln:transparentnode:2112",
+  "category": "machines",
+  "sortnum": 0,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Cable to the left or right side, items in from above and out below. The 200 V kinds are several times faster. Click the window's arrow in the recipe viewer to see everything they make."
+    },
+    {
+      "type": "text",
+      "text": "An electrical furnace needs a Heating Corp inside, one for the voltage you give it: the 200V Tungsten one is for the blue cable. A Machine Booster makes the others quicker and hungrier."
+    }
+  ]
+}

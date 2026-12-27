@@ -1,0 +1,13 @@
+{
+  "name": "Signal Processor",
+  "icon": "eln:sixnode:6989",
+  "category": "signals",
+  "sortnum": 11,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Type a formula. A, B and C are the three inputs, the output is what comes of it: A*0.5+B, if(A>B,1,0), and so on. It eats redstone, more for longer formulas."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Capacitor",
+  "icon": "eln:sixnode:6176",
+  "category": "the_parts",
+  "sortnum": 1,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "It fills with charge and gives it back, so it smooths a voltage. Place it between the line and the ground.$(br2)Empty it is 0 F and does nothing. It needs redstone, which makes it larger, and Dielectric, which lets it bear more volts but makes it smaller."
+    },
+    {
+      "type": "eln:circuit",
+      "circuit": "capacitor",
+      "title": "Filling Up"
+    }
+  ]
+}

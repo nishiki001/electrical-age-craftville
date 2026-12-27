@@ -20,10 +20,13 @@ is the only condition.
 - Everything can be crafted again: 310 recipes, most of them those of the 1.7.10 mod, and the four machines have their own.
 - The converters feed IC2 (Classic) cables again.
 - It runs on dedicated servers.
-- The guide is in the game: look up any part in JEI or HEI and open its information page. The same texts are in [GUIDE.md](GUIDE.md).
+- The guide is in the game. With Patchouli there is a book, made of a book and a copper cable: it starts with volts and amperes, and
+  twelve circuits run on its pages, from a lamp to an inverter, with moving current, live curves and switches to click. Without it, look up
+  any part in JEI or HEI and open its information page. The same texts are in [GUIDE.md](GUIDE.md).
 - What the port had left behind in 1.7.10 is here again: shaft and radial motors, clutches, crank and fixed shafts, the rolling shaft
   machine, large turbines, generator and flywheel, the arc furnace, floodlights, festive and wall lamps, the heat exchanger, the variable
   DC-DC converter, the grid switch, digital displays, nixie tubes, humidity and temperature sensors, halogen bulbs and the turbo drill.
+- Fuel generators know their load when there is a diode in it, and only a line that pulls them down for a whole second stops them.
 - Fuel generators can be filled and started again, power sockets give power, farming lamps make plants grow, and lamps with a range throw their light.
 - Parts that were missing are back: the medium and high power antennas, daylight sensor, fire buzzer, scanner, LED meter, wrench,
   machine blocks and more.
@@ -32,7 +35,7 @@ is the only condition.
 - Every item has a picture. The test mod looks for missing ones.
 - Ores can be placed in any world and rock: see `tungstenVeins` and `cinnabarVeins` in the configuration.
 - Copper, lead, iron, gold and coal materials, copper tools and rubber are gone, because other mods have them. Recipes use the ore dictionary.
-- Machines with a tank take pipes at every block of a large body, and a bucket or can by hand.
+- Machines with a tank take pipes at every block of a large body, and a bucket or can by hand. The radial motor has an inlet, the red box.
 - Large machines no longer overwrite the blocks around them. They say so when there is no room.
 - Diodes, switches and capacitors work well enough to build boost and buck converters of your own. The guide has the parts and values, and the test mod runs both.
 - The data logger prints again, the resistors have their old values, and the crank shaft has a crank.
@@ -40,6 +43,9 @@ is the only condition.
 - JEI and HEI show what the machines make.
 
 ## Building and testing
+
+`tools/book.py` writes the guide book and GUIDE.md. The lessons are in it, the circuits are in `circuits.json`, and the pages about parts
+in `guide.json`. The test mod builds every circuit of the book and compares it with what the book shows.
 
 `./gradlew build` makes the mod. `./gradlew reobfGametestJar` makes a test mod: put both on a server and start it. It builds and uses
 every part, writes the results to the log and stops. Start the server with `-Deln.test=build` and then, on the same world, with `-Deln.test=reload` to see that everything survives a restart.

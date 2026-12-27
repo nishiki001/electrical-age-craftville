@@ -1,0 +1,29 @@
+{
+  "name": "Resistors and coils",
+  "icon": "eln:sixnode:6178",
+  "category": "signals",
+  "sortnum": 1,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "The bare parts of electronics. Resistors turn current into heat, a rheostat's value follows a signal, a thermistor's the temperature. Capacitors smooth a voltage, coils smooth a current, and diodes let it through one way. Empty, a coil lets nothing through and a capacitor does nothing."
+    },
+    {
+      "type": "text",
+      "text": "What you put in the window sets the value: coal dust in a resistor, redstone and dielectric in a capacitor, copper cable and a core in a coil."
+    },
+    {
+      "type": "text",
+      "text": "You can build your own converters. The world counts in steps of a twentieth of a second, so they switch a few times a second instead of thousands, and want large coils and capacitors."
+    },
+    {
+      "type": "text",
+      "text": "Boost, 50 V in and about 100 V out: source, Power Inductor (13 cables, Optimal Core: 10 H), then a cable. From that cable a Medium Voltage Relay leads to the ground, and a 10A Diode leads on to the output. At the output a Power Capacitor (7 redstone, 4 dielectric) to the ground, and what you want to feed. An Oscillator Chip with 4 V at its input drives the relay."
+    },
+    {
+      "type": "text",
+      "text": "Buck, about 25 V out: the relay stands between source and cable, the diode leads from the ground to the cable, and the inductor from the cable to the output.$(br2)The voltage follows how long the relay is closed. Never switch a boost converter without a load: its voltage climbs until something bursts."
+    }
+  ]
+}

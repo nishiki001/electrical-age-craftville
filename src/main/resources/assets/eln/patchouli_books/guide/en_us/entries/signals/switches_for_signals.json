@@ -1,0 +1,13 @@
+{
+  "name": "Switches for signals",
+  "icon": "eln:sixnode:6080",
+  "category": "signals",
+  "sortnum": 7,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "A trimmer gives any signal between 0 and 5 V, a switch gives one or the other, a button gives it for a moment. The wireless ones send it on a channel."
+    }
+  ]
+}

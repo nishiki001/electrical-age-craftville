@@ -1,0 +1,13 @@
+{
+  "name": "Rolling Shaft Machine",
+  "icon": "eln:transparentnode:535",
+  "category": "motion",
+  "sortnum": 5,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "A plate machine without a cable: it takes its work out of the shaft. The faster and heavier the line, the quicker the plates."
+    }
+  ]
+}

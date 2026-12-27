@@ -1,0 +1,30 @@
+{
+  "name": "Measuring",
+  "icon": "eln:shared_item:896",
+  "category": "first_steps",
+  "sortnum": 2,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Click a cable with the MultiMeter to read volts and amperes at that moment.$(br2)To see a curve you need three things: a Voltage Probe, Signal Cable, and a Data Logger."
+    },
+    {
+      "type": "eln:circuit",
+      "circuit": "probe",
+      "title": "Probe and Logger"
+    },
+    {
+      "type": "text",
+      "text": "1. The back of the probe goes to the cable.$(br2)2. Click the probe. Put the same kind of cable in its slot, or it will not join.$(br2)3. Set the \"voltage for 100% output\". With 100, a line of 50 V gives a signal of 2.5 V, half of 5."
+    },
+    {
+      "type": "text",
+      "text": "4. Signal Cable leads from the front of the probe to the back of the logger, the side away from its screen.$(br2)5. Click the logger, open its settings, choose volts, and give it the same highest value, 100. Now it shows real volts.$(br2)Paper in its slot lets you print the curve."
+    },
+    {
+      "type": "text",
+      "text": "The Electrical Probe is another one. It goes INTO the line: the cable passes from its left to its right, and the signal leaves at the front. It can also read amperes and watts."
+    }
+  ]
+}

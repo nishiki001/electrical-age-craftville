@@ -1,0 +1,13 @@
+{
+  "name": "Logic chips",
+  "icon": "eln:sixnode:6986",
+  "category": "signals",
+  "sortnum": 10,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "A signal above 2.5 V counts as yes. Inputs come from the sides, the answer leaves at the front. PAL is a table you fill in yourself; flip flops remember; the oscillator beats, faster with more volts at its back, which a Signal Trimmer gives; the timer holds a signal for a time you set. "
+    }
+  ]
+}

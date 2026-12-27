@@ -1,0 +1,13 @@
+{
+  "name": "Ground and Hub",
+  "icon": "eln:sixnode:128",
+  "category": "power",
+  "sortnum": 3,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "The ground cable holds a wire at 0 V. Voltage is always counted from there. Most machines are grounded by themselves; batteries in a row need it at the negative end. The hub lets cables cross in one block without touching."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Tools in the hand",
+  "icon": "eln:shared_item_stack_one:7840",
+  "category": "machines",
+  "sortnum": 3,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Fill them in a battery charger. The flashlights have a narrow and a wide beam. The X-ray scanner shows ores through stone."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Heat furnaces and turbines",
+  "icon": "eln:transparentnode:192",
+  "category": "power",
+  "sortnum": 7,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "The furnace makes heat, the turbine turns a difference of temperature into power. Hot side to the furnace, the other side to a Thermal Dissipator."
+    },
+    {
+      "type": "text",
+      "text": "The stone furnace needs a Combustion Chamber; more of them give more heat. A regulator in it holds a temperature. The fuel furnace burns heavy fuels and needs a fuel burner.$(br2)The turbine works best near the temperature and voltage in its tooltip. Too hot, and it blows up."
+    }
+  ]
+}

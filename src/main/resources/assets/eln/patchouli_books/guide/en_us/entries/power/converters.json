@@ -1,0 +1,17 @@
+{
+  "name": "Converters",
+  "icon": "eln:transparentnode:128",
+  "category": "power",
+  "sortnum": 12,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Turns one voltage into another. Put cable into both windings and a core between them: the voltages stand to each other as the numbers of cables. A better core wastes less."
+    },
+    {
+      "type": "text",
+      "text": "The variable one shifts that with a signal at the front: 2.5 V leaves it as wound, 5 V makes four times as much of it, 0 V a quarter."
+    }
+  ]
+}

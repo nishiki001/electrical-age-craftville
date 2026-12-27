@@ -1,0 +1,13 @@
+{
+  "name": "Egg Incubator",
+  "icon": "eln:transparentnode:2624",
+  "category": "machines",
+  "sortnum": 4,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Eggs in, chickens out. Every egg."
+    }
+  ]
+}

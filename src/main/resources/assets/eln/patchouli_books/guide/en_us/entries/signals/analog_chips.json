@@ -1,0 +1,17 @@
+{
+  "name": "Analog chips",
+  "icon": "eln:sixnode:7936",
+  "category": "signals",
+  "sortnum": 12,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "They work with every voltage between 0 and 5, not just yes and no. The PID regulator is the one to know: give it the value you have and the value you want, and it moves a valve, a burner or a motor until the two agree. Raise Kp until it reacts, add Ki until it arrives, and Kd if it swings."
+    },
+    {
+      "type": "text",
+      "text": "The op-amp compares, the summing unit adds, the low-pass filter calms, sample and hold remembers."
+    }
+  ]
+}

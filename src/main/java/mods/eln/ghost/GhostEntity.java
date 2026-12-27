@@ -25,7 +25,7 @@ import javax.annotation.Nullable;
  */
 public class GhostEntity extends TileEntity implements FluidProxy {
 
-    /** What the server told the client: whether there are tanks, and which machine this is a part of. */
+    /** What the server told the client: whether pipes reach a tank here, and which machine this is a part of. */
     private boolean fluid;
     private int part;
 
@@ -35,7 +35,7 @@ public class GhostEntity extends TileEntity implements FluidProxy {
             return fluid ? EmptyFluidHandler.INSTANCE : null;
         }
         TransparentNode node = node();
-        return node == null ? null : node.getFluidHandler();
+        return node == null ? null : node.getFluidHandler(pos);
     }
 
     @Nullable
@@ -73,7 +73,7 @@ public class GhostEntity extends TileEntity implements FluidProxy {
     public NBTTagCompound getUpdateTag() {
         NBTTagCompound tag = super.getUpdateTag();
         TransparentNode node = node();
-        tag.setBoolean("fluid", node != null && node.getFluidHandler() != null);
+        tag.setBoolean("fluid", node != null && node.getFluidHandler(pos) != null);
         tag.setShort("part", (short) (node == null ? 0 : node.elementId));
         return tag;
     }

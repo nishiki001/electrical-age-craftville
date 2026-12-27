@@ -1,0 +1,17 @@
+{
+  "name": "Lamps",
+  "icon": "eln:sixnode:4102",
+  "category": "light",
+  "sortnum": 0,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "A socket needs a bulb of the right voltage, and cable in the second slot. Then either a line to it, or a name in its window: a Lamp Supply lights every lamp nearby that carries the same name, without wires."
+    },
+    {
+      "type": "text",
+      "text": "Incandescent bulbs are cheap, economic ones save, LEDs last. Emergency lamps have a battery and light up when the power fails. Sockets with a range throw their light forward."
+    }
+  ]
+}

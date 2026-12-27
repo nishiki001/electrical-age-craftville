@@ -1,0 +1,13 @@
+{
+  "name": "Tutorial Sign",
+  "icon": "eln:sixnode:7496",
+  "category": "light",
+  "sortnum": 5,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Shows its text on the screen of whoever comes near. For map makers."
+    }
+  ]
+}

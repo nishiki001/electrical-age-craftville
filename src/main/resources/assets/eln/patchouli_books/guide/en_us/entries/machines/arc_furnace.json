@@ -1,0 +1,17 @@
+{
+  "name": "Arc Furnace",
+  "icon": "eln:transparentnode:2176",
+  "category": "machines",
+  "sortnum": 1,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "800 V and 10 kW through a lightning between graphite rods. It gets three ingots out of tungsten ore, where a macerator gets two and any furnace or kiln one, three mercury out of cinnabar, and more silicon out of sand."
+    },
+    {
+      "type": "text",
+      "text": "Graphite comes out of the compressor, from coal plates. Four rods pressed again make a diamond."
+    }
+  ]
+}

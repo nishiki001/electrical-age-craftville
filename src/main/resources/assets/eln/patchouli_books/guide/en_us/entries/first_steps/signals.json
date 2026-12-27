@@ -1,0 +1,17 @@
+{
+  "name": "Signals",
+  "icon": "eln:sixnode:6080",
+  "category": "first_steps",
+  "sortnum": 3,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Signal Cable carries 0 to 5 V. It is a message, not power: 0 is no, 5 is yes, 2.5 is half.$(br2)Signal and power cables do not join. A probe turns power into a signal. A relay lets a signal switch power."
+    },
+    {
+      "type": "text",
+      "text": "In survival, a signal of your choice comes from the Signal Trimmer: click it to set it. The Signal Source is only for creative mode."
+    }
+  ]
+}

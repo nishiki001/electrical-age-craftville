@@ -1,0 +1,17 @@
+{
+  "name": "Thermal Heat Exchanger",
+  "icon": "eln:transparentnode:194",
+  "category": "power",
+  "sortnum": 9,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Turns heat into steam and lava into heat. Thermal cable at the back, pipes anywhere else."
+    },
+    {
+      "type": "text",
+      "text": "With water in it and a heat furnace behind it, it makes steam for a steam turbine. With lava in it, it is the source of heat itself, up to 600 °C, and nothing is left of the lava. A signal at the front slows it down; without a cable there it runs at full pace."
+    }
+  ]
+}

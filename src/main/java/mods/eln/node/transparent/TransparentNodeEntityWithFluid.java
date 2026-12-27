@@ -16,7 +16,7 @@ public class TransparentNodeEntityWithFluid extends TransparentNodeEntity implem
     @Override
     public IFluidHandler tanks() {
         Node node = world.isRemote ? null : getNode();
-        IFluidHandler tanks = node instanceof TransparentNode ? ((TransparentNode) node).getFluidHandler() : null;
+        IFluidHandler tanks = node instanceof TransparentNode ? ((TransparentNode) node).getFluidHandler(pos) : null;
         return tanks == null ? EmptyFluidHandler.INSTANCE : tanks;
     }
 

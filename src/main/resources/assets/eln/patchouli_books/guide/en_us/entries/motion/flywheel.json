@@ -1,0 +1,13 @@
+{
+  "name": "Flywheel",
+  "icon": "eln:transparentnode:528",
+  "category": "motion",
+  "sortnum": 2,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Heavy iron on the shaft. It takes up speed slowly and gives it back slowly, so a turbine runs evenly and a short gap in the steam goes unnoticed."
+    }
+  ]
+}

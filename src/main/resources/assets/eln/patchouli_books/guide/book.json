@@ -1,0 +1,10 @@
+{
+  "name": "Electrical Age Guide",
+  "landing_text": "How electricity works here, with circuits that run on the page.$(br2)Start with $(l)First Steps$().",
+  "subtitle": "Craftville Edition",
+  "version": 1,
+  "creative_tab": "eln",
+  "show_progress": false,
+  "book_texture": "patchouli:textures/gui/book_gray.png",
+  "model": "patchouli:book_gray"
+}

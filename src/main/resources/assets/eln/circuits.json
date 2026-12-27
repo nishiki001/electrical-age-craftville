@@ -1,0 +1,157 @@
+{
+  "first": {
+    "map": ["G=S=L"],
+    "parts": {
+      "G": {"part": "50V Fuel Generator"},
+      "S": {"part": "Low Voltage Switch"},
+      "L": {"part": "Simple Lamp Socket", "holds": {"50V Incandescent Light Bulb": 1, "Low Voltage Cable": 1}}
+    },
+    "graph": [{"at": [4, 0], "name": "lamp", "color": "FFD75E"}],
+    "top": 60,
+    "hint": "Click the switch."
+  },
+  "divider": {
+    "map": ["G=R=RE"],
+    "parts": {"G": {"part": "50V Fuel Generator"}, "R": {"part": "Resistor", "holds": {"ore:dustCoal": 48}}, "E": {"part": "Ground Cable"}},
+    "graph": [{"at": [1, 0], "name": "line", "color": "FFD75E"}, {"at": [3, 0], "name": "middle", "color": "6FC3FF"}],
+    "top": 60
+  },
+  "floating": {
+    "map": ["=G====", "=...R.", "======", "S.....", "E....."],
+    "parts": {
+      "G": {"part": "50V Fuel Generator"},
+      "R": {"part": "Resistor", "to": "SOUTH", "holds": {"ore:dustCoal": 36}},
+      "S": {"part": "Low Voltage Switch", "to": "SOUTH"},
+      "E": {"part": "Ground Cable"}
+    },
+    "graph": [{"at": [4, 0], "name": "above", "color": "FFD75E"}, {"at": [4, 2], "name": "below", "color": "6FC3FF"}],
+    "top": 60,
+    "hint": "Click the switch, then the generator to start it again."
+  },
+  "grounded": {
+    "map": [".G====", "....R.", "....E."],
+    "parts": {
+      "G": {"part": "50V Fuel Generator"},
+      "R": {"part": "Resistor", "to": "SOUTH", "holds": {"ore:dustCoal": 36}},
+      "E": {"part": "Ground Cable"}
+    },
+    "graph": [{"at": [4, 0], "name": "above", "color": "FFD75E"}, {"at": [4, 2], "name": "below", "color": "6FC3FF"}],
+    "top": 60
+  },
+  "capacitor": {
+    "map": ["G=SR=", "....C", "....E"],
+    "parts": {
+      "G": {"part": "50V Fuel Generator"},
+      "S": {"part": "Low Voltage Switch"},
+      "R": {"part": "Resistor", "holds": {"ore:dustCoal": 48}},
+      "C": {"part": "Power Capacitor", "to": "SOUTH", "holds": {"minecraft:redstone": 6, "Dielectric": 4}},
+      "E": {"part": "Ground Cable"}
+    },
+    "graph": [{"at": [4, 0], "name": "capacitor", "color": "FFD75E"}],
+    "top": 60,
+    "hint": "Click the switch."
+  },
+  "diode": {
+    "map": ["==D=RE", "G.....", "==B=RE"],
+    "parts": {
+      "G": {"part": "50V Fuel Generator", "to": "NORTH"},
+      "D": {"part": "10A Diode", "to": "EAST"},
+      "B": {"part": "10A Diode", "to": "WEST"},
+      "R": {"part": "Resistor", "to": "EAST", "holds": {"ore:dustCoal": 36}},
+      "E": {"part": "Ground Cable"}
+    },
+    "graph": [{"at": [3, 0], "name": "with it", "color": "FFD75E"}, {"at": [3, 2], "name": "against", "color": "6FC3FF"}],
+    "top": 60
+  },
+  "probe": {
+    "map": ["G=S=L", ".V...", ".-...", ".D..."],
+    "parts": {
+      "G": {"part": "50V Fuel Generator"},
+      "S": {"part": "Low Voltage Switch"},
+      "L": {"part": "Simple Lamp Socket", "holds": {"50V Incandescent Light Bulb": 1, "Low Voltage Cable": 1}},
+      "V": {"part": "Voltage Probe", "to": "SOUTH", "volts": 100, "holds": {"Low Voltage Cable": 1}},
+      "D": {"part": "Data Logger", "to": "SOUTH"}
+    },
+    "graph": [{"at": [1, 0], "name": "cable", "color": "FFD75E"}, {"at": [1, 2], "name": "signal", "color": "6FC3FF"}],
+    "top": 60
+  },
+  "coil": {
+    "map": ["GSL=RE"],
+    "parts": {
+      "G": {"part": "50V Fuel Generator"},
+      "S": {"part": "Low Voltage Switch"},
+      "L": {"part": "Power Inductor", "holds": {"Copper Cable": 13, "Optimal Ferromagnetic Core": 1}},
+      "R": {"part": "Resistor", "holds": {"ore:dustCoal": 36}},
+      "E": {"part": "Ground Cable"}
+    },
+    "graph": [{"at": [3, 0], "name": "resistor", "color": "FFD75E"}],
+    "top": 60,
+    "hint": "Click the switch."
+  },
+  "boost": {
+    "cable": "Medium Voltage Cable",
+    "map": ["GL==D===", "TOK..C.R", "..E..E.E"],
+    "parts": {
+      "G": {"part": "50V Fuel Generator"},
+      "L": {"part": "Power Inductor", "holds": {"Copper Cable": 13, "Optimal Ferromagnetic Core": 1}},
+      "D": {"part": "10A Diode"},
+      "K": {"part": "Medium Voltage Relay", "to": "SOUTH", "gate": "WEST"},
+      "O": {"part": "Oscillator Chip", "to": "EAST"},
+      "T": {"part": "Signal Trimmer", "volts": 4},
+      "C": {"part": "Power Capacitor", "to": "SOUTH", "holds": {"minecraft:redstone": 7, "Dielectric": 4}},
+      "R": {"part": "Resistor", "to": "SOUTH", "holds": {"ore:dustCoal": 48}},
+      "E": {"part": "Ground Cable"}
+    },
+    "graph": [{"at": [2, 0], "name": "relay", "color": "5E8A6B"}, {"at": [7, 0], "name": "out", "color": "FFD75E"}],
+    "top": 160,
+    "hint": "Click the trimmer to change the beat."
+  },
+  "buck": {
+    "cable": "Medium Voltage Cable",
+    "map": ["..E....", "..D....", "GK=L===", ".O..C.R", ".T..E.E"],
+    "parts": {
+      "G": {"part": "50V Fuel Generator"},
+      "K": {"part": "Medium Voltage Relay", "to": "EAST", "gate": "SOUTH"},
+      "D": {"part": "10A Diode", "to": "SOUTH"},
+      "L": {"part": "Power Inductor", "holds": {"Copper Cable": 13, "Optimal Ferromagnetic Core": 1}},
+      "C": {"part": "Power Capacitor", "to": "SOUTH", "holds": {"minecraft:redstone": 7, "Dielectric": 4}},
+      "R": {"part": "Resistor", "to": "SOUTH", "holds": {"ore:dustCoal": 48}},
+      "E": {"part": "Ground Cable"},
+      "O": {"part": "Oscillator Chip", "to": "NORTH"},
+      "T": {"part": "Signal Trimmer", "to": "NORTH", "volts": 4}
+    },
+    "graph": [{"at": [2, 2], "name": "relay", "color": "5E8A6B"}, {"at": [6, 2], "name": "out", "color": "FFD75E"}],
+    "top": 60,
+    "hint": "Click the trimmer to change the beat."
+  },
+  "inverter": {
+    "cable": "Medium Voltage Cable",
+    "map": ["-------", "-==G==-", "-A...B-", "-==R==-", "-C...D-", "OE...E.", "T......"],
+    "parts": {
+      "G": {"part": "50V Fuel Generator"},
+      "A": {"part": "Medium Voltage Relay", "to": "SOUTH", "gate": "WEST", "closed": false},
+      "B": {"part": "Medium Voltage Relay", "to": "SOUTH", "gate": "EAST", "closed": true},
+      "C": {"part": "Medium Voltage Relay", "to": "SOUTH", "gate": "WEST", "closed": true},
+      "D": {"part": "Medium Voltage Relay", "to": "SOUTH", "gate": "EAST", "closed": false},
+      "R": {"part": "Resistor", "to": "EAST", "holds": {"ore:dustCoal": 48}},
+      "E": {"part": "Ground Cable"},
+      "O": {"part": "Oscillator Chip", "to": "NORTH"},
+      "T": {"part": "Signal Trimmer", "to": "NORTH", "volts": 3}
+    },
+    "graph": [{"at": [1, 3], "name": "left", "color": "FFD75E"}, {"at": [5, 3], "name": "right", "color": "6FC3FF"}],
+    "top": 60
+  },
+  "rectifier": {
+    "cable": "Medium Voltage Cable",
+    "map": ["=======", "D.D.=.=", "=X=.C.R", "D.D.=.=", "=======", "..E...."],
+    "parts": {
+      "X": {"part": "Alternating", "volts": 50},
+      "D": {"part": "10A Diode", "to": "NORTH"},
+      "C": {"part": "Power Capacitor", "to": "SOUTH", "holds": {"minecraft:redstone": 7, "Dielectric": 4}},
+      "R": {"part": "Resistor", "to": "SOUTH", "holds": {"ore:dustCoal": 48}},
+      "E": {"part": "Ground Cable"}
+    },
+    "graph": [{"at": [0, 2], "name": "in", "color": "6FC3FF"}, {"at": [6, 0], "name": "out", "color": "FFD75E"}],
+    "top": 60
+  }
+}

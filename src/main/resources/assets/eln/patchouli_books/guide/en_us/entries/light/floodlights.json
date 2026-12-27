@@ -1,0 +1,13 @@
+{
+  "name": "Floodlights",
+  "icon": "eln:transparentnode:4352",
+  "category": "light",
+  "sortnum": 2,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Two halogen or LED bulbs, and a beam that lights a whole yard. Cable at the back. Click it with a wrench to turn it, or set it in its window. The motorized one follows signals: from the sides it turns and tilts, from the front the beam opens."
+    }
+  ]
+}

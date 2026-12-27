@@ -1,0 +1,17 @@
+{
+  "name": "The grid",
+  "icon": "eln:transparentnode:7874",
+  "category": "power",
+  "sortnum": 14,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Wires in the air, for long ways. Stand poles apart, click one with High Voltage Cable in hand and then the other. A Grid Transformer or a pole with a converter brings the voltage down at the end."
+    },
+    {
+      "type": "text",
+      "text": "A Downlink is where the wires meet the ground: hang a wire from a pole on it, and join your cable at its foot.$(br2)The Grid Switch parts a line. Its motor wants 50 V, and a signal of 5 V opens it. Without power it stays as it is."
+    }
+  ]
+}

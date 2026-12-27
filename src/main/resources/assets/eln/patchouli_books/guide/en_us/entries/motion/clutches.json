@@ -1,0 +1,17 @@
+{
+  "name": "Clutches",
+  "icon": "eln:transparentnode:532",
+  "category": "motion",
+  "sortnum": 4,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "A clutch joins two shafts as hard as its signal says: 0 V lets go, 5 V grips. It needs a plate, and plates wear while they slip. Iron grips least and lasts longest. Copper and gold hold about twice as hard, lead holds hardest and is gone soonest. Coal lets go early and bursts when the two sides differ too much."
+    },
+    {
+      "type": "text",
+      "text": "A Clutch Pin makes the grip final once both sides turn alike.$(br2)A Fixed Shaft never turns. Behind a clutch it is a brake."
+    }
+  ]
+}

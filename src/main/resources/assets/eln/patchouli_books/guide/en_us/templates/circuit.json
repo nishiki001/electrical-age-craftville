@@ -1,0 +1,22 @@
+{
+  "components": [
+    {
+      "type": "header",
+      "x": 58,
+      "y": 0,
+      "text": "#title#"
+    },
+    {
+      "type": "separator",
+      "x": 0,
+      "y": 12
+    },
+    {
+      "type": "custom",
+      "class": "mods.eln.integration.book.CircuitPage",
+      "x": 0,
+      "y": 18,
+      "circuit": "#circuit#"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Probes and displays",
+  "icon": "eln:sixnode:5952",
+  "category": "signals",
+  "sortnum": 4,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "A Voltage Probe has the cable at its back and gives its voltage as a signal at the front. An Electrical Probe goes into the line, left to right, and reads amperes and watts as well. Both want a cable of the same kind in their slot, or they do not join. In their window you say which value 5 V stands for."
+    },
+    {
+      "type": "text",
+      "text": "Signal Cable leads on to the back of a display. Tell a data logger the same highest value as the probe, and it shows real volts.$(br2)A vuMeter shows a signal as a needle or a light, a display as a number, a nixie tube as one glowing digit, and a data logger draws a curve and prints it on paper, for an item frame."
+    },
+    {
+      "type": "text",
+      "text": "An energy meter counts what goes through it, and can cut the line when the credit is used up. Watches want a battery."
+    }
+  ]
+}

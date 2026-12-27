@@ -1,0 +1,18 @@
+{
+  "name": "Rectifier",
+  "icon": "eln:sixnode:6145",
+  "category": "converters",
+  "sortnum": 3,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "The way back. Whichever side of the source is the plus, two of the four diodes lead it to the upper wire, and the other two lead back from the ground.$(br2)The capacitor fills the short gaps."
+    },
+    {
+      "type": "eln:circuit",
+      "circuit": "rectifier",
+      "title": "Four Diodes"
+    }
+  ]
+}

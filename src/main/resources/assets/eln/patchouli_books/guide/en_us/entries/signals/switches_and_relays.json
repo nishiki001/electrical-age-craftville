@@ -1,0 +1,13 @@
+{
+  "name": "Switches and relays",
+  "icon": "eln:sixnode:6016",
+  "category": "signals",
+  "sortnum": 2,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "A switch is for hands, a relay for signals. Take the one that bears your voltage. A relay's window chooses whether it rests open or closed."
+    }
+  ]
+}

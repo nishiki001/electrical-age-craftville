@@ -1,5 +1,7 @@
 package mods.eln.sixnode.powercapacitorsix;
 
+import static mods.eln.i18n.I18N.tr;
+import java.util.List;
 import mods.eln.Eln;
 import mods.eln.init.Cable;
 import mods.eln.item.DielectricItem;
@@ -109,5 +111,13 @@ public class PowerCapacitorSixDescriptor extends SixNodeDescriptor {
     @Override
     public LRDU getFrontFromPlace(Direction side, EntityPlayer player) {
         return super.getFrontFromPlace(side, player).left();
+    }
+
+    @Override
+    public void addInformation(ItemStack itemStack, EntityPlayer entityPlayer, List list, boolean par4) {
+        super.addInformation(itemStack, entityPlayer, list, par4);
+        list.add(tr("Does nothing while it is empty. Click it:"));
+        list.add(tr("redstone makes it larger, Dielectric lets it bear more volts."));
+        list.add(tr("It needs both. Cables go to its left and right."));
     }
 }

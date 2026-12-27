@@ -1,0 +1,13 @@
+{
+  "name": "Chargers and sockets",
+  "icon": "eln:sixnode:4224",
+  "category": "power",
+  "sortnum": 6,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "A charger fills batteries, flashlights, drills and scanners. A power socket gives out, on every side, the power of a Lamp Supply nearby that sends on the same channel and has the same voltage: a line without a cable, for the length of a house."
+    }
+  ]
+}

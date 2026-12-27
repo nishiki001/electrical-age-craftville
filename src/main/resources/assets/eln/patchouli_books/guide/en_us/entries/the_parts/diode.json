@@ -1,0 +1,18 @@
+{
+  "name": "Diode",
+  "icon": "eln:sixnode:6145",
+  "category": "the_parts",
+  "sortnum": 3,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Lets current through one way only. The plus goes to the back of the arrow, and the current leaves at the bar.$(br2)It costs about a volt. Mind its limit: 10 A for the small one."
+    },
+    {
+      "type": "eln:circuit",
+      "circuit": "diode",
+      "title": "With and Against"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Inverter",
+  "icon": "eln:sixnode:6017",
+  "category": "converters",
+  "sortnum": 2,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Makes alternating voltage: the current through the resistor turns around with every beat.$(br2)Four relays stand around it. Set two of them, across from each other, to rest closed in their window. The signal decides which pair is closed."
+    },
+    {
+      "type": "eln:circuit",
+      "circuit": "inverter",
+      "title": "Four Relays"
+    }
+  ]
+}

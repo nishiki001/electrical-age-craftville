@@ -1,0 +1,13 @@
+{
+  "name": "Sources",
+  "icon": "eln:sixnode:192",
+  "category": "power",
+  "sortnum": 4,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Any voltage you like, out of nothing. Only for creative mode, to try things out."
+    }
+  ]
+}

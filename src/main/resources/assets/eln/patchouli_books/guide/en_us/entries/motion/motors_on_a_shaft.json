@@ -1,0 +1,21 @@
+{
+  "name": "Motors on a shaft",
+  "icon": "eln:transparentnode:522",
+  "category": "motion",
+  "sortnum": 3,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "The Shaft Motor turns 800 V into motion, and starts gently."
+    },
+    {
+      "type": "text",
+      "text": "The Radial Motor burns wood gas, ethanol and the light and gaseous fuels of BuildCraft. Its cylinders fill three by three blocks behind the axle and reach one block below it, so put it on a post one block high. The pipe goes to the red box, at one of its two lower blocks. A bucket works anywhere."
+    },
+    {
+      "type": "text",
+      "text": "It starts by itself and wants a generator on the axle. A signal at its foot throttles it.$(br2)The Crank Shaft is turned by hand, by clicking it again and again: enough to start a small line and to try things out. No other shaft can be turned by hand."
+    }
+  ]
+}

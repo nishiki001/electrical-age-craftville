@@ -5,6 +5,7 @@ import mods.eln.init.Config
 import mods.eln.Eln
 import mods.eln.fluid.FuelRegistry
 import mods.eln.fluid.PreciseElementFluidHandler
+import mods.eln.ghost.GhostGroup
 import mods.eln.i18n.I18N.tr
 import mods.eln.misc.Direction
 import mods.eln.misc.INBTTReady
@@ -23,6 +24,8 @@ import mods.eln.sim.nbt.NbtElectricalGateInput
 import net.minecraft.entity.player.EntityPlayer
 import net.minecraft.item.ItemStack
 import net.minecraft.nbt.NBTTagCompound
+import net.minecraft.util.math.BlockPos
+import net.minecraftforge.fluids.capability.IFluidHandler
 import org.lwjgl.opengl.GL11
 import java.io.DataInputStream
 import java.io.DataOutputStream
@@ -30,10 +33,13 @@ import kotlin.math.cos
 import kotlin.math.pow
 
 class RadialMotorDescriptor(baseName: String, obj: Obj3D) :
-    SimpleShaftDescriptor(baseName, RadialMotorElement::class, RadialMotorRender::class, EntityMetaTag.Fluid) {
+    SimpleShaftDescriptor(baseName, RadialMotorElement::class, RadialMotorRender::class, EntityMetaTag.Basic) {
     companion object {
         const val GAS_GUZZLER_CONSTANT = 0.5
     }
+
+    /** The two lower blocks with the red box, where the pipe goes. */
+    val inlet = GhostGroup().apply { addRectangle(-1, -1, -1, 0, -2, -2) }
 
     override val sound = "eln:RadialEngine"
     override val static = arrayOf(
@@ -73,6 +79,7 @@ class RadialMotorDescriptor(baseName: String, obj: Obj3D) :
 
     override fun addInformation(stack: ItemStack, player: EntityPlayer, list: MutableList<String>, par4: Boolean) {
         list.add(tr("Converts %s into mechanical energy.",fluidDescription))
+        list.add(tr("The pipe goes to the red box, at one of its two lower blocks."))
         list.add(tr("Nominal usage ->"))
         list.add("  "+ tr("%s input: %s mB/s",fluidDescription.replaceFirstChar { if (it.isLowerCase()) it.titlecase() else it.toString() },fluidConsumption))
         if (power.isEmpty()) {
@@ -148,7 +155,13 @@ class RadialMotorElement(node: TransparentNode, transparentNodeDescriptor: Trans
         electricalLoadList.add(throttle)
     }
 
+    /** By hand it can be filled anywhere. */
     override fun getFluidHandler() = tank
+
+    override fun getFluidHandler(at: BlockPos): IFluidHandler? {
+        val middle = node!!.coordinate.pos
+        return if (desc.inlet.holds(front, at.x - middle.x, at.y - middle.y, at.z - middle.z)) tank else null
+    }
 
     override fun getElectricalLoad(side: Direction, lrdu: LRDU) = throttle
     override fun getThermalLoad(side: Direction, lrdu: LRDU) = null

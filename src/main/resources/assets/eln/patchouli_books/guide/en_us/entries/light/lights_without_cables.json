@@ -1,0 +1,13 @@
+{
+  "name": "Lights without cables",
+  "icon": "eln:transparentnode:4416",
+  "category": "light",
+  "sortnum": 3,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "These have no wire. A Lamp Supply with 200 V nearby lights them, on the channel \"xmas\" for the tree, the candle and the strings, and \"light\" for the wall lamp."
+    }
+  ]
+}

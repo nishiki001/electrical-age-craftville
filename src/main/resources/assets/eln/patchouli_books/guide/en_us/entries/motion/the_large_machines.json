@@ -1,0 +1,25 @@
+{
+  "name": "The large machines",
+  "icon": "eln:transparentnode:546",
+  "category": "motion",
+  "sortnum": 1,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "The big brothers of the shaft machines, eight times as strong. The Reinforced Shaft, the cowling, the winding and the blades are only what they are made of; on the line you still use simple shafts, which bear any strength. Only speed is limited: 250 rad/s for everything."
+    },
+    {
+      "type": "text",
+      "text": "Each needs a room three wide, three high and three deep, and its axle comes out on the left and right, one block above the floor. Steam or fuel goes into a pipe at any part of the body."
+    },
+    {
+      "type": "text",
+      "text": "The cable goes to the block at the very middle of the bottom: lay it under the body from the front or the back. That is where the generator gives its 3200 V, and where a turbine takes the signal that throttles it."
+    },
+    {
+      "type": "text",
+      "text": "Have Very High Voltage Cable and a grid ready for the generator. A turbine or motor on the other end of the axle has to turn it."
+    }
+  ]
+}

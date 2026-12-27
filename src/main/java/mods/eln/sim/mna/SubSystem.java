@@ -399,8 +399,21 @@ public class SubSystem {
     }
 
     public Th getTh(State d, VoltageSource voltageSource) {
+        return getTh(d, voltageSource, d.state);
+    }
+
+    /** What a source sees of its circuit, with every diode as it stands while the source gives this voltage. */
+    public Th getTh(State d, VoltageSource voltageSource, double expected) {
         Th th = new Th();
         double originalU = d.state;
+
+        if (!matrixValid) {
+            generateMatrix();
+        }
+        if (!diodes.isEmpty()) {
+            voltageSource.setU(expected);
+            stepCalc();
+        }
 
         double aU = 10;
         voltageSource.setU(aU);

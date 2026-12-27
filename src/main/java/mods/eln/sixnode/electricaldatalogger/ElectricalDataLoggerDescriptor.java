@@ -149,6 +149,8 @@ public class ElectricalDataLoggerDescriptor extends SixNodeDescriptor {
         super.addInformation(itemStack, entityPlayer, list, par4);
         Collections.addAll(list, tr("Measures the voltage of an\nelectrical signal and plots\nthe data in real time.").split("\n"));
         list.add(tr("It can store up to 256 points."));
+        list.add(tr("The Signal Cable goes to its back, away from the screen."));
+        list.add(tr("For volts of a power line, put a Voltage Probe between."));
     }
 
     @Override

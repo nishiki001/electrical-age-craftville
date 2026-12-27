@@ -1,0 +1,13 @@
+{
+  "name": "Meters in the hand",
+  "icon": "eln:shared_item:7816",
+  "category": "signals",
+  "sortnum": 3,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Click a cable or a machine. MultiMeter: volts and amperes. Thermometer: degrees. AllMeter: both. Wireless Analyser: who sends here, and how strong."
+    }
+  ]
+}

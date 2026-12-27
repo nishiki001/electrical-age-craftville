@@ -2,246 +2,344 @@
   {
     "title": "How to begin",
     "parts": "Machine Block|Advanced Machine Block|Wrench|Casing|Cheap Chip|Advanced Chip|Dielectric|Thermal Insulation|Electrical Motor|Advanced Electrical Motor|(Basic|Advanced) Magnet|Signal Antenna|Machine Booster|.*Probe Chip|(Copper|Iron|Tungsten) Cable|(Silicon|Alloy|Coal) Plate|.* (Dust|Ingot)|Mercury",
-    "text": "Electricity here has a voltage (V) and a current (A). Four cables carry four voltages: 50, 200, 800 and 3200 V, green, blue, orange and red. A machine wants the voltage in its name. With less it works slowly, with much more it explodes.\n\nA first set-up: a Wind Turbine or a Stone Heat Furnace with a 50V Turbine, Low Voltage Cable, a Cost Oriented Battery, and a 50V Macerator on the same line. To see what a cable carries, click it with a MultiMeter: it tells volts and amperes.\n\nThis item is one of the materials. Look up its uses to see where it goes."
+    "text": "Electricity here has a voltage (V) and a current (A). Four cables carry four voltages: 50, 200, 800 and 3200 V, green, blue, orange and red. A machine wants the voltage in its name. With less it works slowly, with much more it explodes.\n\nA first set-up: a Wind Turbine or a Stone Heat Furnace with a 50V Turbine, Low Voltage Cable, a Cost Oriented Battery, and a 50V Macerator on the same line. To see what a cable carries, click it with a MultiMeter: it tells volts and amperes.\n\nThis item is one of the materials. Look up its uses to see where it goes.",
+    "kind": "Power",
+    "icon": "eln:shared_item:7684"
   },
   {
     "title": "Power cables",
     "parts": "(Low|Medium|High|Very High) Voltage Cable",
-    "text": "Lie on floors, walls and ceilings, and join by themselves. Each has a voltage it bears and a current it bears. Too much voltage and it blows up at once; too much current and it gets hot, and melts after a while.\n\nPower is volts times amperes, so ten times the voltage carries ten times the power through the same wire and loses far less. That is what DC-DC converters are for.\n\nA brush colours a cable. Cables of different colours do not join."
+    "text": "Lie on floors, walls and ceilings, and join by themselves. Each has a voltage it bears and a current it bears. Too much voltage and it blows up at once; too much current and it gets hot, and melts after a while.\n\nPower is volts times amperes, so ten times the voltage carries ten times the power through the same wire and loses far less. That is what DC-DC converters are for.\n\nA brush colours a cable. Cables of different colours do not join.",
+    "kind": "Power",
+    "icon": "eln:sixnode:2052"
   },
   {
     "title": "Signal cable",
     "parts": "Signal Cable",
-    "text": "Carries a thought, not power: 0 V is nothing, 5 V is everything, and all between counts. Sensors, chips, switches and controls speak it. Any power cable on it burns it out."
+    "text": "Carries a thought, not power: 0 V is nothing, 5 V is everything, and all between counts. Sensors, chips, switches and controls speak it. It does not join a power cable: a relay or a probe stands between the two.",
+    "kind": "Signals",
+    "icon": "eln:sixnode:2048"
   },
   {
     "title": "Thermal cable",
     "parts": "Copper Thermal Cable",
-    "text": "Leads heat from a furnace to a turbine, and from a turbine to a dissipator. It loses some on the way, so keep it short."
+    "text": "Leads heat from a furnace to a turbine, and from a turbine to a dissipator. It loses some on the way, so keep it short.",
+    "kind": "Power",
+    "icon": "eln:sixnode:3072"
   },
   {
     "title": "Ground and Hub",
     "parts": "Ground Cable|Hub",
-    "text": "The ground cable holds a wire at 0 V. Most machines are grounded by themselves; batteries in a row need it at the negative end. The hub lets cables cross in one block without touching."
+    "text": "The ground cable holds a wire at 0 V. Voltage is always counted from there. Most machines are grounded by themselves; batteries in a row need it at the negative end. The hub lets cables cross in one block without touching.",
+    "kind": "Power",
+    "icon": "eln:sixnode:128"
   },
   {
     "title": "Sources",
     "parts": "(Electrical|Signal) Source",
-    "text": "Any voltage you like, out of nothing. Only for creative mode, to try things out."
+    "text": "Any voltage you like, out of nothing. Only for creative mode, to try things out.",
+    "kind": "Power",
+    "icon": "eln:sixnode:192"
   },
   {
     "title": "Batteries",
     "parts": ".* Battery|Portable Battery Pack|Portable Condensator.*",
-    "text": "Cable on both poles. A battery has a voltage that rises as it fills, so it takes power when the line is above it and gives when the line falls below: no switch needed.\n\nIt wears out faster the harder it works, and it gets hot when you draw too much. The names say what each kind is best at. The small ones go into chargers and electric tools."
+    "text": "Cable on both poles. A battery has a voltage that rises as it fills, so it takes power when the line is above it and gives when the line falls below: no switch needed.\n\nIt wears out faster the harder it works, and it gets hot when you draw too much. The names say what each kind is best at. The small ones go into chargers and electric tools.",
+    "kind": "Power",
+    "icon": "eln:transparentnode:1024"
   },
   {
     "title": "Chargers and sockets",
     "parts": ".*Battery Charger|.*Power Socket",
-    "text": "A charger fills batteries, flashlights, drills and scanners. A power socket gives out, on every side, the power of a Lamp Supply nearby that sends on the same channel and has the same voltage: a line without a cable, for the length of a house."
+    "text": "A charger fills batteries, flashlights, drills and scanners. A power socket gives out, on every side, the power of a Lamp Supply nearby that sends on the same channel and has the same voltage: a line without a cable, for the length of a house.",
+    "kind": "Power",
+    "icon": "eln:sixnode:4224"
   },
   {
     "title": "Heat furnaces and turbines",
     "parts": "(Stone|Fuel) Heat Furnace|(50V|200V) Turbine|Combustion Chamber|.*Fuel Burner|(On/Off|Analogic) Regulator",
-    "text": "The furnace makes heat, the turbine turns a difference of temperature into power. Hot side to the furnace, the other side to a Thermal Dissipator.\n\nThe stone furnace needs a Combustion Chamber; more of them give more heat. A regulator in it holds a temperature. The fuel furnace burns heavy fuels and needs a fuel burner.\n\nThe turbine works best near the temperature and voltage in its tooltip. Too hot, and it blows up."
+    "text": "The furnace makes heat, the turbine turns a difference of temperature into power. Hot side to the furnace, the other side to a Thermal Dissipator.\n\nThe stone furnace needs a Combustion Chamber; more of them give more heat. A regulator in it holds a temperature. The fuel furnace burns heavy fuels and needs a fuel burner.\n\nThe turbine works best near the temperature and voltage in its tooltip. Too hot, and it blows up.",
+    "kind": "Power",
+    "icon": "eln:transparentnode:192"
   },
   {
     "title": "Cooling",
     "parts": ".*Thermal Dissipator",
-    "text": "Gives heat to the air. The passive one needs nothing, the active ones have a fan and take power. A machine that gets too hot wants one of these on a thermal cable."
+    "text": "Gives heat to the air. The passive one needs nothing, the active ones have a fan and take power. A machine that gets too hot wants one of these on a thermal cable.",
+    "kind": "Power",
+    "icon": "eln:transparentnode:4096"
   },
   {
     "title": "Thermal Heat Exchanger",
     "parts": "Thermal Heat Exchanger",
-    "text": "Turns heat into steam and lava into heat. Thermal cable at the back, pipes anywhere else.\n\nWith water in it and a heat furnace behind it, it makes steam for a steam turbine. With lava in it, it is the source of heat itself, up to 600 °C, and nothing is left of the lava. A signal at the front slows it down; without a cable there it runs at full pace."
+    "text": "Turns heat into steam and lava into heat. Thermal cable at the back, pipes anywhere else.\n\nWith water in it and a heat furnace behind it, it makes steam for a steam turbine. With lava in it, it is the source of heat itself, up to 600 °C, and nothing is left of the lava. A signal at the front slows it down; without a cable there it runs at full pace.",
+    "kind": "Power",
+    "icon": "eln:transparentnode:194"
   },
   {
     "title": "Sun, wind and water",
     "parts": ".*Solar Panel|Wind Turbine|Water Turbine|Solar Tracker",
-    "text": "Solar panels want the open sky; the rotating ones follow the sun with a Solar Tracker inside. The wind turbine wants height and free air around it, and the Anemometer tells you how much wind there is. The water turbine stands where water flows past."
+    "text": "Solar panels want the open sky. The fixed ones have a plus on one side and a minus on the other: if you read less than 0 V, that is the minus, and a Ground Cable belongs there. The rotating ones follow the sun with a Solar Tracker inside. The wind turbine wants height and free air around it, and the Anemometer tells you how much wind there is. The water turbine stands where water flows past.",
+    "kind": "Power",
+    "icon": "eln:transparentnode:3136"
   },
   {
     "title": "Fuel generator",
     "parts": ".*Fuel Generator",
-    "text": "Burns light fuels, such as BuildCraft's fuels or ethanol, straight into power. Fill it with a bucket or a pipe, then click it to start, and click again to stop. It gives up when the line pulls its voltage down to half."
+    "text": "Burns light fuels, such as BuildCraft's fuels or ethanol, straight into power. Fill it with a bucket or a pipe, then click it to start, and click again to stop. It gives up when the line pulls its voltage below half for a second.\n\nFront and back are both its plus. Its minus is the ground, inside. So the end of your circuit goes to a Ground Cable, never back to the other side of the generator.",
+    "kind": "Power",
+    "icon": "eln:transparentnode:4289"
   },
   {
     "title": "Shafts",
     "parts": "Simple Shaft|Joint Hub|Tachometer|50V Generator|200V Generator|Steam Turbine|Gas Turbine",
-    "text": "Everything on one line of shafts turns together, at up to 250 rad/s. Parts join where their axles meet, and a Joint Hub joins four directions. Two parts at very different speeds must not touch: that ends in an explosion, so join them while they stand still, or use a clutch.\n\nThe steam turbine starts by itself. The gas turbine has to be turned first: put power into the generator until it catches. The tachometer gives the speed as a signal."
+    "text": "Everything on one line of shafts turns together, at up to 250 rad/s. Parts join where their axles meet, and a Joint Hub joins four directions. Two parts at very different speeds must not touch: that ends in an explosion, so join them while they stand still, or use a clutch.\n\nThe steam turbine starts by itself. The gas turbine has to be turned first: put power into the generator until it catches. The tachometer gives the speed as a signal.",
+    "kind": "Motion",
+    "icon": "eln:transparentnode:530"
   },
   {
     "title": "The large machines",
     "parts": "Large (Steam Turbine|Gas Turbine|Generator|Flywheel)|Motor Cowling|Reinforced Shaft|Heavy Winding|Turbine Blade Set",
-    "text": "The big brothers of the shaft machines, eight times as strong. The Reinforced Shaft, the cowling, the winding and the blades are only what they are made of; on the line you still use simple shafts, which bear any strength. Only speed is limited: 250 rad/s for everything.\n\nEach needs a room three wide, three high and three deep, and its axle comes out on the left and right, one block above the floor. Steam or fuel goes into a pipe at any part of the body.\n\nThe cable goes to the block at the very middle of the bottom: lay it under the body from the front or the back. That is where the generator gives its 3200 V, and where a turbine takes the signal that throttles it.\n\nHave Very High Voltage Cable and a grid ready for the generator. A turbine or motor on the other end of the axle has to turn it."
+    "text": "The big brothers of the shaft machines, eight times as strong. The Reinforced Shaft, the cowling, the winding and the blades are only what they are made of; on the line you still use simple shafts, which bear any strength. Only speed is limited: 250 rad/s for everything.\n\nEach needs a room three wide, three high and three deep, and its axle comes out on the left and right, one block above the floor. Steam or fuel goes into a pipe at any part of the body.\n\nThe cable goes to the block at the very middle of the bottom: lay it under the body from the front or the back. That is where the generator gives its 3200 V, and where a turbine takes the signal that throttles it.\n\nHave Very High Voltage Cable and a grid ready for the generator. A turbine or motor on the other end of the axle has to turn it.",
+    "kind": "Motion",
+    "icon": "eln:transparentnode:546"
   },
   {
     "title": "Flywheel",
     "parts": "Flywheel",
-    "text": "Heavy iron on the shaft. It takes up speed slowly and gives it back slowly, so a turbine runs evenly and a short gap in the steam goes unnoticed."
+    "text": "Heavy iron on the shaft. It takes up speed slowly and gives it back slowly, so a turbine runs evenly and a short gap in the steam goes unnoticed.",
+    "kind": "Motion",
+    "icon": "eln:transparentnode:528"
   },
   {
     "title": "Motors on a shaft",
     "parts": "Shaft Motor|Radial Motor|Crank Shaft",
-    "text": "The Shaft Motor turns 800 V into motion, and starts gently.\n\nThe Radial Motor burns wood gas, ethanol and the light and gaseous fuels of BuildCraft. Its cylinders fill three by three blocks behind the axle and reach one block below it, so put it on a post one block high. Fill it with a pipe at any part of its body, or click it with a bucket. It starts by itself and wants a generator on the axle. A signal at its foot throttles it.\n\nThe Crank Shaft is turned by hand, by clicking it again and again: enough to start a small line and to try things out. No other shaft can be turned by hand."
+    "text": "The Shaft Motor turns 800 V into motion, and starts gently.\n\nThe Radial Motor burns wood gas, ethanol and the light and gaseous fuels of BuildCraft. Its cylinders fill three by three blocks behind the axle and reach one block below it, so put it on a post one block high. The pipe goes to the red box, at one of its two lower blocks. A bucket works anywhere. It starts by itself and wants a generator on the axle. A signal at its foot throttles it.\n\nThe Crank Shaft is turned by hand, by clicking it again and again: enough to start a small line and to try things out. No other shaft can be turned by hand.",
+    "kind": "Motion",
+    "icon": "eln:transparentnode:522"
   },
   {
     "title": "Clutches",
     "parts": "Clutch|.*Clutch Plate|Clutch Pin|Fixed Shaft",
-    "text": "A clutch joins two shafts as hard as its signal says: 0 V lets go, 5 V grips. It needs a plate, and plates wear while they slip. Iron grips least and lasts longest. Copper and gold hold about twice as hard, lead holds hardest and is gone soonest. Coal lets go early and bursts when the two sides differ too much. A Clutch Pin makes the grip final once both sides turn alike.\n\nA Fixed Shaft never turns. Behind a clutch it is a brake."
+    "text": "A clutch joins two shafts as hard as its signal says: 0 V lets go, 5 V grips. It needs a plate, and plates wear while they slip. Iron grips least and lasts longest. Copper and gold hold about twice as hard, lead holds hardest and is gone soonest. Coal lets go early and bursts when the two sides differ too much. A Clutch Pin makes the grip final once both sides turn alike.\n\nA Fixed Shaft never turns. Behind a clutch it is a brake.",
+    "kind": "Motion",
+    "icon": "eln:transparentnode:532"
   },
   {
     "title": "Rolling Shaft Machine",
     "parts": "Rolling Shaft Machine",
-    "text": "A plate machine without a cable: it takes its work out of the shaft. The faster and heavier the line, the quicker the plates."
+    "text": "A plate machine without a cable: it takes its work out of the shaft. The faster and heavier the line, the quicker the plates.",
+    "kind": "Motion",
+    "icon": "eln:transparentnode:535"
   },
   {
     "title": "Machines",
     "parts": "(50V|200V) (Macerator|Compressor|Magnetizer|Plate Machine)|Electrical Furnace|.*Heating Corp",
-    "text": "Cable to the left or right side, items in from above and out below. The 200 V kinds are several times faster. Click the window's arrow in the recipe viewer to see everything they make.\n\nAn electrical furnace needs a Heating Corp inside, one for the voltage you give it: the 200V Tungsten one is for the blue cable. A Machine Booster makes the others quicker and hungrier."
+    "text": "Cable to the left or right side, items in from above and out below. The 200 V kinds are several times faster. Click the window's arrow in the recipe viewer to see everything they make.\n\nAn electrical furnace needs a Heating Corp inside, one for the voltage you give it: the 200V Tungsten one is for the blue cable. A Machine Booster makes the others quicker and hungrier.",
+    "kind": "Machines",
+    "icon": "eln:transparentnode:2112"
   },
   {
     "title": "Arc Furnace",
     "parts": "Arc Furnace|.*Graphite Rods?|Synthetic Diamond",
-    "text": "800 V and 10 kW through a lightning between graphite rods. It gets three ingots out of tungsten ore, where a macerator gets two and any furnace or kiln one, three mercury out of cinnabar, and more silicon out of sand.\n\nGraphite comes out of the compressor, from coal plates. Four rods pressed again make a diamond."
+    "text": "800 V and 10 kW through a lightning between graphite rods. It gets three ingots out of tungsten ore, where a macerator gets two and any furnace or kiln one, three mercury out of cinnabar, and more silicon out of sand.\n\nGraphite comes out of the compressor, from coal plates. Four rods pressed again make a diamond.",
+    "kind": "Machines",
+    "icon": "eln:transparentnode:2176"
   },
   {
     "title": "Converters",
     "parts": "DC-DC Converter|Variable DC-DC Converter|.*Ferromagnetic Core",
-    "text": "Turns one voltage into another. Put cable into both windings and a core between them: the voltages stand to each other as the numbers of cables. A better core wastes less.\n\nThe variable one shifts that with a signal at the front: 2.5 V leaves it as wound, 5 V makes four times as much of it, 0 V a quarter."
+    "text": "Turns one voltage into another. Put cable into both windings and a core between them: the voltages stand to each other as the numbers of cables. A better core wastes less.\n\nThe variable one shifts that with a signal at the front: 2.5 V leaves it as wound, 5 V makes four times as much of it, 0 V a quarter.",
+    "kind": "Power",
+    "icon": "eln:transparentnode:128"
   },
   {
     "title": "Volts into EU",
     "parts": ".*EU Converter",
-    "text": "Volts in at the front, IndustrialCraft's EU out at the back. One EU is three joules. It only goes this way. The window sets how much it takes."
+    "text": "Volts in at the front, IndustrialCraft's EU out at the back. One EU is three joules. It only goes this way. The window sets how much it takes.",
+    "kind": "Power",
+    "icon": "eln:transparentnode:128"
   },
   {
     "title": "The grid",
     "parts": "Utility Pole.*|Downlink|Grid Transformer|Grid Switch",
-    "text": "Wires in the air, for long ways. Stand poles apart, click one with High Voltage Cable in hand and then the other. A Grid Transformer or a pole with a converter brings the voltage down at the end.\n\nA Downlink is where the wires meet the ground: hang a wire from a pole on it, and join your cable at its foot.\n\nThe Grid Switch parts a line. Its motor wants 50 V, and a signal of 5 V opens it. Without power it stays as it is."
+    "text": "Wires in the air, for long ways. Stand poles apart, click one with High Voltage Cable in hand and then the other. A Grid Transformer or a pole with a converter brings the voltage down at the end.\n\nA Downlink is where the wires meet the ground: hang a wire from a pole on it, and join your cable at its foot.\n\nThe Grid Switch parts a line. Its motor wants 50 V, and a signal of 5 V opens it. Without power it stays as it is.",
+    "kind": "Power",
+    "icon": "eln:transparentnode:7874"
   },
   {
     "title": "Resistors and coils",
     "parts": "Resistor|Rheostat|Large Rheostat|Thermistor|Power Capacitor|Power Inductor|Signal 20H Inductor|.*Diode",
-    "text": "The bare parts of electronics. Resistors turn current into heat, a rheostat's value follows a signal, a thermistor's the temperature. Capacitors smooth a voltage, coils smooth a current, and diodes let it through one way. What you put in the window sets the value: coal dust in a resistor, redstone and dielectric in a capacitor, copper cable and a core in a coil.\n\nYou can build your own converters. The world counts in steps of a twentieth of a second, so they switch a few times a second instead of thousands, and want large coils and capacitors.\n\nBoost, 50 V in and about 100 V out: source, Power Inductor (13 cables, Optimal Core: 10 H), then a cable. From that cable a Medium Voltage Relay leads to the ground, and a 10A Diode leads on to the output. At the output a Power Capacitor (7 redstone, 4 dielectric) to the ground, and what you want to feed. An Oscillator Chip with 4 V at its input drives the relay.\n\nBuck, about 25 V out: the relay stands between source and cable, the diode leads from the ground to the cable, and the inductor from the cable to the output.\n\nThe voltage follows how long the relay is closed. Never switch a boost converter without a load: its voltage climbs until something bursts."
+    "text": "The bare parts of electronics. Resistors turn current into heat, a rheostat's value follows a signal, a thermistor's the temperature. Capacitors smooth a voltage, coils smooth a current, and diodes let it through one way. Empty, a coil lets nothing through and a capacitor does nothing. What you put in the window sets the value: coal dust in a resistor, redstone and dielectric in a capacitor, copper cable and a core in a coil.\n\nYou can build your own converters. The world counts in steps of a twentieth of a second, so they switch a few times a second instead of thousands, and want large coils and capacitors.\n\nBoost, 50 V in and about 100 V out: source, Power Inductor (13 cables, Optimal Core: 10 H), then a cable. From that cable a Medium Voltage Relay leads to the ground, and a 10A Diode leads on to the output. At the output a Power Capacitor (7 redstone, 4 dielectric) to the ground, and what you want to feed. An Oscillator Chip with 4 V at its input drives the relay.\n\nBuck, about 25 V out: the relay stands between source and cable, the diode leads from the ground to the cable, and the inductor from the cable to the output.\n\nThe voltage follows how long the relay is closed. Never switch a boost converter without a load: its voltage climbs until something bursts.",
+    "kind": "Signals",
+    "icon": "eln:sixnode:6178"
   },
   {
     "title": "Protection",
     "parts": "Electrical Breaker|Electrical Fuse Holder|.*Fuse.*|Overvoltage Protection|Overheating Protection",
-    "text": "A breaker opens when the voltage leaves the limits you set, or when the cable gets too hot. A fuse burns through instead, and wants a new one. Either is cheaper than what stands behind it."
+    "text": "A breaker opens when the voltage leaves the limits you set, or when the cable gets too hot. A fuse burns through instead, and wants a new one. Either is cheaper than what stands behind it.",
+    "kind": "Power",
+    "icon": "eln:sixnode:6272"
   },
   {
     "title": "Switches and relays",
     "parts": ".*Voltage Switch|.*Relay",
-    "text": "A switch is for hands, a relay for signals. Take the one that bears your voltage. A relay's window chooses whether it rests open or closed."
+    "text": "A switch is for hands, a relay for signals. Take the one that bears your voltage. A relay's window chooses whether it rests open or closed.",
+    "kind": "Signals",
+    "icon": "eln:sixnode:6016"
   },
   {
     "title": "Meters in the hand",
     "parts": "MultiMeter|Thermometer|AllMeter|Wireless Analyser",
-    "text": "Click a cable or a machine. MultiMeter: volts and amperes. Thermometer: degrees. AllMeter: both. Wireless Analyser: who sends here, and how strong."
+    "text": "Click a cable or a machine. MultiMeter: volts and amperes. Thermometer: degrees. AllMeter: both. Wireless Analyser: who sends here, and how strong.",
+    "kind": "Signals",
+    "icon": "eln:shared_item:7816"
   },
   {
     "title": "Probes and displays",
     "parts": ".*Probe|Analog vuMeter|(LED|Multicolor LED) vuMeter|Digital Display|Nixie Tube|.*Data Logger|Data Logger Print|Energy Meter|Advanced Energy Meter|.*Watch",
-    "text": "A probe sits on a cable and gives what it sees as a signal: choose what 0 V and 5 V stand for. A vuMeter shows a signal as a needle or a light, a display as a number, a nixie tube as one glowing digit, and a data logger draws a curve and prints it on paper, for an item frame.\n\nAn energy meter counts what goes through it, and can cut the line when the credit is used up. Watches want a battery."
+    "text": "A Voltage Probe has the cable at its back and gives its voltage as a signal at the front. An Electrical Probe goes into the line, left to right, and reads amperes and watts as well. Both want a cable of the same kind in their slot, or they do not join. In their window you say which value 5 V stands for.\n\nSignal Cable leads on to the back of a display. Tell a data logger the same highest value as the probe, and it shows real volts.\n\nA vuMeter shows a signal as a needle or a light, a display as a number, a nixie tube as one glowing digit, and a data logger draws a curve and prints it on paper, for an item frame.\n\nAn energy meter counts what goes through it, and can cut the line when the credit is used up. Watches want a battery.",
+    "kind": "Signals",
+    "icon": "eln:sixnode:5952"
   },
   {
     "title": "Sensors",
     "parts": ".*Sensor|Electrical Fire Detector|Scanner",
-    "text": "Each turns something in the world into a signal of 0 to 5 V: daylight, light, rain, wind, warmth, moisture, mobs, fire. The scanner looks into the chest or machine in front of it and tells how full it is."
+    "text": "Each turns something in the world into a signal of 0 to 5 V: daylight, light, rain, wind, warmth, moisture, mobs, fire. The scanner looks into the chest or machine in front of it and tells how full it is.",
+    "kind": "Signals",
+    "icon": "eln:sixnode:6656"
   },
   {
     "title": "Alarms",
     "parts": ".*Alarm|Electrical Fire Buzzer",
-    "text": "Noise when a signal comes, or when something burns."
+    "text": "Noise when a signal comes, or when something burns.",
+    "kind": "Signals",
+    "icon": "eln:sixnode:6592"
   },
   {
     "title": "Lamps",
     "parts": ".*Lamp Socket.*|Street Light|.*Light Bulb|.*LED Bulb|.*Emergency Lamp|Lamp Supply",
-    "text": "A socket needs a bulb of the right voltage, and cable in the second slot. Then either a line to it, or a name in its window: a Lamp Supply lights every lamp nearby that carries the same name, without wires.\n\nIncandescent bulbs are cheap, economic ones save, LEDs last. Emergency lamps have a battery and light up when the power fails. Sockets with a range throw their light forward."
+    "text": "A socket needs a bulb of the right voltage, and cable in the second slot. Then either a line to it, or a name in its window: a Lamp Supply lights every lamp nearby that carries the same name, without wires.\n\nIncandescent bulbs are cheap, economic ones save, LEDs last. Emergency lamps have a battery and light up when the power fails. Sockets with a range throw their light forward.",
+    "kind": "Light",
+    "icon": "eln:sixnode:4102"
   },
   {
     "title": "Farming Lamps",
     "parts": ".*Farming Lamp",
-    "text": "A bulb for a socket. Plants under it grow faster, day and night, as far as its light reaches."
+    "text": "A bulb for a socket. Plants under it grow faster, day and night, as far as its light reaches.",
+    "kind": "Light",
+    "icon": "eln:shared_item:292"
   },
   {
     "title": "Floodlights",
     "parts": ".*Floodlight",
-    "text": "Two halogen or LED bulbs, and a beam that lights a whole yard. Cable at the back. Click it with a wrench to turn it, or set it in its window. The motorized one follows signals: from the sides it turns and tilts, from the front the beam opens."
+    "text": "Two halogen or LED bulbs, and a beam that lights a whole yard. Cable at the back. Click it with a wrench to turn it, or set it in its window. The motorized one follows signals: from the sides it turns and tilts, from the front the beam opens.",
+    "kind": "Light",
+    "icon": "eln:transparentnode:4352"
   },
   {
     "title": "Lights without cables",
     "parts": "Christmas Tree|Holiday Candle|String Lights|Wall Street Light",
-    "text": "These have no wire. A Lamp Supply with 200 V nearby lights them, on the channel \"xmas\" for the tree, the candle and the strings, and \"light\" for the wall lamp."
+    "text": "These have no wire. A Lamp Supply with 200 V nearby lights them, on the channel \"xmas\" for the tree, the candle and the strings, and \"light\" for the wall lamp.",
+    "kind": "Light",
+    "icon": "eln:transparentnode:4416"
   },
   {
     "title": "Switches for signals",
     "parts": "Signal (Trimmer|Switch|Switch with LED|Button)|Wireless (Button|Switch)",
-    "text": "A trimmer gives any signal between 0 and 5 V, a switch gives one or the other, a button gives it for a moment. The wireless ones send it on a channel."
+    "text": "A trimmer gives any signal between 0 and 5 V, a switch gives one or the other, a button gives it for a moment. The wireless ones send it on a channel.",
+    "kind": "Signals",
+    "icon": "eln:sixnode:6080"
   },
   {
     "title": "Wireless signals",
     "parts": "Wireless Signal .*|.*Power (Transmitter|Receiver) Antenna",
-    "text": "A transmitter sends a signal under a name, every receiver with that name gets it, and repeaters carry it further. Walls weaken it.\n\nAntennas send power itself: transmitter and receiver face each other, with nothing between them. What the receiver takes is set by a signal."
+    "text": "A transmitter sends a signal under a name, every receiver with that name gets it, and repeaters carry it further. Walls weaken it.\n\nAntennas send power itself: transmitter and receiver face each other, with nothing between them. What the receiver takes is set by a signal.",
+    "kind": "Signals",
+    "icon": "eln:sixnode:5888"
   },
   {
     "title": "Redstone",
     "parts": "Redstone-to-Voltage Converter|Voltage-to-Redstone Converter",
-    "text": "Redstone strength 0 to 15 becomes 0 to 5 V, and back."
+    "text": "Redstone strength 0 to 15 becomes 0 to 5 V, and back.",
+    "kind": "Signals",
+    "icon": "eln:sixnode:6912"
   },
   {
     "title": "Logic chips",
     "parts": ".* Chip|Electrical Timer",
-    "text": "A signal above 2.5 V counts as yes. Inputs come from the sides, the answer leaves at the front. PAL is a table you fill in yourself; flip flops remember; the oscillator beats; the timer holds a signal for a time you set. "
+    "text": "A signal above 2.5 V counts as yes. Inputs come from the sides, the answer leaves at the front. PAL is a table you fill in yourself; flip flops remember; the oscillator beats, faster with more volts at its back, which a Signal Trimmer gives; the timer holds a signal for a time you set. ",
+    "kind": "Signals",
+    "icon": "eln:sixnode:6986"
   },
   {
     "title": "Signal Processor",
     "parts": "Signal Processor",
-    "text": "Type a formula. A, B and C are the three inputs, the output is what comes of it: A*0.5+B, if(A>B,1,0), and so on. It eats redstone, more for longer formulas."
+    "text": "Type a formula. A, B and C are the three inputs, the output is what comes of it: A*0.5+B, if(A>B,1,0), and so on. It eats redstone, more for longer formulas.",
+    "kind": "Signals",
+    "icon": "eln:sixnode:6989"
   },
   {
     "title": "Analog chips",
     "parts": "OpAmp|PID Regulator|Voltage controlled .*|Amplifier|Configurable summing unit|Sample and hold|Lowpass filter",
-    "text": "They work with every voltage between 0 and 5, not just yes and no. The PID regulator is the one to know: give it the value you have and the value you want, and it moves a valve, a burner or a motor until the two agree. Raise Kp until it reacts, add Ki until it arrives, and Kd if it swings.\n\nThe op-amp compares, the summing unit adds, the low-pass filter calms, sample and hold remembers."
+    "text": "They work with every voltage between 0 and 5, not just yes and no. The PID regulator is the one to know: give it the value you have and the value you want, and it moves a valve, a burner or a motor until the two agree. Raise Kp until it reacts, add Ki until it arrives, and Kd if it swings.\n\nThe op-amp compares, the summing unit adds, the low-pass filter calms, sample and hold remembers.",
+    "kind": "Signals",
+    "icon": "eln:sixnode:7936"
   },
   {
     "title": "Auto Miner",
     "parts": "Auto Miner|.*Electrical Drill|Mining Pipe|Ore Scanner",
-    "text": "Needs a drill, an ore scanner and mining pipe. It drills straight down and pulls in the ores around, wider the deeper it gets. Put a chest beside it."
+    "text": "Needs a drill, an ore scanner and mining pipe. It drills straight down and pulls in the ores around, wider the deeper it gets. Put a chest beside it.",
+    "kind": "Machines",
+    "icon": "eln:transparentnode:2688"
   },
   {
     "title": "Tools in the hand",
     "parts": "Portable Electrical .*|X-Ray Scanner|.*Flashlight",
-    "text": "Fill them in a battery charger. The flashlights have a narrow and a wide beam. The X-ray scanner shows ores through stone."
+    "text": "Fill them in a battery charger. The flashlights have a narrow and a wide beam. The X-ray scanner shows ores through stone.",
+    "kind": "Machines",
+    "icon": "eln:shared_item_stack_one:7840"
   },
   {
     "title": "Egg Incubator",
     "parts": "50V Egg Incubator",
-    "text": "Eggs in, chickens out. Every egg."
+    "text": "Eggs in, chickens out. Every egg.",
+    "kind": "Machines",
+    "icon": "eln:transparentnode:2624"
   },
   {
     "title": "Defence Turret",
     "parts": "800V Defence Turret|Player Filter|Monster Filter",
-    "text": "A laser that looks for targets. Filters tell it whom to shoot, or whom to spare. It draws a lot when it fires, so give it a battery or a thick cable."
+    "text": "A laser that looks for targets. Filters tell it whom to shoot, or whom to spare. It draws a lot when it fires, so give it a battery or a thick cable.",
+    "kind": "Machines",
+    "icon": "eln:transparentnode:4224"
   },
   {
     "title": "Transporter",
     "parts": "Experimental Transporter",
-    "text": "Two of these, each with a name and a great deal of power, send what stands in one into the other."
+    "text": "Two of these, each with a name and a great deal of power, send what stands in one into the other.",
+    "kind": "Machines",
+    "icon": "eln:transparentnode:4160"
   },
   {
     "title": "Brushes",
     "parts": ".* Brush",
-    "text": "Paint a cable. Cables of different colours do not touch, so two lines can lie side by side."
+    "text": "Paint a cable. Cables of different colours do not touch, so two lines can lie side by side.",
+    "kind": "Light",
+    "icon": "eln:shared_item:7631"
   },
   {
     "title": "Modbus",
     "parts": "Modbus RTU",
-    "text": "Lets a program outside the game read and set signals, over the Modbus protocol. It is off unless the configuration switches it on."
+    "text": "Lets a program outside the game read and set signals, over the Modbus protocol. It is off unless the configuration switches it on.",
+    "kind": "Signals",
+    "icon": "eln:sixnode:6989"
   },
   {
     "title": "Tutorial Sign",
     "parts": "Tutorial Sign",
-    "text": "Shows its text on the screen of whoever comes near. For map makers."
+    "text": "Shows its text on the screen of whoever comes near. For map makers.",
+    "kind": "Light",
+    "icon": "eln:sixnode:7496"
   }
 ]

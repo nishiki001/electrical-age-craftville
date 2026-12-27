@@ -1,0 +1,17 @@
+{
+  "name": "Batteries",
+  "icon": "eln:transparentnode:1024",
+  "category": "power",
+  "sortnum": 5,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Cable on both poles. A battery has a voltage that rises as it fills, so it takes power when the line is above it and gives when the line falls below: no switch needed."
+    },
+    {
+      "type": "text",
+      "text": "It wears out faster the harder it works, and it gets hot when you draw too much. The names say what each kind is best at. The small ones go into chargers and electric tools."
+    }
+  ]
+}

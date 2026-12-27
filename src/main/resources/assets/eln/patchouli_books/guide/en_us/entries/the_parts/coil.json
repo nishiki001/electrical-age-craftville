@@ -1,0 +1,18 @@
+{
+  "name": "Coil",
+  "icon": "eln:sixnode:6178",
+  "category": "the_parts",
+  "sortnum": 2,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "The Power Inductor keeps a current going: slow to start, slow to stop. Cut it off, and its voltage rises until the current finds a way.$(br2)Empty it lets nothing through. It needs a Ferromagnetic Core and Copper Cable. With an Optimal Core, 13 cables make 10 H."
+    },
+    {
+      "type": "eln:circuit",
+      "circuit": "coil",
+      "title": "Slow to Start"
+    }
+  ]
+}

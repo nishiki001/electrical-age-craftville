@@ -1,6 +1,6 @@
 # Guide to Electrical Age: Craftville Edition
 
-The same texts are in the game: look up any part in JEI or HEI and open its information page.
+The same texts are in the game: in the Electrical Age Guide, a book for Patchouli with circuits that run on its pages, and in JEI or HEI on the information page of each part.
 
 ## How to begin
 
@@ -24,7 +24,7 @@ A brush colours a cable. Cables of different colours do not join.
 
 ## Signal cable
 
-Carries a thought, not power: 0 V is nothing, 5 V is everything, and all between counts. Sensors, chips, switches and controls speak it. Any power cable on it burns it out.
+Carries a thought, not power: 0 V is nothing, 5 V is everything, and all between counts. Sensors, chips, switches and controls speak it. It does not join a power cable: a relay or a probe stands between the two.
 
 *Signal Cable*
 
@@ -36,7 +36,7 @@ Leads heat from a furnace to a turbine, and from a turbine to a dissipator. It l
 
 ## Ground and Hub
 
-The ground cable holds a wire at 0 V. Most machines are grounded by themselves; batteries in a row need it at the negative end. The hub lets cables cross in one block without touching.
+The ground cable holds a wire at 0 V. Voltage is always counted from there. Most machines are grounded by themselves; batteries in a row need it at the negative end. The hub lets cables cross in one block without touching.
 
 *Ground Cable, Hub*
 
@@ -86,13 +86,15 @@ With water in it and a heat furnace behind it, it makes steam for a steam turbin
 
 ## Sun, wind and water
 
-Solar panels want the open sky; the rotating ones follow the sun with a Solar Tracker inside. The wind turbine wants height and free air around it, and the Anemometer tells you how much wind there is. The water turbine stands where water flows past.
+Solar panels want the open sky. The fixed ones have a plus on one side and a minus on the other: if you read less than 0 V, that is the minus, and a Ground Cable belongs there. The rotating ones follow the sun with a Solar Tracker inside. The wind turbine wants height and free air around it, and the Anemometer tells you how much wind there is. The water turbine stands where water flows past.
 
 *Solar Tracker, Water Turbine, Small Solar Panel, Small Rotating Solar Panel, 2x3 Solar Panel, 2x3 Rotating Solar Panel, Wind Turbine*
 
 ## Fuel generator
 
-Burns light fuels, such as BuildCraft's fuels or ethanol, straight into power. Fill it with a bucket or a pipe, then click it to start, and click again to stop. It gives up when the line pulls its voltage down to half.
+Burns light fuels, such as BuildCraft's fuels or ethanol, straight into power. Fill it with a bucket or a pipe, then click it to start, and click again to stop. It gives up when the line pulls its voltage below half for a second.
+
+Front and back are both its plus. Its minus is the ground, inside. So the end of your circuit goes to a Ground Cable, never back to the other side of the generator.
 
 *50V Fuel Generator, 200V Fuel Generator*
 
@@ -126,7 +128,7 @@ Heavy iron on the shaft. It takes up speed slowly and gives it back slowly, so a
 
 The Shaft Motor turns 800 V into motion, and starts gently.
 
-The Radial Motor burns wood gas, ethanol and the light and gaseous fuels of BuildCraft. Its cylinders fill three by three blocks behind the axle and reach one block below it, so put it on a post one block high. Fill it with a pipe at any part of its body, or click it with a bucket. It starts by itself and wants a generator on the axle. A signal at its foot throttles it.
+The Radial Motor burns wood gas, ethanol and the light and gaseous fuels of BuildCraft. Its cylinders fill three by three blocks behind the axle and reach one block below it, so put it on a post one block high. The pipe goes to the red box, at one of its two lower blocks. A bucket works anywhere. It starts by itself and wants a generator on the axle. A signal at its foot throttles it.
 
 The Crank Shaft is turned by hand, by clicking it again and again: enough to start a small line and to try things out. No other shaft can be turned by hand.
 
@@ -188,7 +190,7 @@ The Grid Switch parts a line. Its motor wants 50 V, and a signal of 5 V opens it
 
 ## Resistors and coils
 
-The bare parts of electronics. Resistors turn current into heat, a rheostat's value follows a signal, a thermistor's the temperature. Capacitors smooth a voltage, coils smooth a current, and diodes let it through one way. What you put in the window sets the value: coal dust in a resistor, redstone and dielectric in a capacitor, copper cable and a core in a coil.
+The bare parts of electronics. Resistors turn current into heat, a rheostat's value follows a signal, a thermistor's the temperature. Capacitors smooth a voltage, coils smooth a current, and diodes let it through one way. Empty, a coil lets nothing through and a capacitor does nothing. What you put in the window sets the value: coal dust in a resistor, redstone and dielectric in a capacitor, copper cable and a core in a coil.
 
 You can build your own converters. The world counts in steps of a twentieth of a second, so they switch a few times a second instead of thousands, and want large coils and capacitors.
 
@@ -220,7 +222,11 @@ Click a cable or a machine. MultiMeter: volts and amperes. Thermometer: degrees.
 
 ## Probes and displays
 
-A probe sits on a cable and gives what it sees as a signal: choose what 0 V and 5 V stand for. A vuMeter shows a signal as a needle or a light, a display as a number, a nixie tube as one glowing digit, and a data logger draws a curve and prints it on paper, for an item frame.
+A Voltage Probe has the cable at its back and gives its voltage as a signal at the front. An Electrical Probe goes into the line, left to right, and reads amperes and watts as well. Both want a cable of the same kind in their slot, or they do not join. In their window you say which value 5 V stands for.
+
+Signal Cable leads on to the back of a display. Tell a data logger the same highest value as the probe, and it shows real volts.
+
+A vuMeter shows a signal as a needle or a light, a display as a number, a nixie tube as one glowing digit, and a data logger draws a curve and prints it on paper, for an item frame.
 
 An energy meter counts what goes through it, and can cut the line when the credit is used up. Watches want a battery.
 
@@ -286,7 +292,7 @@ Redstone strength 0 to 15 becomes 0 to 5 V, and back.
 
 ## Logic chips
 
-A signal above 2.5 V counts as yes. Inputs come from the sides, the answer leaves at the front. PAL is a table you fill in yourself; flip flops remember; the oscillator beats; the timer holds a signal for a time you set. 
+A signal above 2.5 V counts as yes. Inputs come from the sides, the answer leaves at the front. PAL is a table you fill in yourself; flip flops remember; the oscillator beats, faster with more volts at its back, which a Signal Trimmer gives; the timer holds a signal for a time you set. 
 
 *NOT Chip, AND Chip, NAND Chip, OR Chip, NOR Chip, XOR Chip, XNOR Chip, PAL Chip, Schmitt Trigger Chip, D Flip Flop Chip, Oscillator Chip, JK Flip Flop Chip, Electrical Timer*
 

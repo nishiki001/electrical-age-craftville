@@ -1,0 +1,13 @@
+{
+  "name": "Cooling",
+  "icon": "eln:transparentnode:4096",
+  "category": "power",
+  "sortnum": 8,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Gives heat to the air. The passive one needs nothing, the active ones have a fan and take power. A machine that gets too hot wants one of these on a thermal cable."
+    }
+  ]
+}

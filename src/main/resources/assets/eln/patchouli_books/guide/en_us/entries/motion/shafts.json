@@ -1,0 +1,17 @@
+{
+  "name": "Shafts",
+  "icon": "eln:transparentnode:530",
+  "category": "motion",
+  "sortnum": 0,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Everything on one line of shafts turns together, at up to 250 rad/s. Parts join where their axles meet, and a Joint Hub joins four directions. Two parts at very different speeds must not touch: that ends in an explosion, so join them while they stand still, or use a clutch."
+    },
+    {
+      "type": "text",
+      "text": "The steam turbine starts by itself. The gas turbine has to be turned first: put power into the generator until it catches. The tachometer gives the speed as a signal."
+    }
+  ]
+}

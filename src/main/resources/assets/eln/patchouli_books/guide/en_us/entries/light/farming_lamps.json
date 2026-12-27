@@ -1,0 +1,13 @@
+{
+  "name": "Farming Lamps",
+  "icon": "eln:shared_item:292",
+  "category": "light",
+  "sortnum": 1,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "A bulb for a socket. Plants under it grow faster, day and night, as far as its light reaches."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Auto Miner",
+  "icon": "eln:transparentnode:2688",
+  "category": "machines",
+  "sortnum": 2,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Needs a drill, an ore scanner and mining pipe. It drills straight down and pulls in the ores around, wider the deeper it gets. Put a chest beside it."
+    }
+  ]
+}

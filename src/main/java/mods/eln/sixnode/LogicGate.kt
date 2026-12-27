@@ -40,6 +40,9 @@ open class LogicGateDescriptor(name: String, obj: Obj3D?, functionName: String, 
 
     internal val function = functionClass.newInstance()
 
+    /** A chip of its own, with a memory of its own. */
+    fun newFunction(): LogicFunction = function.javaClass.newInstance()
+
     init {
         pins[0] = obj?.getPart("Output")
         for (i in 1..function.inputCount) pins[i] = obj?.getPart("Input$i")
@@ -102,7 +105,7 @@ open class LogicGateElement(node: SixNode, side: Direction, sixNodeDescriptor: S
     private val outputProcess = NbtElectricalGateOutputProcess("outputProcess", outputPin)
     private val inputPins = arrayOfNulls<NbtElectricalGateInput>(3)
 
-    protected val function = if (descriptor.function.hasState) descriptor.function.javaClass.newInstance()
+    protected val function = if (descriptor.function.hasState) descriptor.newFunction()
     else descriptor.function
 
     init {
@@ -315,7 +318,7 @@ class Oscillator : LogicFunction() {
     override val hasState = true
     override val inputCount = 1
     override val infos =
-        tr("Outputs a rectangular signal which's frequency\ndepends to the input voltage. The higher the\ninput voltage - the higher the frequency.")
+        tr("Outputs a rectangular signal which's frequency\ndepends to the input voltage. The higher the\ninput voltage - the higher the frequency.\nPut a Signal Trimmer at its back and\nset it to 2.5 V or more.")
     private var ramp = 0.0
     private var state = false
 

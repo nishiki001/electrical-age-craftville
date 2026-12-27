@@ -31,6 +31,8 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
+import net.minecraft.util.math.BlockPos;
+import javax.annotation.Nullable;
 
 public abstract class TransparentNodeElement implements GhostObserver, IPlayer, INodeElement {
 
@@ -190,6 +192,11 @@ public abstract class TransparentNodeElement implements GhostObserver, IPlayer, 
         return null;
     }
 
+    /** What a pipe at this block of the machine reaches. */
+    @Nullable
+    public IFluidHandler getFluidHandler(BlockPos at) {
+        return getFluidHandler();
+    }
 
     public void onNeighborBlockChange() {
         checkCanStay(false);

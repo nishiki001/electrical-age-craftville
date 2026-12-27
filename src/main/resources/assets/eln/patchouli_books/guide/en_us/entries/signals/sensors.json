@@ -1,0 +1,13 @@
+{
+  "name": "Sensors",
+  "icon": "eln:sixnode:6656",
+  "category": "signals",
+  "sortnum": 5,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Each turns something in the world into a signal of 0 to 5 V: daylight, light, rain, wind, warmth, moisture, mobs, fire. The scanner looks into the chest or machine in front of it and tells how full it is."
+    }
+  ]
+}

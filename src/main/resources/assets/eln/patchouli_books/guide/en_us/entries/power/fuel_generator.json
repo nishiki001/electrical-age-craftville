@@ -1,0 +1,17 @@
+{
+  "name": "Fuel generator",
+  "icon": "eln:transparentnode:4289",
+  "category": "power",
+  "sortnum": 11,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Burns light fuels, such as BuildCraft's fuels or ethanol, straight into power. Fill it with a bucket or a pipe, then click it to start, and click again to stop. It gives up when the line pulls its voltage below half for a second."
+    },
+    {
+      "type": "text",
+      "text": "Front and back are both its plus. Its minus is the ground, inside. So the end of your circuit goes to a Ground Cable, never back to the other side of the generator."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Brushes",
+  "icon": "eln:shared_item:7631",
+  "category": "light",
+  "sortnum": 4,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Paint a cable. Cables of different colours do not touch, so two lines can lie side by side."
+    }
+  ]
+}

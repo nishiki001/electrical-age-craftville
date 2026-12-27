@@ -28,7 +28,7 @@ import java.io.DataInputStream
 import java.io.DataOutputStream
 
 class FuelGeneratorDescriptor(name: String, internal val obj: Obj3D?, internal val cable: ElectricalCableDescriptor,
-                              internal val nominalPower: Double, internal val maxVoltage: Double,
+                              val nominalPower: Double, val maxVoltage: Double,
                               tankCapacityInSecondsAtNominalPower: Double)
     : TransparentNodeDescriptor(name, FuelGeneratorElement::class.java, FuelGeneratorRender::class.java, EntityMetaTag.Fluid) {
     companion object {
@@ -47,9 +47,10 @@ class FuelGeneratorDescriptor(name: String, internal val obj: Obj3D?, internal v
         }
 
         const val TankCapacity = 2 * Fluid.BUCKET_VOLUME
-        val GeneratorBailOutVoltageRatio = 0.5
+        const val GeneratorBailOutVoltageRatio = 0.5
         val MinimalLoadFractionOfNominalPower = 0.1
-        val VoltageStabilizationGracePeriod = 1.0
+        /** Seconds that it bears a line which pulls its voltage down. */
+        const val GracePeriod = 1.0
     }
 
     internal val tankEnergyCapacity = tankCapacityInSecondsAtNominalPower * nominalPower;
@@ -84,6 +85,8 @@ class FuelGeneratorDescriptor(name: String, internal val obj: Obj3D?, internal v
         list.add(tr("Fill it with a bucket or a pipe, then click it to start."))
 
         list.add(tr("Produces electricity using gasoline."))
+        list.add(tr("Front and back are both the plus. The minus is the ground:"))
+        list.add(tr("end your circuit in a Ground Cable, not at the other side."))
         list.add("  " + tr("Nominal voltage: %s V", Utils.plotValue(cable.electricalNominalVoltage)))
         list.add("  " + tr("Nominal power: %s W", Utils.plotValue(nominalPower)))
     }
@@ -97,7 +100,7 @@ class FuelGeneratorElement(transparentNode: TransparentNode, descriptor_: Transp
     internal var descriptor = descriptor_ as FuelGeneratorDescriptor
     internal val tank = PreciseElementFluidHandler(FuelGeneratorDescriptor.TankCapacity)
     internal var on by published(false)
-    internal var voltageGracePeriod = 0.0
+    internal var voltageGracePeriod = FuelGeneratorDescriptor.GracePeriod
 
     init {
         electricalLoadList.add(positiveLoad)
@@ -153,7 +156,7 @@ class FuelGeneratorElement(transparentNode: TransparentNode, descriptor_: Transp
         val held = player.heldItemMainhand
         if (listOf(Items.multiMeterElement, Items.thermometerElement, Items.allMeterElement).any { it.checkSameItemStack(held) }) return false
         on = !on && tank.fluidAmount > 0
-        if (on) voltageGracePeriod = FuelGeneratorDescriptor.VoltageStabilizationGracePeriod
+        if (on) voltageGracePeriod = FuelGeneratorDescriptor.GracePeriod
         return true
     }
 
@@ -234,11 +237,11 @@ class FuelGeneratorSlowProcess(internal val generator: FuelGeneratorElement) : I
                 generator.on = false
             }
 
-            if (generator.voltageGracePeriod > 0) {
-                generator.voltageGracePeriod -= time;
-            } else if (generator.positiveLoad.u <
-                FuelGeneratorDescriptor.GeneratorBailOutVoltageRatio * generator.descriptor.maxVoltage) {
-                generator.on = false;
+            if (generator.positiveLoad.u >= FuelGeneratorDescriptor.GeneratorBailOutVoltageRatio * generator.descriptor.maxVoltage) {
+                generator.voltageGracePeriod = FuelGeneratorDescriptor.GracePeriod
+            } else {
+                generator.voltageGracePeriod -= time
+                if (generator.voltageGracePeriod <= 0) generator.on = false
             }
         }
 

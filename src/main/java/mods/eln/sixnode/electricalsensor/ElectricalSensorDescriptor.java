@@ -60,12 +60,15 @@ public class ElectricalSensorDescriptor extends SixNodeDescriptor {
     public void addInformation(ItemStack itemStack, EntityPlayer entityPlayer, List list, boolean par4) {
         super.addInformation(itemStack, entityPlayer, list, par4);
         if (voltageOnly) {
-            list.add(tr("Measures voltage on cables."));
-            list.add(tr("Has a signal output."));
+            list.add(tr("Reads the voltage of a cable at its back,"));
+            list.add(tr("and gives a signal of 0 to 5 V at its front."));
+            list.add(tr("Click it: put a cable like the one you measure in its slot,"));
+            list.add(tr("and say which voltage 5 V stands for."));
         } else {
-            list.add(tr("Measures electrical values on cables."));
-            list.add(tr("Can measure Voltage/Power/Current"));
-            list.add(tr("Has a signal output."));
+            list.add(tr("Goes into a line, which runs through its left and right."));
+            list.add(tr("Gives volts, amperes or watts as a signal of 0 to 5 V at its front."));
+            list.add(tr("Click it: put a cable like that of the line in its slot,"));
+            list.add(tr("and say which value 5 V stands for."));
         }
     }
 

@@ -1,0 +1,13 @@
+{
+  "name": "Thermal cable",
+  "icon": "eln:sixnode:3072",
+  "category": "power",
+  "sortnum": 2,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Leads heat from a furnace to a turbine, and from a turbine to a dissipator. It loses some on the way, so keep it short."
+    }
+  ]
+}

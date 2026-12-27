@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "conditions": [{"type": "forge:mod_loaded", "modid": "patchouli"}],
+  "ingredients": [{"item": "minecraft:book"}, {"item": "eln:shared_item", "data": 4160}],
+  "result": {"item": "patchouli:guide_book", "nbt": {"patchouli:book": "eln:guide"}}
+}

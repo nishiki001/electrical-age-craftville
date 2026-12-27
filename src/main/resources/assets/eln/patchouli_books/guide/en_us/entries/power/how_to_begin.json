@@ -1,0 +1,17 @@
+{
+  "name": "How to begin",
+  "icon": "eln:shared_item:7684",
+  "category": "power",
+  "sortnum": 0,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Electricity here has a voltage (V) and a current (A). Four cables carry four voltages: 50, 200, 800 and 3200 V, green, blue, orange and red. A machine wants the voltage in its name. With less it works slowly, with much more it explodes."
+    },
+    {
+      "type": "text",
+      "text": "A first set-up: a Wind Turbine or a Stone Heat Furnace with a 50V Turbine, Low Voltage Cable, a Cost Oriented Battery, and a 50V Macerator on the same line. To see what a cable carries, click it with a MultiMeter: it tells volts and amperes.$(br2)This item is one of the materials. Look up its uses to see where it goes."
+    }
+  ]
+}

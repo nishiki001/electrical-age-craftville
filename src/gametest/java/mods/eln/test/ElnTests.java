@@ -80,6 +80,7 @@ public class ElnTests {
     private final List<ItemStack> parts = new ArrayList<>();
     private final Map<ItemStack, BlockPos> placed = new LinkedHashMap<>();
     private WorkingParts working;
+    private BookCircuits book;
     private int tick, problems, before;
     private long started, slowest;
     private BlockPos poweredBox, idleBox, press, burning, dry;
@@ -323,6 +324,8 @@ public class ElnTests {
             dry = turbine(lines.east(80));
             press = lines.east(40);
             working = new WorkingParts(lines.add(0, 0, -200));
+            book = new BookCircuits(lines.add(0, 0, -260));
+            BookCircuits.pictures(problem -> check(false, problem));
             ground(press, 5);
             source(press.east(2), 200);
             put(part("Medium Voltage Cable"), press.east());
@@ -335,6 +338,7 @@ public class ElnTests {
         }
         if (tick > PLACE && tick < SAVE) {
             working.tick(problem -> check(false, problem));
+            book.tick(problem -> check(false, problem));
         }
         if (tick == SAVE) {
             running();

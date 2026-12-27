@@ -1,0 +1,13 @@
+{
+  "name": "Protection",
+  "icon": "eln:sixnode:6272",
+  "category": "power",
+  "sortnum": 15,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "A breaker opens when the voltage leaves the limits you set, or when the cable gets too hot. A fuse burns through instead, and wants a new one. Either is cheaper than what stands behind it."
+    }
+  ]
+}

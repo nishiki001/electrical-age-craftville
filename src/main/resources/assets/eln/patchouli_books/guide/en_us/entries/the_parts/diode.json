@@ -7,12 +7,20 @@
   "pages": [
     {
       "type": "text",
-      "text": "Lets current through one way only. The plus goes to the back of the arrow, and the current leaves at the bar.$(br2)It costs about a volt. Mind its limit: 10 A for the small one."
+      "text": "A valve that opens one way only. Current goes with the arrow and stops at the bar.$(br2)It costs about a volt. Mind its limit: 10 A for the small one."
     },
     {
       "type": "eln:circuit",
       "circuit": "diode",
       "title": "With and Against"
+    },
+    {
+      "type": "text",
+      "text": "$(l)You need$()$(br)6 x Low Voltage Cable$(br)2 x 10A Diode$(br)2 x Resistor with 36 Coal Dust$(br)2 x Ground Cable$(br)1 x 50V Fuel Generator"
+    },
+    {
+      "type": "text",
+      "text": "The way it lies is easy to get wrong. If nothing comes out, turn it twice with the Wrench.$(br2)$(l)What it is good for$()$(br2)Between a generator and a battery, it keeps the battery from flowing back when the generator stops.$(br2)Four of them make a rectifier."
     }
   ]
 }

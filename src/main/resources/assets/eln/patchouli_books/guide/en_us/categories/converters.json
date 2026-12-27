@@ -1,6 +1,6 @@
 {
   "name": "Converters",
-  "description": "Build your own. The DC-DC Converter does the same in one block.",
+  "description": "Build your own. The DC-DC Converter does the same in one block, but this is more fun.",
   "icon": "eln:transparentnode:128",
-  "sortnum": 2
+  "sortnum": 3
 }

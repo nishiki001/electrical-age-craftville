@@ -1,0 +1,26 @@
+{
+  "name": "Radial Motor",
+  "icon": "eln:transparentnode:522",
+  "category": "shafts_and_engines",
+  "sortnum": 3,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "It needs no starter: fuel in, and it turns. But it does not know when to stop.$(br2)With nothing to hold it back it passes 250 rad/s after about ten seconds, and breaks."
+    },
+    {
+      "type": "eln:shaft",
+      "line": "runaway",
+      "title": "Too Fast"
+    },
+    {
+      "type": "text",
+      "text": "A load holds it. But your machines are not always on, and then it runs away.$(br2)What you want is less fuel when it is fast. That is the $(l)throttle$(): a signal at its foot. 5 V is full fuel, 0 V is none. Without a cable there it takes all it can.$(br2)The next lesson builds the circuit for it."
+    },
+    {
+      "type": "text",
+      "text": "$(l)Placing it$()$(br2)Its body fills three by three blocks behind the axle, and reaches one block below it. So put it on a post one block high.$(br2)The pipe goes to the red box, at one of its two lower blocks. A bucket works anywhere.$(br2)The signal goes to its foot, from any side."
+    }
+  ]
+}

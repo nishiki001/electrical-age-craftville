@@ -1,0 +1,29 @@
+{
+  "name": "How a Shaft Works",
+  "icon": "eln:transparentnode:530",
+  "category": "shafts_and_engines",
+  "sortnum": 0,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "An engine turns an axle, and a generator on the same axle makes power from that. Everything on one axle turns at the same speed, counted in rad/s.$(br2)200 rad/s is good. Above $(l)250$() it breaks.$(br2)Click a part with an empty hand: it tells its speed."
+    },
+    {
+      "type": "text",
+      "text": "More drive than load: it gets faster. More load than drive: it gets slower.$(br2)The voltage follows the speed. A 200V Generator gives 200 V at 200 rad/s, and 100 V at 100.$(br2)A Flywheel makes all of this slower, so you have more time to react."
+    },
+    {
+      "type": "text",
+      "text": "$(l)A generator is also a motor.$() If its cable has more volts than it makes itself, it turns the axle. That is how you start a gas turbine.$(br2)It also means that a battery turns the axle when the engine stops, until the battery is empty. A diode in the cable prevents that."
+    },
+    {
+      "type": "text",
+      "text": "$(l)How strong is it?$()$(br2)50V Generator: 0.5 kW$(br)200V Generator: 2.5 kW$(br)Radial Motor: 3.4 kW$(br)Gas Turbine: 8.5 kW$(br)Steam Turbine: 16 kW$(br2)One generator is too small for a whole turbine. Put several on one axle, or give the turbine less."
+    },
+    {
+      "type": "text",
+      "text": "$(l)Building a line$()$(br)1. Stand before the row and always look the same way.$(br)2. Place the parts side by side, so that their axles meet.$(br)3. Join them while they stand still. If two parts turn at very different speeds, they explode when they touch. A Clutch joins them safely."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Which Side Is Which",
+  "icon": "eln:shared_item:7692",
+  "category": "first_steps",
+  "sortnum": 3,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Small parts lie flat on the floor, and have sides that matter. If one does not join its cable, it lies the wrong way.$(br2)Click it with the $(l)Wrench$() to turn it by a quarter.$(br2)Most have two ends, left and right. A relay has its signal at the front. A chip gives its answer at the front."
+    },
+    {
+      "type": "text",
+      "text": "$(l)Machines$() do not turn. They face you when you place them. Break one and place it again from another side.$(br2)Shaft machines have the axle left and right, and the cable at the front or the back.$(br2)So stand before the whole row, always look the same way, and place one beside the other."
+    }
+  ]
+}

@@ -11,8 +11,10 @@ import mods.eln.node.transparent.*
 import mods.eln.sim.IProcess
 import mods.eln.sim.process.destruct.WorldExplosion
 import mods.eln.sound.LoopedSound
+import net.minecraft.entity.player.EntityPlayer
 import net.minecraft.item.ItemStack
 import net.minecraft.nbt.NBTTagCompound
+import net.minecraft.util.text.TextComponentString
 import org.lwjgl.opengl.GL11
 import org.lwjgl.opengl.GL12
 import java.io.DataInputStream
@@ -250,6 +252,8 @@ abstract class SimpleShaftElement(node: TransparentNode, transparentNodeDescript
     }
 
     override fun initialize() {
+        // Before the processes start to run, or a new part would bear any speed.
+        slowProcessList.add(createShaftWatchdog(this).set(WorldExplosion(coordinate()).machineExplosion()))
         reconnect()
         val rads = shaft.rads  // Carry over loaded rads, if any
         shaft = ShaftNetwork(this, shaftConnectivity.iterator())
@@ -258,8 +262,6 @@ abstract class SimpleShaftElement(node: TransparentNode, transparentNodeDescript
             // These calls can still change the speed via mergeShaft
             shaft.connectShaft(this, it)
         }
-        val exp = WorldExplosion(coordinate()).machineExplosion()
-        slowProcessList.add(createShaftWatchdog(this).set(exp))
 
         val desc = transparentNodeDescriptor as? SimpleShaftDescriptor
         desc?.shaftGhostPorts?.forEach { port ->
@@ -290,6 +292,17 @@ abstract class SimpleShaftElement(node: TransparentNode, transparentNodeDescript
     override fun readFromNBT(nbt: NBTTagCompound) {
         super.readFromNBT(nbt)
         shaft.readFromNBT(nbt, "shaft")
+    }
+
+    /** What this part does at the moment, or what it waits for. */
+    protected open fun status(): String? = null
+
+    /** An empty hand feels how fast the shaft turns. */
+    override fun onBlockActivated(player: EntityPlayer, side: Direction, vx: Float, vy: Float, vz: Float): Boolean {
+        if (hasGui() || !player.heldItemMainhand.isEmpty) return false
+        val speed = tr("%s of at most %s", Utils.plotRads("", shaft.rads).trim(), Utils.plotRads("", absoluteMaximumShaftSpeed).trim())
+        player.sendStatusMessage(TextComponentString(status()?.let { "$speed, $it" } ?: speed), true)
+        return true
     }
 
     override fun multiMeterString(side: Direction): String {

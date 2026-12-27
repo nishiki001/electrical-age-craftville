@@ -7,12 +7,20 @@
   "pages": [
     {
       "type": "text",
-      "text": "It fills with charge and gives it back, so it smooths a voltage. Place it between the line and the ground.$(br2)Empty it is 0 F and does nothing. It needs redstone, which makes it larger, and Dielectric, which lets it bear more volts but makes it smaller."
+      "text": "A small tank beside the pipe. It fills when the pressure rises, and gives back when it falls. So it keeps a voltage even.$(br2)Its size is in farads (F). It goes between the line and the ground."
     },
     {
       "type": "eln:circuit",
       "circuit": "capacitor",
       "title": "Filling Up"
+    },
+    {
+      "type": "text",
+      "text": "$(l)You need$()$(br)1 x 50V Fuel Generator$(br)2 x Low Voltage Cable$(br)1 x Low Voltage Switch$(br)1 x Resistor with 48 Coal Dust$(br)1 x Power Capacitor with 6 Redstone and 4 Dielectric$(br)1 x Ground Cable"
+    },
+    {
+      "type": "text",
+      "text": "In its window:$(br2)$(l)Redstone$() makes it larger.$(br)$(l)Dielectric$() lets it bear more volts, but makes it smaller.$(br2)Empty it is 0 F and does nothing.$(br2)Watch the curve: fast at first, then slower, as the pressure on both sides becomes the same."
     }
   ]
 }

@@ -8,10 +8,12 @@ import mods.eln.gui.GuiTextFieldEln
 import mods.eln.gui.IGuiObject
 import mods.eln.i18n.I18N
 import mods.eln.init.Cable
+import mods.eln.i18n.I18N.tr
 import mods.eln.misc.Direction
 import mods.eln.misc.LRDU
 import mods.eln.misc.LRDUMask
 import mods.eln.misc.Obj3D
+import mods.eln.misc.Utils
 import mods.eln.node.NodeBase
 import mods.eln.node.transparent.EntityMetaTag
 import mods.eln.node.transparent.TransparentNode
@@ -25,6 +27,7 @@ import mods.eln.sim.nbt.NbtElectricalGateOutputProcess
 import net.minecraft.client.gui.GuiButton
 import net.minecraft.client.gui.GuiScreen
 import net.minecraft.entity.player.EntityPlayer
+import net.minecraft.item.ItemStack
 import net.minecraft.nbt.NBTTagCompound
 import java.io.ByteArrayOutputStream
 import java.io.DataInputStream
@@ -38,6 +41,11 @@ class TachometerDescriptor(baseName: String, obj: Obj3D) : SimpleShaftDescriptor
     override val obj = obj
     override val static = arrayOf(obj.getPart("Stand"), obj.getPart("Cowl"))
     override val rotating = arrayOf(obj.getPart("Shaft"))
+
+    override fun addInformation(stack: ItemStack, player: EntityPlayer, list: MutableList<String>, par4: Boolean) {
+        list.add(tr("Tells the speed of its shaft as a signal,"))
+        list.add(tr("at the front and at the back: %s are 5 V.", Utils.plotRads("", absoluteMaximumShaftSpeed).trim()))
+    }
 }
 
 open class TachometerElement(node: TransparentNode, desc_: TransparentNodeDescriptor) : SimpleShaftElement(node, desc_) {
@@ -74,9 +82,6 @@ open class TachometerElement(node: TransparentNode, desc_: TransparentNodeDescri
     }
 
     override fun thermoMeterString(side: Direction?): String? = null
-
-    override fun onBlockActivated(entityPlayer: EntityPlayer?, side: Direction?, vx: Float, vy: Float,
-                                  vz: Float): Boolean = false
 
     override fun networkSerialize(stream: DataOutputStream) {
         super.networkSerialize(stream)

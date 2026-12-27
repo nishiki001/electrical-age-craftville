@@ -7,12 +7,20 @@
   "pages": [
     {
       "type": "text",
-      "text": "It holds the current back. More coal dust in its window means less resistance.$(br2)Two in a row share the voltage. Two of the same share it in half. The current turns into heat, so a strong current wants a large resistance, or cooling."
+      "text": "A narrow spot in the pipe. It holds the current back, and turns what it takes into heat.$(br2)Its size is in ohms. Volts divided by ohms are the amperes: 50 V at 10 ohms push 5 A.$(br2)More coal dust in its window means more ohms: 36 are 10, 48 are 100."
     },
     {
       "type": "eln:circuit",
       "circuit": "divider",
       "title": "Half the Voltage"
+    },
+    {
+      "type": "text",
+      "text": "$(l)You need$()$(br)1 x 50V Fuel Generator$(br)2 x Low Voltage Cable$(br)2 x Resistor with 48 Coal Dust$(br)1 x Ground Cable"
+    },
+    {
+      "type": "text",
+      "text": "Two in a row share the voltage. Two of the same share it in half, so between them you find 26 V. That is a $(l)voltage divider$().$(br2)It is good for a small signal, and bad for power: half of everything becomes heat.$(br2)A hot resistor breaks. Take more ohms, or a Thermal Dissipator."
     }
   ]
 }

@@ -4,6 +4,7 @@ import mods.eln.init.Config
 import mods.eln.Eln
 import mods.eln.cable.CableRenderDescriptor
 import mods.eln.init.Cable
+import mods.eln.i18n.I18N.tr
 import mods.eln.misc.*
 import mods.eln.node.NodeBase
 import mods.eln.node.transparent.EntityMetaTag
@@ -41,6 +42,10 @@ class GeneratorDescriptor(
     thermalLoadInitializer: ThermalLoadInitializer) :
     SimpleShaftDescriptor(name, GeneratorElement::class, GeneratorRender::class, EntityMetaTag.Basic) {
 
+    companion object {
+        const val MOTOR_EFFICIENCY = 0.75
+    }
+
     val RtoU = LinearFunction(0f, 0f, nominalRads, nominalU)
     val cable = cable
     val thermalLoadInitializer = thermalLoadInitializer
@@ -49,6 +54,8 @@ class GeneratorDescriptor(
     val nominalP = nominalP
     val nominalU = nominalU
     val generationEfficiency = 0.95
+    /** Most it draws from a line to turn the shaft, in watts. A fuel generator of the same voltage can give that. */
+    val motorP = nominalP / 2.0
     override val sound = "eln:generator"
 
     init {
@@ -74,7 +81,11 @@ class GeneratorDescriptor(
     ).requireNoNulls()
 
     override fun addInformation(stack: ItemStack, player: EntityPlayer, list: MutableList<String>, par4: Boolean) {
-        list.add("Converts mechanical energy into electricity, or (badly) vice versa.")
+        list.add(tr("Converts mechanical energy into electricity, or (badly) vice versa."))
+        list.add(tr("The voltage rises with the speed, and it is direct current."))
+        list.add(tr("A line with more volts turns it: so it starts a gas turbine,"))
+        list.add(tr("and so it empties a battery when the turbine stops. A diode prevents that."))
+        list.add(Utils.plotPower("  " + tr("Power as a motor: "), motorP))
         list.add("Nominal usage ->")
         list.add(Utils.plotVolt("  Voltage out: ", nominalU.toDouble()))
         list.add(Utils.plotPower("  Power out: ", nominalP.toDouble()))
@@ -197,15 +208,18 @@ class GeneratorElement(node: TransparentNode, desc_: TransparentNodeDescriptor) 
             // Some comments on what math is going on would be great.
             val th = positiveLoad.getSubSystem().getTh(positiveLoad, electricalPowerSource)
             var Ut: Double
-            if (targetU < th.U) {
-                Ut = th.U * 0.999 + targetU * 0.001
-            } else if (th.isHighImpedance()) {
+            if (th.isHighImpedance()) {
                 Ut = targetU
             } else {
+                // The power it gives grows with the volts that it is above the line, and what it draws with those below.
                 val a = 1 / th.R
                 val b = desc.powerOutPerDeltaU - th.U / th.R
                 val c = -desc.powerOutPerDeltaU * targetU
                 Ut = (-b + Math.sqrt(b * b - 4 * a * c)) / (2 * a)
+                if (targetU < th.U) {
+                    val drawn = th.U * th.U - 4 * desc.motorP * th.R
+                    Ut = Math.max(Ut, (th.U + Math.sqrt(Math.max(drawn, 0.0))) / 2)
+                }
             }
             electricalPowerSource.setU(Ut)
         }
@@ -223,7 +237,7 @@ class GeneratorElement(node: TransparentNode, desc_: TransparentNodeDescriptor) 
             powerFraction = (p / desc.nominalP).toFloat()
             var E = p * time
             if (E < 0)
-                E *= 0.75  // Not a very efficient motor.
+                E *= GeneratorDescriptor.MOTOR_EFFICIENCY  // Not a very efficient one.
             maybePublishE(E / time)
             // The Math.max makes the shaft harder to spin up without an auxilliary power source.
             E += defaultDrag * Math.max(shaft.rads, 10.0)
@@ -272,8 +286,13 @@ class GeneratorElement(node: TransparentNode, desc_: TransparentNodeDescriptor) 
 
     override fun thermoMeterString(side: Direction?) = Utils.plotCelsius("T", thermal.getT())
 
-    override fun onBlockActivated(entityPlayer: EntityPlayer?, side: Direction?, vx: Float, vy: Float, vz: Float): Boolean {
-        return false
+    override fun status(): String {
+        val power = electricalPowerSource.p
+        return when {
+            power > desc.nominalP * 0.01 -> tr("gives %s at %s", Utils.plotPower("", power).trim(), Utils.plotVolt("", electricalPowerSource.u).trim())
+            power < -desc.nominalP * 0.01 -> tr("turns the shaft with %s", Utils.plotPower("", -power).trim())
+            else -> tr("has %s and no load", Utils.plotVolt("", electricalPowerSource.u).trim())
+        }
     }
 
     override fun networkSerialize(stream: DataOutputStream) {

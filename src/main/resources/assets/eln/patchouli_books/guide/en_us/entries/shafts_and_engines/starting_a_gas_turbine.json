@@ -1,0 +1,30 @@
+{
+  "name": "Starting a Gas Turbine",
+  "icon": "eln:transparentnode:521",
+  "category": "shafts_and_engines",
+  "sortnum": 1,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "It burns its fuel only above $(l)159 rad/s$(). Below that it just sits there, full tank or not. Something has to turn it first, like the starter of a car.$(br2)The starter is the generator on its own axle. Give that generator power."
+    },
+    {
+      "type": "eln:shaft",
+      "line": "gas",
+      "title": "The Starter"
+    },
+    {
+      "type": "text",
+      "text": "$(l)You need$()$(br)1 x Gas Turbine$(br)1 x Simple Shaft$(br)1 x 200V Generator$(br)1 x 200V Fuel Generator$(br)1 x Medium Voltage Switch$(br)Medium Voltage Cable$(br2)Turbine, shaft and generator in one row. Cable from the 200V Generator to the switch, and from there to the Fuel Generator."
+    },
+    {
+      "type": "text",
+      "text": "1. Fill the turbine and the Fuel Generator.$(br)2. Close the switch and start the Fuel Generator.$(br)3. Wait about 8 seconds.$(br)4. Click the turbine with an empty hand. Above 159 rad/s it burns.$(br)5. Open the switch. The turbine now runs alone, and the 200V Generator gives power."
+    },
+    {
+      "type": "text",
+      "text": "$(l)It does not catch?$()$(br2)Too weak: the 50V pair needs over a minute. Use 200 V.$(br)Too heavy: a Flywheel makes the start much longer.$(br)Too much load: join your machines after the start.$(br2)Without a load it stays at about 242 rad/s, just below the limit."
+    }
+  ]
+}

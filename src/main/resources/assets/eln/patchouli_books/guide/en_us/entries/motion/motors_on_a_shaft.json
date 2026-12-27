@@ -15,7 +15,11 @@
     },
     {
       "type": "text",
-      "text": "It starts by itself and wants a generator on the axle. A signal at its foot throttles it.$(br2)The Crank Shaft is turned by hand, by clicking it again and again: enough to start a small line and to try things out. No other shaft can be turned by hand."
+      "text": "It starts by itself, and without a load it gets too fast after about ten seconds and breaks. A signal at its foot throttles it. A tachometer, a PID Regulator and a Signal Trimmer make a governor out of that: the guide book shows how."
+    },
+    {
+      "type": "text",
+      "text": "The Crank Shaft is turned by hand, by clicking it again and again: enough to start a small line and to try things out. No other shaft can be turned by hand."
     }
   ]
 }

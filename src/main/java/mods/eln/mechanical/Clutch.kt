@@ -407,7 +407,6 @@ class ClutchElement(node: TransparentNode, desc_: TransparentNodeDescriptor) : S
 
     override fun getThermalLoad(side: Direction, lrdu: LRDU): ThermalLoad? = null
     override fun thermoMeterString(side: Direction): String = ""
-    override fun onBlockActivated(player: EntityPlayer, side: Direction, vx: Float, vy: Float, vz: Float): Boolean = false
 }
 
 class ClutchRender(entity: TransparentNodeEntity, desc_: TransparentNodeDescriptor) : ShaftRender(entity, desc_) {

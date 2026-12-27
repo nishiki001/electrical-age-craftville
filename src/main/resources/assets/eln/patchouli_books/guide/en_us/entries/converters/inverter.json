@@ -7,12 +7,20 @@
   "pages": [
     {
       "type": "text",
-      "text": "Makes alternating voltage: the current through the resistor turns around with every beat.$(br2)Four relays stand around it. Set two of them, across from each other, to rest closed in their window. The signal decides which pair is closed."
+      "text": "Makes alternating voltage: the current through the resistor turns around with every beat.$(br2)Four relays stand around it. Two of them, across from each other, connect it one way. Then the other two connect it the other way around."
     },
     {
       "type": "eln:circuit",
       "circuit": "inverter",
       "title": "Four Relays"
+    },
+    {
+      "type": "text",
+      "text": "$(l)You need$()$(br)15 x Signal Cable$(br)8 x Medium Voltage Cable$(br)1 x 50V Fuel Generator$(br)4 x Medium Voltage Relay$(br)1 x Resistor with 48 Coal Dust$(br)1 x Oscillator Chip$(br)2 x Ground Cable$(br)1 x Signal Trimmer"
+    },
+    {
+      "type": "text",
+      "text": "Set two of the relays, across from each other, to rest $(l)closed$() in their window. All four get the same signal, so one pair is always open and the other closed.$(br2)If two on the same side were closed at once, the current would go straight to the ground."
     }
   ]
 }

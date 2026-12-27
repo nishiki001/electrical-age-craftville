@@ -2,16 +2,16 @@
   "name": "Signals",
   "icon": "eln:sixnode:6080",
   "category": "first_steps",
-  "sortnum": 3,
+  "sortnum": 5,
   "read_by_default": true,
   "pages": [
     {
       "type": "text",
-      "text": "Signal Cable carries 0 to 5 V. It is a message, not power: 0 is no, 5 is yes, 2.5 is half.$(br2)Signal and power cables do not join. A probe turns power into a signal. A relay lets a signal switch power."
+      "text": "A signal is a message, not power. It runs on $(l)Signal Cable$() and goes from 0 to 5 V.$(br2)0 V is no, or nothing.$(br)5 V is yes, or everything.$(br)2.5 V is half.$(br2)So 4 V at an engine's throttle mean four fifths of its fuel."
     },
     {
       "type": "text",
-      "text": "In survival, a signal of your choice comes from the Signal Trimmer: click it to set it. The Signal Source is only for creative mode."
+      "text": "Signal Cable and power cable do not join. A $(l)probe$() turns power into a signal. A $(l)relay$() is a switch that a signal moves.$(br2)The $(l)Signal Trimmer$() gives a signal that you choose: click it. The Signal Source is only for creative mode."
     }
   ]
 }

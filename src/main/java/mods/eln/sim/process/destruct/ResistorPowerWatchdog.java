@@ -1,5 +1,6 @@
 package mods.eln.sim.process.destruct;
 
+import mods.eln.misc.Utils;
 import mods.eln.sim.mna.component.Resistor;
 
 public class ResistorPowerWatchdog extends ValueWatchdog {
@@ -22,5 +23,10 @@ public class ResistorPowerWatchdog extends ValueWatchdog {
     @Override
     double getValue() {
         return resistor.getP();
+    }
+
+    @Override
+    String plot(double value) {
+        return Utils.plotPower("", value);
     }
 }

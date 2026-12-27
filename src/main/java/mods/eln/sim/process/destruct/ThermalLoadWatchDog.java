@@ -1,5 +1,6 @@
 package mods.eln.sim.process.destruct;
 
+import mods.eln.misc.Utils;
 import mods.eln.sim.ThermalLoad;
 import mods.eln.sim.ThermalLoadInitializer;
 import mods.eln.sim.ThermalLoadInitializerByPowerDrop;
@@ -44,5 +45,10 @@ public class ThermalLoadWatchDog extends ValueWatchdog {
         this.min = t.coolLimit;
         this.timeoutReset = max * 0.1 * 10;
         return this;
+    }
+
+    @Override
+    String plot(double value) {
+        return Utils.plotCelsius("", value);
     }
 }

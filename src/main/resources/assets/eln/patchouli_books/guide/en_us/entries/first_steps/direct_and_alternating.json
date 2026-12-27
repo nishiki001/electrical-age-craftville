@@ -1,0 +1,21 @@
+{
+  "name": "Direct and Alternating",
+  "icon": "eln:sixnode:6017",
+  "category": "first_steps",
+  "sortnum": 6,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(l)Direct$() current always goes one way. $(l)Alternating$() current turns around again and again. In a real power plant that makes a sine wave."
+    },
+    {
+      "type": "text",
+      "text": "Here every generator, panel and battery gives direct current, also those on a shaft. The world counts in steps of a twentieth of a second, too slow for a real sine wave."
+    },
+    {
+      "type": "text",
+      "text": "So behind a generator, a rectifier has nothing to do.$(br2)To play with alternating voltage, make it yourself with four relays: the Inverter in the chapter Converters. Put the Rectifier behind it, and it is direct again.$(br2)It has corners instead of a round wave."
+    }
+  ]
+}

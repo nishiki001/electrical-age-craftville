@@ -33,7 +33,7 @@ import kotlin.math.cos
 import kotlin.math.pow
 
 class RadialMotorDescriptor(baseName: String, obj: Obj3D) :
-    SimpleShaftDescriptor(baseName, RadialMotorElement::class, RadialMotorRender::class, EntityMetaTag.Basic) {
+    SimpleShaftDescriptor(baseName, RadialMotorElement::class, RadialMotorRender::class, EntityMetaTag.Basic), ShaftEngine {
     companion object {
         const val GAS_GUZZLER_CONSTANT = 0.5
     }
@@ -63,6 +63,15 @@ class RadialMotorDescriptor(baseName: String, obj: Obj3D) :
     // <1 means "Can't be started without power".
     val efficiencyCurve: Float = 1.5f
     val optimalRads = absoluteMaximumShaftSpeed * 0.8f
+    override val fluids get() = fluidTypes
+    override val delay get() = inertia
+    override fun fluidConsumption(heat: Double) = fluidConsumption
+    override val ignitionRads = 0.0
+    override fun efficiency(rads: Double) = if (rads > 0.7 * absoluteMaximumShaftSpeed) {
+        cos(((rads - optimalRads) / (optimalRads * efficiencyCurve)) * (Math.PI / 2)).pow(3.0).coerceAtLeast(0.0) * GAS_GUZZLER_CONSTANT
+    } else {
+        0.25
+    }
     // Power stats
     val power: List<Double> by lazy {
         fluidTypes.map { FuelRegistry.heatEnergyPerMilliBucket(it) * fluidConsumption }
@@ -80,6 +89,8 @@ class RadialMotorDescriptor(baseName: String, obj: Obj3D) :
     override fun addInformation(stack: ItemStack, player: EntityPlayer, list: MutableList<String>, par4: Boolean) {
         list.add(tr("Converts %s into mechanical energy.",fluidDescription))
         list.add(tr("The pipe goes to the red box, at one of its two lower blocks."))
+        list.add(tr("Starts by itself. Without a load or a throttle signal"))
+        list.add(tr("it speeds up until it bursts."))
         list.add(tr("Nominal usage ->"))
         list.add("  "+ tr("%s input: %s mB/s",fluidDescription.replaceFirstChar { if (it.isLowerCase()) it.titlecase() else it.toString() },fluidConsumption))
         if (power.isEmpty()) {
@@ -114,13 +125,7 @@ class RadialMotorElement(node: TransparentNode, transparentNodeDescriptor: Trans
         override fun process(time: Double) {
             // Do anything at all?
             val target: Float
-            val computedEfficiency = if (shaft.rads > 0.7 * absoluteMaximumShaftSpeed) {
-                 cos(((shaft.rads - desc.optimalRads) / (desc.optimalRads * desc.efficiencyCurve)) * (Math.PI / 2))
-                     .pow(3.0).coerceAtLeast(0.0) * RadialMotorDescriptor.GAS_GUZZLER_CONSTANT
-            } else {
-                0.25
-            }
-            efficiency = computedEfficiency.toFloat()
+            efficiency = desc.efficiency(shaft.rads).toFloat()
             val th = if (throttle.connectedComponents.isNotEmpty()) throttle.normalized else 1.0
             target = (desc.fluidConsumption * th).toFloat()
 
@@ -154,6 +159,9 @@ class RadialMotorElement(node: TransparentNode, transparentNodeDescriptor: Trans
         slowProcessList.add(radialMotorSlowProcess)
         electricalLoadList.add(throttle)
     }
+
+    override fun status(): String =
+        if (tank.fluidAmount == 0) tr("has no fuel") else tr("burns %s of %s mB/s", fluidRate.toInt(), desc.fluidConsumption.toInt())
 
     /** By hand it can be filled anywhere. */
     override fun getFluidHandler() = tank

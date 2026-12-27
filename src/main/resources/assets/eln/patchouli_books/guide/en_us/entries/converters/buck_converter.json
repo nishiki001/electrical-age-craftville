@@ -7,12 +7,20 @@
   "pages": [
     {
       "type": "text",
-      "text": "Makes fewer volts, and wastes little.$(br2)The relay stands in the line and is closed half of the time. The coil and the capacitor even that out to half the voltage. While the relay is open, the diode lets the coil draw its current from the ground."
+      "text": "Makes fewer volts, and wastes little.$(br2)The relay stands in the line, and is closed half of the time. Coil and capacitor even that out to about half the voltage.$(br2)While the relay is open, the diode lets the coil draw its current from the ground."
     },
     {
       "type": "eln:circuit",
       "circuit": "buck",
       "title": "50 V to 28 V"
+    },
+    {
+      "type": "text",
+      "text": "3 x Ground Cable$(br)1 x 10A Diode$(br)1 x 50V Fuel Generator$(br)1 x Medium Voltage Relay$(br)4 x Medium Voltage Cable$(br)1 x Power Inductor with 13 Copper Cable and Optimal Ferromagnetic Core$(br)1 x Oscillator Chip$(br)1 x Power Capacitor with 7 Redstone and 4 Dielectric$(br)1 x Resistor with 48 Coal Dust$(br)1 x Signal Trimmer"
+    },
+    {
+      "type": "text",
+      "text": "$(l)Why not two resistors?$()$(br2)They would turn half of the power into heat. Here nothing holds the current back: the relay is either open or closed.$(br2)The arrow of the diode points away from the ground, to the line. The wrong way around, it ties the line to the ground."
     }
   ]
 }

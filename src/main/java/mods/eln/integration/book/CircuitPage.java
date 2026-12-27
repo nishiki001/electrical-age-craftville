@@ -6,18 +6,15 @@ import mods.eln.sim.mna.component.Capacitor;
 import mods.eln.sim.mna.component.Inductor;
 import mods.eln.sim.mna.component.Resistor;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.audio.PositionedSoundRecord;
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.renderer.BufferBuilder;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
-import net.minecraft.init.SoundEvents;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.ResourceLocation;
 import org.lwjgl.opengl.GL11;
 import vazkii.patchouli.api.IComponentRenderContext;
-import vazkii.patchouli.api.ICustomComponent;
 import vazkii.patchouli.api.VariableHolder;
 
 import java.util.ArrayList;
@@ -28,29 +25,28 @@ import java.util.Map;
 import static mods.eln.i18n.I18N.tr;
 
 /** A page of the guide book on which a circuit runs. Only Patchouli makes these, by their name in the template. */
-public class CircuitPage implements ICustomComponent {
+public class CircuitPage extends LivePage {
     private static final ResourceLocation SYMBOLS = new ResourceLocation(Eln.MODID, "textures/gui/circuit.png");
     private static final List<String> NAMES = Arrays.asList("source", "generator", "ground", "lamp", "lampon", "resistor", "coil", "capacitor",
         "diode", "open", "closed", "relayopen", "relayclosed", "chip", "trimmer", "probe", "logger", "swing");
     /** Room for a circuit, the size of a block, and the height of the graph. */
-    private static final int WIDTH = 116, HEIGHT = 76, BLOCK = 16, GRAPH = 30;
-    /** A page that was away for longer than this does not catch up. */
-    private static final int MOST_STEPS = 5;
+    private static final int HEIGHT = 76, BLOCK = 16, GRAPH = 30;
+    /** Where the button is that turns symbols into blocks. */
+    private static final int BUTTON = 131;
+    /** Whether all pages show blocks, as the reader left it. */
+    private static boolean blocks;
 
     /** The name of a circuit in circuits.json. */
     @VariableHolder
     public String circuit;
 
-    private transient int left, top;
     private transient float scale;
     private transient Circuit running;
-    private transient long time;
     private transient boolean touched;
 
     @Override
     public void build(int x, int y, int page) {
-        left = x;
-        top = y;
+        super.build(x, y, page);
         if (!Circuit.PLANS.containsKey(circuit)) {
             throw new IllegalArgumentException("There is no circuit " + circuit);
         }
@@ -60,7 +56,7 @@ public class CircuitPage implements ICustomComponent {
     public void onDisplayed(IComponentRenderContext context) {
         running = new Circuit(Circuit.PLANS.get(circuit));
         scale = Math.min(1, Math.min((float) WIDTH / (running.width * BLOCK), (float) HEIGHT / (running.height * BLOCK)));
-        time = Minecraft.getSystemTime();
+        begin();
         touched = false;
     }
 
@@ -92,39 +88,45 @@ public class CircuitPage implements ICustomComponent {
             y += GRAPH + 11;
         }
         font.drawSplitString(running.plan.hint, left, y, WIDTH, context.getHeaderColor());
+        String button = tr(blocks ? "Show symbols" : "Show blocks");
+        font.drawString(button, left + WIDTH - font.getStringWidth(button), top + BUTTON, 0x2D6BE0);
         font.setUnicodeFlag(unicode);
-        Circuit.Tile tile = under(mouseX, mouseY);
+        Circuit.Tile tile = under(context, mouseX, mouseY);
         if (tile != null) {
             context.setHoverTooltip(describe(tile));
         }
     }
 
-    private void run() {
-        long now = Minecraft.getSystemTime();
-        long steps = (long) ((now - time) / (Circuit.STEP * 1000));
-        for (int i = 0; i < Math.min(steps, MOST_STEPS); i++) {
-            running.step();
-            for (Circuit.Wire wire : running.wires) {
-                double current = wire.link.getCurrent();
-                // A trickle still has to be seen to move, and a flood must not blur.
-                wire.way += Math.abs(current) < 1e-4 ? 0 : Math.signum(current) * Math.min(0.5 + Math.sqrt(Math.abs(current)), 3);
-            }
+    @Override
+    protected void step() {
+        running.step();
+        for (Circuit.Wire wire : running.wires) {
+            double current = wire.link.getCurrent();
+            // A trickle still has to be seen to move, and a flood must not blur.
+            wire.way += Math.abs(current) < 1e-4 ? 0 : Math.signum(current) * Math.min(0.5 + Math.sqrt(Math.abs(current)), 3);
         }
-        time += (long) (steps * Circuit.STEP * 1000);
     }
 
-    /** The mouse comes relative to the page. */
-    private Circuit.Tile under(int mouseX, int mouseY) {
-        int x = (int) Math.floor((mouseX - columns()) / (BLOCK * scale)), y = (int) Math.floor((mouseY - top) / (BLOCK * scale));
-        return x < 0 || y < 0 || x >= running.width || y >= running.height ? null : running.at(x, y);
+    /** The part under the mouse. Only the book knows where on the screen its pages are. */
+    private Circuit.Tile under(IComponentRenderContext context, int mouseX, int mouseY) {
+        int size = Math.round(BLOCK * scale);
+        for (Circuit.Tile tile : running.tiles) {
+            if (context.isAreaHovered(mouseX, mouseY, (int) (columns() + tile.x * BLOCK * scale), (int) (top + tile.y * BLOCK * scale), size, size)) {
+                return tile;
+            }
+        }
+        return null;
     }
 
     @Override
     public void mouseClicked(IComponentRenderContext context, int mouseX, int mouseY, int button) {
-        Circuit.Tile tile = under(mouseX, mouseY);
+        Circuit.Tile tile = under(context, mouseX, mouseY);
         if (tile != null && running.click(tile)) {
             touched = true;
-            Minecraft.getMinecraft().getSoundHandler().playSound(PositionedSoundRecord.getMasterRecord(SoundEvents.UI_BUTTON_CLICK, 1));
+            click();
+        } else if (context.isAreaHovered(mouseX, mouseY, left + WIDTH / 2, top + BUTTON, WIDTH / 2, 9)) {
+            blocks = !blocks;
+            click();
         }
     }
 
@@ -224,6 +226,11 @@ public class CircuitPage implements ICustomComponent {
             mirror = to.rotateY() != tile.part.gate;
         }
         String symbol = symbol(tile);
+        if (blocks && !tile.stack.isEmpty()) {
+            drawBlock(tile);
+            drawHint(tile, symbol);
+            return;
+        }
         if (symbol.equals("ground")) {
             // Its picture hangs from above.
             to = running.wires.stream().filter(wire -> wire.from == tile || wire.to == tile).findFirst()
@@ -248,6 +255,11 @@ public class CircuitPage implements ICustomComponent {
         Tessellator.getInstance().draw();
         GlStateManager.enableCull();
         GlStateManager.popMatrix();
+        drawHint(tile, symbol);
+    }
+
+    /** A frame around what wants to be clicked. */
+    private void drawHint(Circuit.Tile tile, String symbol) {
         if (!touched && (tile.part.part.endsWith("Switch") || symbol.equals("trimmer"))) {
             int alpha = (int) (110 + 100 * Math.sin(Minecraft.getSystemTime() / 250.0));
             double x = tile.x * BLOCK, y = tile.y * BLOCK;
@@ -257,6 +269,22 @@ public class CircuitPage implements ICustomComponent {
             rect(x, y, x + 1, y + BLOCK, gold);
             rect(x + BLOCK - 1, y, x + BLOCK, y + BLOCK, gold);
         }
+    }
+
+    /** The part as it looks in the inventory, with a mark where its current or its signal leaves, and one where its gate is. */
+    private void drawBlock(Circuit.Tile tile) {
+        drawItem(tile.stack, tile.x * BLOCK, tile.y * BLOCK);
+        if (symbol(tile).matches("diode|chip|trimmer|probe|relay.*")) {
+            drawMark(tile, tile.part.to, 0xFFD23C28);
+        }
+        if (tile.part.gate != null) {
+            drawMark(tile, tile.part.gate, 0xFF2D6BE0);
+        }
+    }
+
+    private static void drawMark(Circuit.Tile tile, EnumFacing side, int color) {
+        double x = (tile.x + 0.5 + side.getXOffset() * 0.4) * BLOCK, y = (tile.y + 0.5 + side.getZOffset() * 0.4) * BLOCK;
+        rect(x - 1.5, y - 1.5, x + 1.5, y + 1.5, color);
     }
 
     private void drawGraph(FontRenderer font, int y) {
@@ -307,20 +335,5 @@ public class CircuitPage implements ICustomComponent {
             lines.add("§b" + Utils.plotAmpere("", Math.abs(tile.getCurrent())).trim());
         }
         return lines;
-    }
-
-    private static void rect(double x0, double y0, double x1, double y1, int color) {
-        int r = color >> 16 & 255, g = color >> 8 & 255, b = color & 255, a = color >>> 24;
-        double left = Math.min(x0, x1), right = Math.max(x0, x1), top = Math.min(y0, y1), bottom = Math.max(y0, y1);
-        GlStateManager.enableBlend();
-        GlStateManager.disableTexture2D();
-        BufferBuilder buffer = Tessellator.getInstance().getBuffer();
-        buffer.begin(GL11.GL_QUADS, DefaultVertexFormats.POSITION_COLOR);
-        buffer.pos(left, bottom, 0).color(r, g, b, a).endVertex();
-        buffer.pos(right, bottom, 0).color(r, g, b, a).endVertex();
-        buffer.pos(right, top, 0).color(r, g, b, a).endVertex();
-        buffer.pos(left, top, 0).color(r, g, b, a).endVertex();
-        Tessellator.getInstance().draw();
-        GlStateManager.enableTexture2D();
     }
 }

@@ -7,11 +7,11 @@
   "pages": [
     {
       "type": "text",
-      "text": "They work with every voltage between 0 and 5, not just yes and no. The PID regulator is the one to know: give it the value you have and the value you want, and it moves a valve, a burner or a motor until the two agree. Raise Kp until it reacts, add Ki until it arrives, and Kd if it swings."
+      "text": "They work with every voltage between 0 and 5, not just yes and no. The PID regulator is the one to know: give it the value you want at its back and the value you have at its right side, and its front moves a valve, a burner or a motor until the two agree."
     },
     {
       "type": "text",
-      "text": "The op-amp compares, the summing unit adds, the low-pass filter calms, sample and hold remembers."
+      "text": "Raise Kp until it reacts, add Ki until it arrives, and Kd if it swings.$(br2)The op-amp compares, the summing unit adds, the low-pass filter calms, sample and hold remembers."
     }
   ]
 }

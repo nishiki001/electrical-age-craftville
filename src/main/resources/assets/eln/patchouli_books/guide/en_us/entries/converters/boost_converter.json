@@ -7,7 +7,7 @@
   "pages": [
     {
       "type": "text",
-      "text": "Makes more volts out of few.$(br2)The relay closes, and current builds up in the coil. The relay opens, and the coil pushes it on through the diode, on top of the 50 V. The capacitor keeps the output even."
+      "text": "Makes more volts out of few.$(br2)$(l)Relay closed:$() a current grows in the coil.$(br)$(l)Relay open:$() the coil pushes it on through the diode, on top of the 50 V.$(br2)The capacitor keeps the output even in between."
     },
     {
       "type": "eln:circuit",
@@ -16,11 +16,19 @@
     },
     {
       "type": "text",
-      "text": "The relay goes from behind the coil to the GROUND, not back to the generator.$(br2)Use Medium Voltage Cable and a Medium Voltage Relay. The green cable blows up at these voltages.$(br2)Never run it without a load. With nothing to take the power, the voltage climbs until something bursts."
+      "text": "1 x 50V Fuel Generator$(br)1 x Power Inductor with 13 Copper Cable and Optimal Ferromagnetic Core$(br)5 x Medium Voltage Cable$(br)1 x 10A Diode$(br)1 x Signal Trimmer$(br)1 x Oscillator Chip$(br)1 x Medium Voltage Relay$(br)1 x Power Capacitor with 7 Redstone and 4 Dielectric$(br)1 x Resistor with 48 Coal Dust$(br)3 x Ground Cable"
     },
     {
       "type": "text",
-      "text": "If it does not boost:$(br2)Same voltage in and out? The lower wire goes back to the generator. Ground it instead.$(br2)The generator stalls? The coil is too small or the beat too slow. Use 13 cables and 4 V at the oscillator.$(br2)0 V? A coil or a probe without its cable lets nothing through."
+      "text": "$(l)Build it$()$(br)1. The upper row first: generator, coil, two cables, diode, three cables.$(br)2. The relay goes from the first cable behind the coil to a Ground Cable. Not back to the generator!$(br)3. Trimmer, oscillator and relay in a row. The trimmer lies at the back of the chip, and the chip's front looks at the relay's front."
+    },
+    {
+      "type": "text",
+      "text": "4. The capacitor and the resistor go from the output to the ground. The resistor is your load.$(br)5. Fill the windows as the list says, set the trimmer to 4 V, and start the generator.$(br2)$(l)Never run it without a load.$() With nothing to take the power, the voltage climbs until something breaks."
+    },
+    {
+      "type": "text",
+      "text": "$(l)If it does not boost$()$(br2)Same voltage in and out? The relay does not reach the ground, or gets no beat.$(br2)The generator stalls? The coil is too small or the beat too slow. Use 13 cables and 4 V.$(br2)0 V? A coil without its cable and core lets nothing through."
     }
   ]
 }

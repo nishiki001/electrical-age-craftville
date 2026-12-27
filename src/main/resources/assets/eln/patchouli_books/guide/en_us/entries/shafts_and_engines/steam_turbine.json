@@ -1,0 +1,22 @@
+{
+  "name": "Steam Turbine",
+  "icon": "eln:transparentnode:520",
+  "category": "shafts_and_engines",
+  "sortnum": 2,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "It starts by itself, but only with a lot of steam. At full power it takes $(l)7200 mB$() each second, as much as the largest boiler of Railcraft makes.$(br2)With a small boiler it hardly moves: standing still, it wastes nearly all of its steam. Turning, it wastes little."
+    },
+    {
+      "type": "eln:shaft",
+      "line": "steam",
+      "title": "Little Steam"
+    },
+    {
+      "type": "text",
+      "text": "So start it like a gas turbine, with power into its generator. At 150 rad/s a sixth of the steam, 1200 mB each second, is enough for one 200V Generator.$(br2)This page has that much. Try it without the starter, too.$(br2)Then switch on a load, or it gets too fast and breaks."
+    }
+  ]
+}

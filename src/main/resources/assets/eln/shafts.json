@@ -1,0 +1,18 @@
+{
+  "gas": {
+    "parts": ["200V Generator", "Simple Shaft", "Gas Turbine"], "mass": 10.5, "fluid": "fuel_light", "starter": 210, "load": 27,
+    "hint": "Click Fuel, then Starter. When it burns, switch the starter off and the load on."
+  },
+  "steam": {
+    "parts": ["200V Generator", "Simple Shaft", "Steam Turbine"], "mass": 10.5, "fluid": "steam", "supply": 1200, "starter": 210, "load": 15,
+    "hint": "Click Fuel, then Starter. At 150 rad/s switch the starter off and the load on."
+  },
+  "runaway": {
+    "parts": ["200V Generator", "Simple Shaft", "Radial Motor"], "mass": 10.5, "fluid": "fuel_light", "load": 15,
+    "hint": "Click Fuel and wait. Then try it again with the load on."
+  },
+  "governed": {
+    "parts": ["200V Generator", "Tachometer", "Simple Shaft", "Flywheel", "Radial Motor"], "mass": 61, "fluid": "fuel_light", "load": 27, "governor": 4,
+    "hint": "Click Fuel and wait. Then switch the load on and off."
+  }
+}

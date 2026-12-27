@@ -1,0 +1,21 @@
+{
+  "name": "Four Voltages",
+  "icon": "eln:sixnode:2060",
+  "category": "first_steps",
+  "sortnum": 1,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "There are four cables, and each bears so many volts:$(br2)Low, green: 50 V$(br)Medium, blue: 200 V$(br)High, orange: 800 V$(br)Very High, red: 3200 V"
+    },
+    {
+      "type": "text",
+      "text": "A machine has its voltage in its name. With less it is slow. With a third more it soon breaks, and so does a cable."
+    },
+    {
+      "type": "text",
+      "text": "Why not always 50 V? Because power is volts times amperes. 1000 W are 20 A at 50 V, but only 5 A at 200 V.$(br2)Current is what makes a cable hot. More volts bring the same power with less current, so less is lost on the way.$(br2)When something breaks, the chat tells you what it was and why."
+    }
+  ]
+}

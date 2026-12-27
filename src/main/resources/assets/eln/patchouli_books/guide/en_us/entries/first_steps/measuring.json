@@ -2,12 +2,12 @@
   "name": "Measuring",
   "icon": "eln:shared_item:896",
   "category": "first_steps",
-  "sortnum": 2,
+  "sortnum": 4,
   "read_by_default": true,
   "pages": [
     {
       "type": "text",
-      "text": "Click a cable with the MultiMeter to read volts and amperes at that moment.$(br2)To see a curve you need three things: a Voltage Probe, Signal Cable, and a Data Logger."
+      "text": "You cannot see electricity, so measure it. Click a cable with the $(l)MultiMeter$(): it tells volts and amperes.$(br2)Volts but 0 A: nothing uses it.$(br)0 V: the source is off, or this wire is grounded.$(br2)To see a curve, use a probe and a logger."
     },
     {
       "type": "eln:circuit",
@@ -16,15 +16,19 @@
     },
     {
       "type": "text",
-      "text": "1. The back of the probe goes to the cable.$(br2)2. Click the probe. Put the same kind of cable in its slot, or it will not join.$(br2)3. Set the \"voltage for 100% output\". With 100, a line of 50 V gives a signal of 2.5 V, half of 5."
+      "text": "$(l)You need$()$(br)1 x 50V Fuel Generator$(br)2 x Low Voltage Cable$(br)1 x Low Voltage Switch$(br)1 x Simple Lamp Socket with 50V Incandescent Light Bulb and Low Voltage Cable$(br)1 x Voltage Probe with Low Voltage Cable$(br)1 x Signal Cable$(br)1 x Data Logger"
     },
     {
       "type": "text",
-      "text": "4. Signal Cable leads from the front of the probe to the back of the logger, the side away from its screen.$(br2)5. Click the logger, open its settings, choose volts, and give it the same highest value, 100. Now it shows real volts.$(br2)Paper in its slot lets you print the curve."
+      "text": "1. The back of the probe goes to the cable.$(br2)2. Click the probe. Put the same kind of cable in its slot, or it does not join.$(br2)3. Set the \"voltage for 100% output\" to 100. The probe turns 0 to 100 V into a signal of 0 to 5 V. So 50 V give 2.5 V."
     },
     {
       "type": "text",
-      "text": "The Electrical Probe is another one. It goes INTO the line: the cable passes from its left to its right, and the signal leaves at the front. It can also read amperes and watts."
+      "text": "4. Signal Cable leads from the front of the probe to the back of the logger, the side away from its screen.$(br2)5. Click the logger, open its settings, choose volts, and give it the same 100. Now it shows real volts.$(br2)Paper in its slot lets you print the curve."
+    },
+    {
+      "type": "text",
+      "text": "The $(l)Electrical Probe$() is another one. It goes INTO the line: the cable passes from its left to its right, and the signal leaves at the front. It can also read amperes and watts."
     }
   ]
 }

@@ -80,6 +80,16 @@ class BookCircuits {
         return ((SixNode) NodeManager.instance.getNodeFromCoordinate(new Coordinate(floor.up(), world()))).getElement(Direction.YN);
     }
 
+    /** Turns a part on the floor and changes its settings. */
+    static void set(BlockPos floor, EnumFacing front, Consumer<NBTTagCompound> settings) {
+        SixNodeElement element = onFloor(floor);
+        element.front = element.side.getLRDUGoingTo(Direction.fromFacing(front));
+        NBTTagCompound nbt = element.writeToNBT(new NBTTagCompound());
+        settings.accept(nbt);
+        element.readFromNBT(nbt);
+        element.sixNode.reconnect();
+    }
+
     private static void build(Pair pair, Circuit.Tile tile) {
         BlockPos floor = pair.corner.add(tile.x, 0, tile.y);
         Circuit.Part part = tile.part;

@@ -1,0 +1,30 @@
+{
+  "name": "What Electricity Is",
+  "icon": "eln:sixnode:2052",
+  "category": "first_steps",
+  "sortnum": 0,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Think of water in a pipe.$(br2)$(l)Voltage$() (volts, V) is the pressure. $(l)Current$() (amperes, A) is how much water flows. $(l)Power$() (watts, W) is one times the other: what the water can do for you.$(br2)Pressure alone does nothing. Water has to flow, and so does current."
+    },
+    {
+      "type": "eln:circuit",
+      "circuit": "first",
+      "title": "A Lamp"
+    },
+    {
+      "type": "text",
+      "text": "$(l)You need$()$(br)1 x 50V Fuel Generator$(br)2 x Low Voltage Cable$(br)1 x Low Voltage Switch$(br)1 x Simple Lamp Socket with 50V Incandescent Light Bulb and Low Voltage Cable"
+    },
+    {
+      "type": "text",
+      "text": "$(l)Build it$()$(br)1. Place the generator. The cable goes to its front or its back.$(br)2. Fill it with a bucket of light fuel.$(br)3. Lay the cable, the switch and the socket in one row.$(br)4. Click the socket and put the bulb and one cable in its window. Without that cable in it, the lamp does not join the line."
+    },
+    {
+      "type": "text",
+      "text": "5. Click the generator with an empty hand to start it.$(br)6. Click the switch.$(br2)On these pages a wire gets redder with more volts, and the dots show which way the current goes.$(br2)$(l)Show blocks$() turns the symbols into the blocks you place."
+    }
+  ]
+}

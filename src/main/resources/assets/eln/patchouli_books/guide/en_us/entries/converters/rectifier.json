@@ -7,12 +7,20 @@
   "pages": [
     {
       "type": "text",
-      "text": "The way back. Whichever side of the source is the plus, two of the four diodes lead it to the upper wire, and the other two lead back from the ground.$(br2)The capacitor fills the short gaps."
+      "text": "The way back from alternating to direct.$(br2)Whichever side of the source is the plus, two of the four diodes lead it to the upper wire, and the other two lead back from the ground. The capacitor fills the gaps."
     },
     {
       "type": "eln:circuit",
       "circuit": "rectifier",
       "title": "Four Diodes"
+    },
+    {
+      "type": "text",
+      "text": "$(l)You need$()$(br)20 x Medium Voltage Cable$(br)4 x 10A Diode$(br)1 x alternating source$(br)1 x Power Capacitor with 7 Redstone and 4 Dielectric$(br)1 x Resistor with 48 Coal Dust$(br)1 x Ground Cable"
+    },
+    {
+      "type": "text",
+      "text": "The source here is alternating. In your world that is the Inverter: take its resistor out, and lead its two ends to where the source is on this page.$(br2)Behind a normal generator there is nothing to do: that is direct already.$(br2)Each diode on the way costs about a volt."
     }
   ]
 }

@@ -64,7 +64,7 @@ A charger fills batteries, flashlights, drills and scanners. A power socket give
 
 The furnace makes heat, the turbine turns a difference of temperature into power. Hot side to the furnace, the other side to a Thermal Dissipator.
 
-The stone furnace needs a Combustion Chamber; more of them give more heat. A regulator in it holds a temperature. The fuel furnace burns heavy fuels and needs a fuel burner.
+The stone furnace needs a Combustion Chamber; more of them give more heat. An On/Off or Analogic Regulator in it holds a temperature; for the speed of a shaft take the PID Regulator. The fuel furnace burns heavy fuels and needs a fuel burner.
 
 The turbine works best near the temperature and voltage in its tooltip. Too hot, and it blows up.
 
@@ -102,7 +102,13 @@ Front and back are both its plus. Its minus is the ground, inside. So the end of
 
 Everything on one line of shafts turns together, at up to 250 rad/s. Parts join where their axles meet, and a Joint Hub joins four directions. Two parts at very different speeds must not touch: that ends in an explosion, so join them while they stand still, or use a clutch.
 
-The steam turbine starts by itself. The gas turbine has to be turned first: put power into the generator until it catches. The tachometer gives the speed as a signal.
+Click a part with an empty hand, and it tells its speed and what it waits for.
+
+A generator gives direct current, and its voltage follows the speed: 200V Generator, 200 V at 200 rad/s. If its cable has more volts than that, it is a motor and turns the shaft.
+
+The gas turbine needs that: it burns only above 159 rad/s. Put a 200V Fuel Generator on the cable of the 200V Generator, and after about 8 seconds the turbine catches. The steam turbine starts by itself, but wants 7200 mB of steam a second for it. Turned first, it runs on much less. Without a load it gets too fast and breaks.
+
+The tachometer gives the speed as a signal, 5 V for 250 rad/s.
 
 *50V Generator, 200V Generator, Steam Turbine, Gas Turbine, Simple Shaft, Joint Hub, Tachometer*
 
@@ -128,7 +134,7 @@ Heavy iron on the shaft. It takes up speed slowly and gives it back slowly, so a
 
 The Shaft Motor turns 800 V into motion, and starts gently.
 
-The Radial Motor burns wood gas, ethanol and the light and gaseous fuels of BuildCraft. Its cylinders fill three by three blocks behind the axle and reach one block below it, so put it on a post one block high. The pipe goes to the red box, at one of its two lower blocks. A bucket works anywhere. It starts by itself and wants a generator on the axle. A signal at its foot throttles it.
+The Radial Motor burns wood gas, ethanol and the light and gaseous fuels of BuildCraft. Its cylinders fill three by three blocks behind the axle and reach one block below it, so put it on a post one block high. The pipe goes to the red box, at one of its two lower blocks. A bucket works anywhere. It starts by itself, and without a load it gets too fast after about ten seconds and breaks. A signal at its foot throttles it. A tachometer, a PID Regulator and a Signal Trimmer make a governor out of that: the guide book shows how.
 
 The Crank Shaft is turned by hand, by clicking it again and again: enough to start a small line and to try things out. No other shaft can be turned by hand.
 
@@ -304,7 +310,7 @@ Type a formula. A, B and C are the three inputs, the output is what comes of it:
 
 ## Analog chips
 
-They work with every voltage between 0 and 5, not just yes and no. The PID regulator is the one to know: give it the value you have and the value you want, and it moves a valve, a burner or a motor until the two agree. Raise Kp until it reacts, add Ki until it arrives, and Kd if it swings.
+They work with every voltage between 0 and 5, not just yes and no. The PID regulator is the one to know: give it the value you want at its back and the value you have at its right side, and its front moves a valve, a burner or a motor until the two agree. Raise Kp until it reacts, add Ki until it arrives, and Kd if it swings.
 
 The op-amp compares, the summing unit adds, the low-pass filter calms, sample and hold remembers.
 

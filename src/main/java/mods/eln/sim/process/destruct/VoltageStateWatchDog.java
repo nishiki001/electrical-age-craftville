@@ -1,5 +1,6 @@
 package mods.eln.sim.process.destruct;
 
+import mods.eln.misc.Utils;
 import mods.eln.sim.mna.state.VoltageState;
 
 public class VoltageStateWatchDog extends ValueWatchdog {
@@ -35,5 +36,10 @@ public class VoltageStateWatchDog extends ValueWatchdog {
         this.min = -uNominal * 1.3;
         this.timeoutReset = uNominal * 0.05 * 5;
         return this;
+    }
+
+    @Override
+    String plot(double value) {
+        return Utils.plotVolt("", value);
     }
 }

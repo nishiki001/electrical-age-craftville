@@ -29,9 +29,6 @@ open class StraightJointElement(node: TransparentNode, desc_: TransparentNodeDes
 
     override fun thermoMeterString(side: Direction?): String? = null
 
-    override fun onBlockActivated(entityPlayer: EntityPlayer?, side: Direction?, vx: Float, vy: Float,
-                                  vz: Float): Boolean = false
-
     override fun getWaila(): Map<String, String> {
         var info = mutableMapOf<String, String>()
         info.put("Speed", Utils.plotRads("", shaft.rads))

@@ -2,12 +2,12 @@
   "name": "Plus, Minus and Ground",
   "icon": "eln:sixnode:128",
   "category": "first_steps",
-  "sortnum": 1,
+  "sortnum": 2,
   "read_by_default": true,
   "pages": [
     {
       "type": "text",
-      "text": "A voltage is always between two places. The game counts from the ground, which is 0 V.$(br2)The front AND the back of a Fuel Generator are its plus. Its minus is the ground, inside. Lead your circuit from one side to the other, and both ends have the same voltage: nothing flows."
+      "text": "Current goes around in a circle: out at the plus, through your machine, and back in at the minus.$(br2)Here you need no wire for that: the $(l)ground$() is the way back. Generators, lamps and machines are tied to it inside. It is 0 V."
     },
     {
       "type": "eln:circuit",
@@ -16,7 +16,7 @@
     },
     {
       "type": "text",
-      "text": "Above and below the resistor are 52.5 V, so nothing goes through it.$(br2)Click the switch to ground the lower wire. Now the generator feeds the ground directly, and stalls after a second.$(br2)The right way is to take the lower wire off the generator, and to end it in a Ground Cable."
+      "text": "This looks right, and does nothing. The front AND the back of a Fuel Generator are its plus. So there are 52.5 V above the resistor and 52.5 V below. The same pressure on both ends: nothing flows.$(br2)The switch grounds the lower wire. That stalls the generator: now nothing holds the current back."
     },
     {
       "type": "eln:circuit",
@@ -25,7 +25,11 @@
     },
     {
       "type": "text",
-      "text": "Why does my solar panel make -11 V?$(br2)It has a plus on one side and a minus on the other, and neither is tied to the ground. So the two float around zero, and you measured the minus.$(br2)Put a Ground Cable on the side that reads below zero. The other side then has the whole voltage."
+      "text": "End the lower wire in a $(l)Ground Cable$() instead. Now there are 52.5 V above and 0 V below, and current flows.$(br2)Remember: a resistor, coil or capacitor has no ground inside, so one end needs a way to a Ground Cable. A lamp or a macerator does not."
+    },
+    {
+      "type": "text",
+      "text": "$(l)Why does my solar panel make -11 V?$()$(br2)It has a plus on one side and a minus on the other, and neither is tied to the ground. So both float around zero, and you measured the minus.$(br2)Put a Ground Cable on the side that reads below zero. The other side then has the whole voltage."
     }
   ]
 }

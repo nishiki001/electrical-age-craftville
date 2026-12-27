@@ -1,6 +1,6 @@
 {
   "name": "First Steps",
-  "description": "Read these in order. The circuits on the pages are running: click what glows, and point at a part to see what is in it.",
+  "description": "Never touched electronics? Start here, and read these in order. The circuits on the pages are running: click what glows, and point at a part to see its name.",
   "icon": "eln:transparentnode:4289",
   "sortnum": 0
 }

@@ -1,0 +1,38 @@
+{
+  "name": "Build a Governor",
+  "icon": "eln:sixnode:7937",
+  "category": "shafts_and_engines",
+  "sortnum": 4,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "A governor keeps the speed. You do the same on a bicycle: look at the speed, compare it with the one you want, and push more or less.$(br2)$(l)Look:$() Tachometer$(br)$(l)Want:$() Signal Trimmer$(br)$(l)Compare:$() PID Regulator$(br)$(l)Push:$() the throttle"
+    },
+    {
+      "type": "eln:shaft",
+      "line": "governed",
+      "title": "Held at 200"
+    },
+    {
+      "type": "text",
+      "text": "$(l)You need$()$(br)1 x 200V Generator$(br)1 x Tachometer$(br)1 x Simple Shaft$(br)1 x Flywheel$(br)1 x Radial Motor$(br)1 x PID Regulator$(br)1 x Signal Trimmer$(br)5 x Signal Cable$(br2)The first five in one row, in this order, with the motor at the right end. The motor's post is as high as the floor under all the others."
+    },
+    {
+      "type": "text",
+      "text": "$(l)Seen from above$()$(br2)$(l)Row 1:$() generator, tachometer, shaft, flywheel, motor$(br)$(l)Row 2:$() nothing, cable, trimmer, PID, cable$(br)$(l)Row 3:$() nothing, cable, cable, cable$(br2)Row 2 lies in front of row 1. Look along the axle to the motor: it has to be on your right."
+    },
+    {
+      "type": "text",
+      "text": "Turn the parts with the Wrench:$(br2)The $(l)front$() of the PID goes to the cable at the motor's foot. The trimmer is at its $(l)back$(). The tachometer's signal goes around the trimmer into its $(l)right$() side.$(br2)Set the trimmer to $(l)4 V$(). The tachometer gives 5 V at 250 rad/s, so 4 V are 200. Click the PID and set $(l)Kp to 5$()."
+    },
+    {
+      "type": "text",
+      "text": "$(l)What the three numbers do$()$(br2)$(l)Kp:$() how hard it reacts. Too little is slow, too much swings.$(br)$(l)Ki:$() how much it learns from an error that stays. It closes the last gap.$(br)$(l)Kd:$() how much it brakes ahead.$(br2)Start with Kp alone."
+    },
+    {
+      "type": "text",
+      "text": "$(l)For other engines$()$(br2)The same circuit holds a gas turbine. Its throttle is at the front or the back. A steam turbine reacts very slowly, so it needs a load, too.$(br2)On/Off and Analogic Regulators are something else: they go into a heat furnace, and hold a temperature."
+    }
+  ]
+}

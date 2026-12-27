@@ -7,12 +7,20 @@
   "pages": [
     {
       "type": "text",
-      "text": "The Power Inductor keeps a current going: slow to start, slow to stop. Cut it off, and its voltage rises until the current finds a way.$(br2)Empty it lets nothing through. It needs a Ferromagnetic Core and Copper Cable. With an Optimal Core, 13 cables make 10 H."
+      "text": "A heavy water wheel in the pipe. It is slow to start, and slow to stop: a coil keeps the current as it is.$(br2)If you cut it off, it pushes on, and its voltage rises until the current finds a way. A boost converter lives from that."
     },
     {
       "type": "eln:circuit",
       "circuit": "coil",
       "title": "Slow to Start"
+    },
+    {
+      "type": "text",
+      "text": "$(l)You need$()$(br)1 x 50V Fuel Generator$(br)1 x Low Voltage Switch$(br)1 x Power Inductor with 13 Copper Cable and Optimal Ferromagnetic Core$(br)1 x Low Voltage Cable$(br)1 x Resistor with 36 Coal Dust$(br)1 x Ground Cable"
+    },
+    {
+      "type": "text",
+      "text": "The $(l)Power Inductor$() needs a Ferromagnetic Core and Copper Cable in its window. Empty it lets nothing through.$(br2)Its size is in henry (H). 13 cables make 10 H. More cables make more.$(br2)A better core lets the current through more easily."
     }
   ]
 }

@@ -230,7 +230,7 @@ class OpAmp : AnalogFunction() {
 class PIDRegulator : AnalogFunction() {
     override val hasState = true
     override val inputCount = 2
-    override val infos: String = I18N.tr("Proportional–integral–derivative controller. A PID\ncontroller continuously calculates an error value as\nthe difference between a desired setpoint and a measured\nprocess variable and applies a correction based on\nproportional, integral, and derivative terms.")
+    override val infos: String = I18N.tr("Proportional–integral–derivative controller. A PID\ncontroller continuously calculates an error value as\nthe difference between a desired setpoint and a measured\nprocess variable and applies a correction based on\nproportional, integral, and derivative terms.\nBack: the signal you want. Right: the signal you have.\nFront: the answer, for a throttle or a valve.")
 
     internal var Kp = 1.0
     internal var Ki = 0.0

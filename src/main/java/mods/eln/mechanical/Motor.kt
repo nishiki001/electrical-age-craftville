@@ -402,9 +402,6 @@ class MotorElement(node: TransparentNode, desc_: TransparentNodeDescriptor) :
 
     override fun thermoMeterString(side: Direction): String = Utils.plotCelsius("T", thermal.t)
 
-    override fun onBlockActivated(player: EntityPlayer, side: Direction, vx: Float, vy: Float, vz: Float) =
-        false
-
     override fun networkSerialize(stream: DataOutputStream) {
         super.networkSerialize(stream)
         stream.writeDouble(lastP)

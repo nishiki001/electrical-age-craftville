@@ -1,5 +1,6 @@
 package mods.eln.sim.process.destruct;
 
+import mods.eln.i18n.I18N;
 import mods.eln.misc.Utils;
 import mods.eln.sim.IProcess;
 
@@ -43,7 +44,7 @@ public abstract class ValueWatchdog implements IProcess {
             Utils.print("%s destroying %s",
                 getClass().getName(),
                 destructable.describe());
-            destructable.destructImpl();
+            destructable.destructImpl(I18N.tr("%s, it bears %s", plot(value).trim(), plot(value > max ? max : min).trim()));
         }
     }
 
@@ -53,6 +54,9 @@ public abstract class ValueWatchdog implements IProcess {
     }
 
     abstract double getValue();
+
+    /** A value with its unit. */
+    abstract String plot(double value);
 
     public void disable() {
         this.max = 100000000;

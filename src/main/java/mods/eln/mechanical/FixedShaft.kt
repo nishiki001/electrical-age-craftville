@@ -51,4 +51,4 @@ class FixedShaftElement(node: TransparentNode, desc_: TransparentNodeDescriptor)
     override fun getThermalLoad(side: Direction, lrdu: LRDU): ThermalLoad? = null
     override fun getElectricalLoad(side: Direction, lrdu: LRDU): ElectricalLoad? = null
     override fun getConnectionMask(side: Direction, lrdu: LRDU): Int = 0
-    override fun onBlockActivated(player: EntityPlayer, side: Direction, vx: Float, vy: Float, vz: Float): Boolean = false}
+}

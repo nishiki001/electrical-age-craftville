@@ -4,6 +4,7 @@ import mods.eln.init.Config
 import mods.eln.fluid.FuelRegistry
 import mods.eln.fluid.PreciseElementFluidHandler
 import mods.eln.init.Cable
+import mods.eln.i18n.I18N.tr
 import mods.eln.misc.*
 import mods.eln.node.NodeBase
 import mods.eln.node.published
@@ -21,11 +22,11 @@ import java.io.DataInputStream
 import java.io.DataOutputStream
 
 abstract class TurbineDescriptor(baseName: String, obj: Obj3D, val size: Float) :
-    SimpleShaftDescriptor(baseName, TurbineElement::class, TurbineRender::class, EntityMetaTag.Fluid) {
+    SimpleShaftDescriptor(baseName, TurbineElement::class, TurbineRender::class, EntityMetaTag.Fluid), ShaftEngine {
     // Overall time for steam input changes to take effect, in seconds.
     abstract val inertia: Float
-    // Optimal fluid consumed per second, mB, for a fluid with this much heat in each mB.
-    abstract fun fluidConsumption(heat: Double): Float
+    override val delay get() = inertia
+    override val fluids get() = fluidTypes
     // Room for fluid, mB.
     abstract val tankCapacity: Int
     // How we describe the fluid in the tooltip.
@@ -38,6 +39,11 @@ abstract class TurbineDescriptor(baseName: String, obj: Obj3D, val size: Float) 
     // If efficiency is below this fraction, do nothing.
     open val efficiencyCutoff = 0f
     val optimalRads = absoluteMaximumShaftSpeed * 0.8f
+    override fun efficiency(rads: Double): Double =
+        Math.pow(Math.cos((rads - optimalRads) / (optimalRads * efficiencyCurve) * Math.PI / 2), 3.0).let { if (it >= efficiencyCutoff) it else 0.0 }
+    override val ignitionRads: Double by lazy {
+        if (efficiencyCutoff <= 0) 0.0 else optimalRads * (1 - efficiencyCurve * Math.acos(Math.cbrt(efficiencyCutoff.toDouble())) / (Math.PI / 2))
+    }
     // Power stats
     val power: List<Double> by lazy {
         fluidTypes.map { FuelRegistry.heatEnergyPerMilliBucket(it).let { heat -> heat * fluidConsumption(heat) } }
@@ -58,6 +64,15 @@ abstract class TurbineDescriptor(baseName: String, obj: Obj3D, val size: Float) 
 
     override fun addInformation(stack: ItemStack, player: EntityPlayer, list: MutableList<String>, par4: Boolean) {
         list.add("Converts ${fluidDescription} into mechanical energy.")
+        if (ignitionRads > 0) {
+            list.add(tr("Burns its fuel only above %s: turn it first,", Utils.plotRads("", ignitionRads).trim()))
+            list.add(tr("with a generator on the same shaft that gets power."))
+        } else {
+            list.add(tr("Starts by itself, but slowly with little of it."))
+        }
+        if (efficiency(absoluteMaximumShaftSpeed) > 0) {
+            list.add(tr("Without a load or a throttle signal it speeds up until it bursts."))
+        }
         list.add("Nominal usage ->")
         list.add(Utils.plotPower("  Power out: ", maxFluidPower))
         FuelRegistry.fluidListToFluids(fluidTypes).forEach {
@@ -126,8 +141,8 @@ class TurbineElement(node: TransparentNode, desc_: TransparentNodeDescriptor) :
         override fun process(time: Double) {
             // Do anything at all?
             val target: Float
-            val computedEfficiency = Math.pow(Math.cos((shaft.rads - desc.optimalRads) / (desc.optimalRads * desc.efficiencyCurve) * Math.PI / 2), 3.0)
-            if (computedEfficiency >= desc.efficiencyCutoff) {
+            val computedEfficiency = desc.efficiency(shaft.rads)
+            if (computedEfficiency > 0) {
                 efficiency = computedEfficiency.toFloat()
                 val th = if (throttle.connectedComponents.count() > 0) throttle.normalized else 1.0
                 target = (desc.fluidConsumption(tank.heatEnergyPerMilliBucket.toDouble()) * th).toFloat()
@@ -172,7 +187,14 @@ class TurbineElement(node: TransparentNode, desc_: TransparentNodeDescriptor) :
         return 0
     }
 
-    override fun onBlockActivated(entityPlayer: EntityPlayer?, side: Direction?, vx: Float, vy: Float, vz: Float) = false
+    override fun status(): String {
+        val wanted = desc.fluidConsumption(tank.heatEnergyPerMilliBucket.toDouble())
+        return when {
+            tank.heatEnergyPerMilliBucket <= 0 || tank.fluidAmount == 0 && fluidRate < 1 -> tr("has no fuel")
+            shaft.rads < desc.ignitionRads -> tr("burns only above %s, turn it with a generator", Utils.plotRads("", desc.ignitionRads).trim())
+            else -> tr("burns %s of %s mB/s, %s of it becomes motion", fluidRate.toInt(), wanted.toInt(), Utils.plotPercent("", efficiency.toDouble()).trim())
+        }
+    }
 
     override fun thermoMeterString(side: Direction?) = Utils.plotPercent(" Eff:", efficiency.toDouble()) + fluidRate.toString() + "mB/s"
 

@@ -55,10 +55,6 @@ class RollingShaftMachineElement(node: TransparentNode, desc: TransparentNodeDes
     private val inventoryStore = inv
     override fun getInventory() = inventoryStore
 
-    override fun onBlockActivated(player: EntityPlayer, side: Direction, vx: Float, vy: Float, vz: Float): Boolean {
-        return false
-    }
-
     override fun getWaila(): Map<String, String> {
         val info = mutableMapOf<String, String>()
         info[tr("Energy")] = Utils.plotEnergy("", shaft.energy)

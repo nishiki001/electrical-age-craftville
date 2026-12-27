@@ -11,7 +11,15 @@
     },
     {
       "type": "text",
-      "text": "The steam turbine starts by itself. The gas turbine has to be turned first: put power into the generator until it catches. The tachometer gives the speed as a signal."
+      "text": "Click a part with an empty hand, and it tells its speed and what it waits for.$(br2)A generator gives direct current, and its voltage follows the speed: 200V Generator, 200 V at 200 rad/s. If its cable has more volts than that, it is a motor and turns the shaft."
+    },
+    {
+      "type": "text",
+      "text": "The gas turbine needs that: it burns only above 159 rad/s. Put a 200V Fuel Generator on the cable of the 200V Generator, and after about 8 seconds the turbine catches. The steam turbine starts by itself, but wants 7200 mB of steam a second for it. Turned first, it runs on much less. Without a load it gets too fast and breaks."
+    },
+    {
+      "type": "text",
+      "text": "The tachometer gives the speed as a signal, 5 V for 250 rad/s."
     }
   ]
 }

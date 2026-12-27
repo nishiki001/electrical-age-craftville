@@ -4,6 +4,8 @@ import mods.eln.Eln;
 import mods.eln.generic.GenericItemUsingDamage;
 import mods.eln.gridnode.GridElement;
 import mods.eln.init.ModBlock;
+import mods.eln.integration.book.Circuit;
+import mods.eln.integration.book.Spin;
 import mods.eln.mechanical.ShaftElement;
 import mods.eln.misc.Coordinate;
 import mods.eln.misc.Direction;
@@ -15,6 +17,7 @@ import mods.eln.node.transparent.TransparentNodeElement;
 import mods.eln.sim.ThermalLoad;
 import mods.eln.sixnode.electricaldatalogger.ElectricalDataLoggerElement;
 import mods.eln.sixnode.lampsocket.LampSocketElement;
+import mods.eln.sixnode.resistor.ResistorDescriptor;
 import net.minecraft.block.BlockCrops;
 import net.minecraft.block.BlockFarmland;
 import net.minecraft.block.state.IBlockState;
@@ -94,6 +97,11 @@ class WorkingParts {
         largeMachine("Large Steam Turbine", false, "steam", true);
         largeMachine("Large Flywheel", false, "steam", false);
         crowded();
+        starter(true);
+        starter(false);
+        loaded();
+        governed(true);
+        governed(false);
         print();
         wire("Low Voltage Switch");
         wire("25A Diode");
@@ -195,6 +203,101 @@ class WorkingParts {
         put(ElnTests.part("Simple Shaft"), brake.east());
         shaft(brake.east()).setRads(100);
         check(60, "the fixed shaft lets go", () -> shaft(brake.east()).getRads() < 0.1);
+    }
+
+    /** A fuel generator turns a generator, and that the gas turbine, until it burns by itself. */
+    private void starter(boolean power) {
+        BlockPos turbine = floor(), generator = turbine.east(2), engine = generator.north();
+        put(ElnTests.part("Gas Turbine"), turbine);
+        put(ElnTests.part("Simple Shaft"), turbine.east());
+        put(ElnTests.part("200V Generator"), generator);
+        put(ElnTests.part("200V Fuel Generator"), engine);
+        element(turbine.up()).getFluidHandler().fill(new FluidStack(FluidRegistry.getFluid("fuel_light"), 4000), true);
+        TransparentNodeElement starter = element(engine.up());
+        starter.front = element(generator.up()).front;
+        starter.reconnect();
+        starter.getFluidHandler().fill(new FluidStack(FluidRegistry.getFluid("fuel_light"), 2000), true);
+        if (power) {
+            starter.onBlockActivated(FakePlayerFactory.getMinecraft(world()), Direction.YP, 0, 0, 0);
+        }
+        // The way up from a standstill takes longer than the test.
+        shaft(turbine).setRads(100);
+        if (power) {
+            like("gas", turbine, 100, false);
+        }
+        check(190, "a starter " + (power ? "does not start" : "without power starts") + " the gas turbine", () -> shaft(turbine).getRads() > 200 == power);
+    }
+
+    /** A steam turbine with little steam, and a resistor on its generator. */
+    private void loaded() {
+        BlockPos turbine = floor(), generator = turbine.east(2), resistor = generator.north();
+        put(ElnTests.part("Steam Turbine"), turbine);
+        put(ElnTests.part("Simple Shaft"), turbine.east());
+        put(ElnTests.part("200V Generator"), generator);
+        put(ElnTests.part("Resistor"), resistor);
+        put(ElnTests.part("Ground Cable"), resistor.north());
+        BookCircuits.set(resistor, EnumFacing.EAST, nbt -> { });
+        fill(onFloor(resistor).getInventory(), 0, Circuit.stack("ore:dustCoal", 38));
+        everyTick.add(() -> element(turbine.up()).getFluidHandler().fill(new FluidStack(FluidRegistry.getFluid("steam"), (int) Spin.PLANS.get("steam").supply / 20), true));
+        shaft(turbine).setRads(150);
+        like("steam", turbine, 150, true);
+        double ohms = ((ResistorDescriptor) onFloor(resistor).sixNodeElementDescriptor).getRsValue(onFloor(resistor).getInventory());
+        check(1, "the load of the steam turbine in the book is not the one here", () -> Math.abs(ohms - Spin.PLANS.get("steam").load) < 0.1);
+    }
+
+    /** Compares a shaft with the page of the guide book that shows it. */
+    private void like(String name, BlockPos part, double rads, boolean load) {
+        Spin book = new Spin(Spin.PLANS.get(name));
+        book.start(rads, load);
+        everyTick.add(book::step);
+        for (int at : new int[]{60, 120, 180}) {
+            check(at, "the shaft " + name + " in the book is not like the real one", () -> {
+                double real = shaft(part).getRads();
+                LogManager.getLogger("ElnTests").info(String.format("book: %s, %.0f rad/s, in the world %.0f rad/s", name, book.rads, real));
+                return Math.abs(book.rads - real) < 5 + real * 0.05;
+            });
+        }
+    }
+
+    /** The governor from the guide book: a tachometer, a PID regulator and a trimmer hold a radial motor without a load. */
+    private void governed(boolean control) {
+        BlockPos motor = floor();
+        ground(motor.down(), 10);
+        world().setBlockState(motor, Blocks.STONE.getDefaultState(), 2);
+        put(ElnTests.part("Radial Motor"), motor);
+        // Its body stands on one end of the shaft. The regulator looks at the motor, with its right away from the shaft.
+        EnumFacing along = world().getBlockState(motor.up().east()).getBlock() == ModBlock.ghostBlock ? EnumFacing.WEST : EnumFacing.EAST;
+        EnumFacing free = along.getOpposite().rotateY();
+        for (int x = 0; x < 5; x++) {
+            for (int z = 0; z < 3; z++) {
+                world().setBlockState(motor.offset(along, x).offset(free, z), Blocks.STONE.getDefaultState(), 2);
+            }
+        }
+        put(ElnTests.part("Flywheel"), motor.offset(along));
+        put(ElnTests.part("Simple Shaft"), motor.offset(along, 2));
+        put(ElnTests.part("Tachometer"), motor.offset(along, 3));
+        put(ElnTests.part("200V Generator"), motor.offset(along, 4));
+        element(motor.up()).getFluidHandler().fill(new FluidStack(FluidRegistry.getFluid("fuel_light"), 4000), true);
+        if (control) {
+            BlockPos line = motor.offset(free);
+            put(ElnTests.part("Signal Cable"), line);
+            put(ElnTests.part("PID Regulator"), line.offset(along));
+            put(ElnTests.part("Signal Trimmer"), line.offset(along, 2));
+            for (int x = 1; x < 4; x++) {
+                put(ElnTests.part("Signal Cable"), line.offset(free).offset(along, x));
+            }
+            put(ElnTests.part("Signal Cable"), line.offset(along, 3));
+            BookCircuits.set(line.offset(along), along.getOpposite(), nbt -> nbt.setDouble("Kp", 5));
+            BookCircuits.set(line.offset(along, 2), along.getOpposite(), nbt -> nbt.setDouble("outputGateProcessU", 4));
+        }
+        // Without the loop it runs away, and has to break.
+        shaft(motor).setRads(control ? 170 : 245);
+        if (control) {
+            like("governed", motor, 170, false);
+        }
+        BooleanSupplier there = () -> NodeManager.instance.getNodeFromCoordinate(new Coordinate(motor.up(), world())) != null;
+        check(190, control ? "the governor from the book does not hold the radial motor" : "a radial motor without a governor bears any speed",
+            () -> control ? there.getAsBoolean() && shaft(motor).getRads() > 175 && shaft(motor).getRads() < 235 : !there.getAsBoolean());
     }
 
     private void clutch(double signal, boolean plate, boolean joins) {
@@ -482,8 +585,9 @@ class WorkingParts {
         if (tank) {
             check(6, "the body of the " + name + " takes nothing", () -> tanks(inlets.get(0)).fill(new FluidStack(FluidRegistry.getFluid(fluid), 4000), true) > 0);
             check(6, "the " + name + " takes water", () -> tanks(inlets.get(0)).fill(new FluidStack(FluidRegistry.WATER, 4000), true) == 0);
-            check(100, "the " + name + " does not turn", () -> shaft(floor).getRads() > 1);
-            check(101, "the body of the " + name + " stays behind", () -> {
+            // Without a load the Radial Motor soon bursts.
+            check(low ? 30 : 100, "the " + name + " does not turn", () -> shaft(floor).getRads() > 1);
+            check(low ? 31 : 101, "the body of the " + name + " stays behind", () -> {
                 world().setBlockToAir(ghosts.get(0));
                 return ghosts.stream().allMatch(world()::isAirBlock) && NodeManager.instance.getNodeFromCoordinate(new Coordinate(machine, world())) == null;
             });

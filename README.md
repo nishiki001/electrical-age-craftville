@@ -20,8 +20,8 @@ is the only condition.
 - Everything can be crafted again: 310 recipes, most of them those of the 1.7.10 mod, and the four machines have their own.
 - The converters feed IC2 (Classic) cables again.
 - It runs on dedicated servers.
-- The guide is in the game. With Patchouli there is a book, made of a book and a copper cable: it starts with volts and amperes, and
-  twelve circuits run on its pages, from a lamp to an inverter, with moving current, live curves and switches to click. Without it, look up
+- The guide is in the game. With Patchouli there is a book, made of a book and a copper cable: it starts from nothing, and
+  twelve circuits and four shafts run on its pages, from a lamp to an inverter and a governor, with live curves and switches to click. Without it, look up
   any part in JEI or HEI and open its information page. The same texts are in [GUIDE.md](GUIDE.md).
 - What the port had left behind in 1.7.10 is here again: shaft and radial motors, clutches, crank and fixed shafts, the rolling shaft
   machine, large turbines, generator and flywheel, the arc furnace, floodlights, festive and wall lamps, the heat exchanger, the variable
@@ -31,6 +31,10 @@ is the only condition.
 - Parts that were missing are back: the medium and high power antennas, daylight sensor, fire buzzer, scanner, LED meter, wrench,
   machine blocks and more.
 - Generators on a shaft give their full power again. The port had left them with a twentieth of it.
+- A generator on a shaft is a real motor again when its cable has more volts than it makes, so it can start a gas turbine. It draws at most half
+  of its nominal power for that.
+- What breaks says what it was and why, in the chat of the players near it. A new part on a shaft no longer bears any speed until the world is loaded again.
+- An empty hand on a part of a shaft tells its speed and what it waits for.
 - The gas turbine burns thin fuels faster instead of giving less power. Fuels of BuildCraft 8 and Forestry work, and so does IC2 Classic's wood gas.
 - Every item has a picture. The test mod looks for missing ones.
 - Ores can be placed in any world and rock: see `tungstenVeins` and `cinnabarVeins` in the configuration.
@@ -44,8 +48,8 @@ is the only condition.
 
 ## Building and testing
 
-`tools/book.py` writes the guide book and GUIDE.md. The lessons are in it, the circuits are in `circuits.json`, and the pages about parts
-in `guide.json`. The test mod builds every circuit of the book and compares it with what the book shows.
+`tools/book.py` writes the guide book and GUIDE.md. The lessons are in it, the circuits are in `circuits.json`, the shafts in
+`shafts.json`, and the pages about parts in `guide.json`. The test mod builds the circuits and shafts of the book and compares them with what it shows.
 
 `./gradlew build` makes the mod. `./gradlew reobfGametestJar` makes a test mod: put both on a server and start it. It builds and uses
 every part, writes the results to the log and stops. Start the server with `-Deln.test=build` and then, on the same world, with `-Deln.test=reload` to see that everything survives a restart.

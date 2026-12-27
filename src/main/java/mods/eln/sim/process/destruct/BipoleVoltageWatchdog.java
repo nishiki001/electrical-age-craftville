@@ -1,5 +1,6 @@
 package mods.eln.sim.process.destruct;
 
+import mods.eln.misc.Utils;
 import mods.eln.sim.mna.component.Bipole;
 
 public class BipoleVoltageWatchdog extends ValueWatchdog {
@@ -22,5 +23,10 @@ public class BipoleVoltageWatchdog extends ValueWatchdog {
     @Override
     double getValue() {
         return bipole.getU();
+    }
+
+    @Override
+    String plot(double value) {
+        return Utils.plotVolt("", value);
     }
 }

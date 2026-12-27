@@ -7,11 +7,11 @@
   "pages": [
     {
       "type": "text",
-      "text": "A relay is a switch that a signal moves. It closes above 3.5 V and opens below 1.5 V. The signal goes to its front, the power from left to right.$(br2)The Oscillator Chip gives 0 V and 5 V in turn. How fast depends on the voltage at its BACK, and a Signal Trimmer gives it that."
+      "text": "A $(l)relay$() is a switch for signals. Above 3.5 V at its front it closes, below 1.5 V it opens. The power goes from its left to its right.$(br2)The $(l)Oscillator Chip$() switches by itself: it gives 0 V and 5 V in turn. Together they switch power on and off, again and again."
     },
     {
       "type": "text",
-      "text": "The voltage at the back, and how long each half of the beat takes:$(br2)2.5 V: 0.4 seconds$(br)3 V: 0.25 seconds$(br)4 V: 0.15 seconds$(br)5 V: 0.05 seconds$(br2)To switch a relay, lead the front of the chip to the front of the relay with Signal Cable."
+      "text": "How fast the oscillator beats depends on the signal at its BACK. How long each half takes:$(br2)2.5 V: 0.4 seconds$(br)3 V: 0.25 seconds$(br)4 V: 0.15 seconds$(br)5 V: 0.05 seconds$(br2)A Signal Trimmer gives it that. Then Signal Cable leads from the front of the chip to the front of the relay."
     }
   ]
 }

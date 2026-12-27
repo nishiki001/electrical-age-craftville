@@ -51,7 +51,7 @@ class CrankableShaftElement(node: TransparentNode, desc_: TransparentNodeDescrip
 
     override fun onBlockActivated(player: EntityPlayer, side: Direction, vx: Float, vy: Float, vz: Float): Boolean {
         playerInputEnergy += desc.nominalP / 20.0 // TPS is 20 assumed here
-        return false
+        return super.onBlockActivated(player, side, vx, vy, vz)
     }
 
     override fun networkSerialize(stream: DataOutputStream) {

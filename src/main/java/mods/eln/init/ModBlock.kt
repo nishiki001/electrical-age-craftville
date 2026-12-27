@@ -51,8 +51,8 @@ object ModBlock {
      */
     @JvmStatic
     internal fun init() {
-        tungstenOreBlock = ElnBlockMod("tungsten_ore", Material.ROCK).setHardness(3.0f).setResistance(5.0f)
-        cinnabarOreBlock = ElnBlockMod("cinnabar_ore", Material.ROCK).setHardness(3.0f).setResistance(5.0f)
+        tungstenOreBlock = ElnBlockMod("tungsten_ore", Material.ROCK).setHardness(3.0f).setResistance(5.0f).apply { setHarvestLevel("pickaxe", 2) }
+        cinnabarOreBlock = ElnBlockMod("cinnabar_ore", Material.ROCK).setHardness(3.0f).setResistance(5.0f).apply { setHarvestLevel("pickaxe", 2) }
 
         converterLV = converter("lv", Cable.LVU, Cable.LVP(), 1)
         converterMV = converter("mv", Cable.MVU, Cable.MVP(), 2)

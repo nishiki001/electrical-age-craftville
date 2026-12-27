@@ -6,6 +6,7 @@ import mods.eln.misc.Coordinate;
 import mods.eln.node.NodeBase;
 import mods.eln.node.NodeManager;
 import mods.eln.node.transparent.TransparentNode;
+import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.NetworkManager;
 import net.minecraft.network.play.server.SPacketUpdateTileEntity;
@@ -24,17 +25,28 @@ import javax.annotation.Nullable;
  */
 public class GhostEntity extends TileEntity implements FluidProxy {
 
-    /** What the server told the client. */
+    /** What the server told the client: whether there are tanks, and which machine this is a part of. */
     private boolean fluid;
+    private int part;
 
     @Nullable
     private IFluidHandler machine() {
         if (world.isRemote) {
             return fluid ? EmptyFluidHandler.INSTANCE : null;
         }
+        TransparentNode node = node();
+        return node == null ? null : node.getFluidHandler();
+    }
+
+    @Nullable
+    private TransparentNode node() {
         GhostElement ghost = Eln.ghostManager.getGhost(new Coordinate(pos, world));
         NodeBase node = ghost == null ? null : NodeManager.instance.getNodeFromCoordinate(ghost.getObservatorCoordinate());
-        return node instanceof TransparentNode ? ((TransparentNode) node).getFluidHandler() : null;
+        return node instanceof TransparentNode ? (TransparentNode) node : null;
+    }
+
+    ItemStack getPart() {
+        return part == 0 ? ItemStack.EMPTY : new ItemStack(Eln.transparentNodeItem, 1, part);
     }
 
     @Override
@@ -60,13 +72,16 @@ public class GhostEntity extends TileEntity implements FluidProxy {
     @Override
     public NBTTagCompound getUpdateTag() {
         NBTTagCompound tag = super.getUpdateTag();
-        tag.setBoolean("fluid", machine() != null);
+        TransparentNode node = node();
+        tag.setBoolean("fluid", node != null && node.getFluidHandler() != null);
+        tag.setShort("part", (short) (node == null ? 0 : node.elementId));
         return tag;
     }
 
     @Override
     public void handleUpdateTag(NBTTagCompound tag) {
         fluid = tag.getBoolean("fluid");
+        part = tag.getShort("part");
     }
 
     @Override

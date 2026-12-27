@@ -39,6 +39,11 @@ public class TransparentNodeEntity extends NodeBlockEntity implements ISidedInve
     private short elementRenderId;
 
 
+    /** What the client knows this machine as, for picking it and for the tooltip in the world. */
+    ItemStack getPart() {
+        return elementRenderId == 0 ? ItemStack.EMPTY : new ItemStack(Eln.transparentNodeItem, 1, elementRenderId);
+    }
+
     @Override
     public CableRenderDescriptor getCableRender(Direction side, LRDU lrdu) {
         if (elementRender == null) return null;

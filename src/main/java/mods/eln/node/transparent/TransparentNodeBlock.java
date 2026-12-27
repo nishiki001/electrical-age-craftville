@@ -14,6 +14,8 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.util.math.RayTraceResult;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.EnumBlockRenderType;
 import net.minecraft.util.EnumFacing;
@@ -109,6 +111,12 @@ public class TransparentNodeBlock extends NodeBlock {
 //            return ((TransparentNodeEntity) world.getTileEntity(pos)).getDamageValue(world, pos);
 //        return 0;
 //    }
+
+    @Override
+    public ItemStack getPickBlock(IBlockState state, RayTraceResult target, World world, BlockPos pos, EntityPlayer player) {
+        TileEntity entity = world.getTileEntity(pos);
+        return entity instanceof TransparentNodeEntity ? ((TransparentNodeEntity) entity).getPart() : ItemStack.EMPTY;
+    }
 
     @Nullable
     @Override

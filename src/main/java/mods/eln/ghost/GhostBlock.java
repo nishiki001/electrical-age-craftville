@@ -93,7 +93,8 @@ public class GhostBlock extends Block {
 
     @Override
     public ItemStack getPickBlock(IBlockState state, RayTraceResult target, World world, BlockPos pos, EntityPlayer player) {
-        return ItemStack.EMPTY;
+        TileEntity entity = world.getTileEntity(pos);
+        return entity instanceof GhostEntity ? ((GhostEntity) entity).getPart() : ItemStack.EMPTY;
     }
 
     @Override

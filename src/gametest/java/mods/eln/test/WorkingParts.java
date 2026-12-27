@@ -470,6 +470,7 @@ class WorkingParts {
         check(5, "the " + name + " has no body", () -> ghosts.size() > 8);
         check(5, "pipes and the body of the " + name, () -> ghosts.stream().allMatch(pos -> tank == (tanks(pos) != null)));
         check(5, "the update for players near the " + name, () -> ghosts.stream().allMatch(pos -> tank == world().getTileEntity(pos).getUpdateTag().getBoolean("fluid")));
+        check(5, "the body of the " + name + " does not know its machine", () -> ghosts.stream().allMatch(pos -> world().getTileEntity(pos).getUpdateTag().getShort("part") == ElnTests.part(name).getItemDamage()));
         if (tank) {
             check(6, "the body of the " + name + " takes nothing", () -> tanks(ghosts.get(0)).fill(new FluidStack(FluidRegistry.getFluid(fluid), 4000), true) > 0);
             check(6, "the " + name + " takes water", () -> tanks(ghosts.get(0)).fill(new FluidStack(FluidRegistry.WATER, 4000), true) == 0);
